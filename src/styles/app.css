@@ -222,6 +222,18 @@ a { color: var(--accent); }
 }
 .tl-controls button:hover { border-color: var(--accent); }
 
+/* 손가락(터치)으로 쓸 때: 보이는 모양은 그대로 두고 누를 수 있는 범위만 넓힌다 */
+@media (pointer: coarse) {
+  .tl-event::after { content: ''; position: absolute; inset: -3px 0; }
+  .tl-event.dot-only::after { inset: -9px; border-radius: 50%; }
+  /* 미니맵은 16px로 얇아 손가락으로 잡기 어려우므로 아래로 8px 더 잡히게 한다 */
+  .tl-mini { z-index: 2; }
+  .tl-mini::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
+  .tl-band-label { padding: 3px 10px 3px 8px; }
+  .tl-controls { gap: 6px; }
+  .tl-controls button { min-width: 44px; height: 44px; font-size: 1rem; }
+}
+
 /* ── 타임라인 + 지도 (가운데 영역) ─────────────── */
 .stage { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 .stage > .timeline { flex: 1 1 50%; }

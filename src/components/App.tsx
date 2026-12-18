@@ -18,6 +18,7 @@ import Logo from './Logo.tsx';
 import ThemeToggle from './ThemeToggle.tsx';
 import HeaderMenu from './HeaderMenu.tsx';
 import BottomSheet, { type SheetState } from './BottomSheet.tsx';
+import { setPanelPref } from '../lib/panel.ts';
 
 export interface AppData {
   events: HistoryEvent[];
@@ -87,6 +88,18 @@ export default function App({ initial, base, initialId, initialPersonId = null }
   const showMobile = (v: 'timeline' | 'map' | 'graph') => {
     setMobileView(v);
     if (v !== 'timeline') setLower(v);
+  };
+  // 넓은 화면의 오른쪽 패널: 접으면 타임라인·지도·관계가 화면 너비를 다 쓴다.
+  // 서버에서 그릴 때는 펼친 상태로 두고, 브라우저에서 <html data-panel>(그리기 전에 정해짐)을 읽는다.
+  // 사건을 골라도 저절로 펼치지 않는다: 누른 자리 아래에서 타임라인·그래프 크기가 바뀌어 흔들리지 않도록
+  // 접힌 띠에 고른 사건 이름만 보여 주고, 띠를 누르면 펼친다.
+  const [panelOpen, setPanelOpenState] = useState(true);
+  useEffect(() => {
+    if (document.documentElement.dataset.panel === 'collapsed') setPanelOpenState(false);
+  }, []);
+  const setPanelOpen = (open: boolean) => {
+    setPanelOpenState(open);
+    setPanelPref(open);
   };
   const [focus, setFocus] = useState<Focus | null>(initialId ? { id: initialId, nonce: 0, animate: false } : null);
 
@@ -270,6 +283,17 @@ export default function App({ initial, base, initialId, initialPersonId = null }
           </a>
         </HeaderMenu>
         <ThemeToggle />
+        <button
+          type="button"
+          className="header-link panel-toggle"
+          onClick={() => setPanelOpen(!panelOpen)}
+          aria-pressed={!panelOpen}
+          title={panelOpen ? '오른쪽 패널 접기' : '오른쪽 패널 펴기'}
+          aria-label={panelOpen ? '오른쪽 패널 접기' : '오른쪽 패널 펴기'}
+        >
+          <PanelIcon open={panelOpen} />
+          <span>{panelOpen ? '패널 접기' : '패널 펴기'}</span>
+        </button>
       </header>
       <div className={`app-body view-${mobileView} lower-${lower} ${expanded ? 'lower-expanded' : ''} sheet-at-${sheet}`}>
         <div className="stage">
@@ -359,12 +383,36 @@ export default function App({ initial, base, initialId, initialPersonId = null }
           onClose={() => select(null)}
         />
         </BottomSheet>
+        {/* 패널을 접었을 때 오른쪽 끝에 남는 띠: 누르면 다시 펼친다 */}
+        <button
+          type="button"
+          className={`panel-rail ${selected || person ? 'has-pick' : ''}`}
+          onClick={() => setPanelOpen(true)}
+          title="오른쪽 패널 펴기"
+          aria-label={`오른쪽 패널 펴기${selected ? `: ${selected.title}` : person ? `: ${person.name}` : ''}`}
+        >
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M10 4 6 8l4 4" />
+          </svg>
+          <span className="panel-rail-label">{selected ? selected.title : person ? person.name : '사건 정보'}</span>
+        </button>
       </div>
       <footer className="app-footer">
         <a href={`${base}/about/`}>소개와 출처</a> · 콘텐츠{' '}
         <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko">CC BY-NC-SA 4.0</a> · 코드 MIT · 날짜는 조선 시대까지 음력 기준
       </footer>
     </div>
+  );
+}
+
+/** 오른쪽 패널 접기·펴기 아이콘: 오른쪽 칸이 있는 창 모양 */
+function PanelIcon({ open }: { open: boolean }) {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="1.8" y="2.5" width="12.4" height="11" rx="1.5" />
+      <path d="M10 2.5v11" />
+      {open ? <path d="M5 6.2 6.8 8 5 9.8" /> : <path d="M6.8 6.2 5 8l1.8 1.8" />}
+    </svg>
   );
 }
 

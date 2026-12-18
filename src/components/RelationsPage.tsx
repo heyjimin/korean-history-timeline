@@ -6,6 +6,7 @@ import { neighborIds } from '../lib/fullGraph.ts';
 import { eventFromQuery, graphPageUrl } from '../lib/graphPage.ts';
 import ErrorBoundary from './ErrorBoundary.tsx';
 import GraphView from './GraphView.tsx';
+import { PICK_EVENT } from './SiteHeader.tsx';
 
 interface Props {
   base: string;
@@ -55,6 +56,20 @@ export default function RelationsPage({ base }: Props) {
     window.history.replaceState(null, '', graphPageUrl(base, id));
   };
 
+  // 위쪽 검색칸에서 사건을 고르면 타임라인으로 가지 않고 이 그래프에서 바로 보여 준다
+  useEffect(() => {
+    if (!data) return;
+    const onPick = (e: Event) => {
+      const id = (e as CustomEvent<{ id: string }>).detail?.id;
+      if (!id || !data.events.some((ev) => ev.id === id)) return;
+      e.preventDefault();
+      select(id);
+    };
+    window.addEventListener(PICK_EVENT, onPick);
+    return () => window.removeEventListener(PICK_EVENT, onPick);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
+
   const byId = useMemo(() => new Map((data?.events ?? []).map((e) => [e.id, e])), [data]);
   const eraName = useMemo(() => new Map((data?.eras ?? []).map((e) => [e.id, e.name])), [data]);
   const edges = useMemo(() => collectEdges(data?.events ?? []), [data]);
@@ -79,6 +94,7 @@ export default function RelationsPage({ base }: Props) {
             onSelect={(id) => select(id)}
             visible
             initialMode="full"
+            pickHint="위 검색칸에서 사건을 찾거나 전체 그래프에서 사건을 누르면, 그 사건과 연결된 사건들이 나타납니다."
           />
         </ErrorBoundary>
       ) : (

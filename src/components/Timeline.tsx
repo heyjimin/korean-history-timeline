@@ -4,7 +4,7 @@ import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } f
 import 'd3-transition';
 import type { Era, HistoryEvent, WorldEvent } from '../data/schema.ts';
 import { TimeScale, buildSegments, eventSpan, ticks, yearToT } from '../lib/timeScale.ts';
-import { estimateLabelWidth, layoutLanes, type Placement } from '../lib/layout.ts';
+import { bandLabelWidth, estimateLabelWidth, layoutLanes, type Placement } from '../lib/layout.ts';
 import { BANDS, bandBoxes, bandOf, type BandId } from '../lib/bands.ts';
 import { passesFilter, type EventFilter } from '../lib/search.ts';
 import { WORLD_BAND_H, readWorldSetting, saveWorldSetting } from '../lib/world.ts';
@@ -45,6 +45,9 @@ const BAND_DOT_H = 12;
 const LANE_H = 30;
 /** 다른 띠를 펼쳤을 때 접힌 띠의 높이 (이름과 점 한 줄) */
 const COLLAPSED_BAND_H = 24;
+/** 좁은 화면에서 확대·축소 버튼 줄을 띠 아래에 따로 둔다 (사건 이름을 가리지 않도록) */
+const CONTROLS_ROW_H = 46;
+const CONTROLS_ROW_MAX_W = 700;
 const TOP = MINI_H + ERA_H + AXIS_H + 8;
 /** 세계사 띠 높이 (켰을 때 분야 띠가 이만큼 내려간다) */
 const WORLD_H = WORLD_BAND_H;
@@ -69,7 +72,8 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   const [worldExpandedState, setWorldExpanded] = useState(false);
   const worldExpanded = showWorld && worldExpandedState;
   const shownBandCount = filter.bands.length > 0 ? BANDS.filter((b) => filter.bands.includes(b.id)).length : BANDS.length;
-  const worldH = worldExpanded ? Math.max(WORLD_H, size.h - TOP - COLLAPSED_BAND_H * shownBandCount) : WORLD_H;
+  const controlsRow = size.w > 0 && size.w < CONTROLS_ROW_MAX_W ? CONTROLS_ROW_H : 0;
+  const worldH = worldExpanded ? Math.max(WORLD_H, size.h - controlsRow - TOP - COLLAPSED_BAND_H * shownBandCount) : WORLD_H;
   const bandsTop = TOP + (showWorld ? worldH : 0);
   const prevViewRef = useRef<{ scale: TimeScale; w: number } | null>(null);
 
@@ -270,17 +274,23 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   // 세로축: 분야별 띠 (정치·제도 / 전쟁·외교 / 경제·사회 / 문화).
   // 띠마다 필요한 높이(이름을 다 놓는 줄 수)만큼 나누되, 확대·이동하는 동안에는 높이를 고정하고
   // 멈춘 뒤에만 바꾼다 (움직일 때마다 사건이 위아래로 튀지 않도록).
+  // 띠 이름표 자리: 각 띠의 첫 줄 왼쪽은 이름표가 차지하므로 사건 이름을 거기 놓지 않는다
+  const coarse = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, []);
+  const labelReserve = useMemo(
+    () => Object.fromEntries(BANDS.map((b) => [b.id, bandLabelWidth(b.label, coarse)])) as Record<BandId, number>,
+    [coarse],
+  );
   const liveDemand = useMemo(() => {
     // 띠마다 화면에 보이는 사건의 이름을 모두 놓는 데 필요한 높이
     const need: Partial<Record<BandId, number>> = {};
     const visible = items.filter((i) => i.x1 > 0 && i.x0 < size.w);
     for (const band of new Set(visible.map((i) => i.band))) {
-      const placed = layoutLanes(visible.filter((i) => i.band === band), 500);
+      const placed = layoutLanes(visible.filter((i) => i.band === band), 500, labelReserve[band]);
       const lanes = placed.reduce((m, p) => (p.mode === 'full' ? Math.max(m, p.lane + 1) : m), 0);
       need[band] = lanes * LANE_H + BAND_DOT_H + 8;
     }
     return JSON.stringify(need);
-  }, [items, size.w]);
+  }, [items, size.w, labelReserve]);
   const [settledDemand, setSettledDemand] = useState('{}');
   useEffect(() => {
     const t = setTimeout(() => setSettledDemand(liveDemand), 350);
@@ -296,7 +306,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   const boxes = useMemo(() => {
     if (size.w === 0) return [];
     const top = bandsTop - 6;
-    const height = Math.max(size.h - bandsTop, 0);
+    const height = Math.max(size.h - controlsRow - bandsTop, 0);
     const normal = bandBoxes(top, height, JSON.parse(demandKey), LANE_H + 6, shownBands);
     if (worldExpanded) {
       // 세계사 띠를 펼쳤을 때: 분야 띠는 모두 점 한 줄로 접는다
@@ -311,7 +321,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       y += h;
       return box;
     });
-  }, [demandKey, size.w, size.h, shownBands, expanded, bandsTop, worldExpanded]);
+  }, [demandKey, size.w, size.h, shownBands, expanded, bandsTop, worldExpanded, controlsRow]);
 
   const placements = useMemo(() => {
     const out: (Placement & { band: BandId })[] = [];
@@ -323,10 +333,10 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
           : box.id === expanded
             ? 500 // 사실상 제한 없음: 모든 사건이 이름과 함께 놓인다
             : 0; // 접힌 띠: 핵심 사건은 점으로만, 상세 사건은 숨긴다
-      for (const p of layoutLanes(items.filter((i) => i.band === box.id), lanes)) out.push({ ...p, band: box.id });
+      for (const p of layoutLanes(items.filter((i) => i.band === box.id), lanes, labelReserve[box.id])) out.push({ ...p, band: box.id });
     }
     return out;
-  }, [items, boxes, expanded, worldExpanded]);
+  }, [items, boxes, expanded, worldExpanded, labelReserve]);
   const expandedLanes = useMemo(
     () => placements.reduce((m, p) => (p.band === expanded && p.mode === 'full' ? Math.max(m, p.lane + 1) : m), 0),
     [placements, expanded],
@@ -637,7 +647,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
               </button>
             ))}
           </div>
-          <div className="tl-controls">
+          <div className={`tl-controls ${controlsRow ? 'row' : ''}`} style={controlsRow ? { height: controlsRow } : undefined}>
             <button onClick={() => zoomBy(2)} aria-label="확대">＋</button>
             <button onClick={() => zoomBy(0.5)} aria-label="축소">－</button>
             <button onClick={() => fitRange(scale.domain[0], scale.domain[1])}>전체</button>

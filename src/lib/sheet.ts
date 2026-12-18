@@ -4,7 +4,7 @@
 export type SheetState = 'peek' | 'half' | 'full';
 export const SHEET_ORDER: SheetState[] = ['peek', 'half', 'full'];
 /** 화면 높이에 대한 비율 */
-export const SNAP: Record<SheetState, number> = { peek: 0.24, half: 0.56, full: 0.92 };
+export const SNAP: Record<SheetState, number> = { peek: 0.2, half: 0.56, full: 0.92 };
 /** 이보다 빠르게 쓸면(px/ms) 놓은 위치와 상관없이 쓴 방향으로 한 단계 움직인다 */
 export const FLICK_VELOCITY = 0.45;
 

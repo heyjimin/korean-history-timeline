@@ -17,6 +17,8 @@ import { SITE } from '../site.ts';
 import Logo from './Logo.tsx';
 import ThemeToggle from './ThemeToggle.tsx';
 import HeaderMenu from './HeaderMenu.tsx';
+import SiteLinks from './SiteLinks.tsx';
+import '../styles/header.css';
 import BottomSheet, { type SheetState } from './BottomSheet.tsx';
 import { setPanelPref } from '../lib/panel.ts';
 import PanelResizer from './PanelResizer.tsx';
@@ -258,39 +260,11 @@ export default function App({ initial, base, initialId, initialPersonId = null }
           people={people}
           onPick={(id) => select(id, { focus: true })}
           onPickPerson={(pid) => selectPerson(pid)}
+          loading={!loaded}
         />
         {FILTER_ENABLED && <FilterMenu filter={filter} onChange={setFilter} />}
         <HeaderMenu>
-          <a className="header-link" href={`${base}/table/`} title="연표를 표로 보기 (인쇄용)">
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
-              <path d="M2 6h12M2 9.5h12M6 6v7.5" />
-            </svg>
-            <span>표</span>
-          </a>
-          <a className="header-link" href={`${base}/people/`} title="인물 목록">
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-              <circle cx="8" cy="5.5" r="2.6" />
-              <path d="M3 14c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3" />
-            </svg>
-            <span>인물</span>
-          </a>
-          <a className="header-link" href={`${base}/graph/`} title="모든 사건의 연결 관계 그래프">
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-              <circle cx="4" cy="4" r="2" />
-              <circle cx="12.2" cy="6" r="2" />
-              <circle cx="6" cy="12.4" r="2" />
-              <path d="M5.9 4.5l4.4 1M4.5 6l1 4.4M10.8 7.5l-3.4 3.4" />
-            </svg>
-            <span>연결 관계</span>
-          </a>
-          <a className="header-link" href={`${base}/about/`} title="사이트 소개와 출처">
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-              <circle cx="8" cy="8" r="6" />
-              <path d="M8 7.2v4M8 4.9v.1" />
-            </svg>
-            <span>소개</span>
-          </a>
+          <SiteLinks base={base} current="timeline" />
         </HeaderMenu>
         <ThemeToggle />
         <button
@@ -310,7 +284,7 @@ export default function App({ initial, base, initialId, initialPersonId = null }
           <div className="view-tabs" role="tablist" aria-label="보기 전환">
             {(['timeline', 'map', 'graph'] as const).map((v) => (
               <button key={v} role="tab" aria-selected={mobileView === v} onClick={() => showMobile(v)}>
-                {{ timeline: '타임라인', map: '지도', graph: '관계' }[v]}
+                {{ timeline: '타임라인', map: '지도', graph: '연결 관계' }[v]}
                 {v === 'graph' && selected && (
                   <span key={selectedId} className="tab-badge">
                     {linkCount}
@@ -399,8 +373,8 @@ export default function App({ initial, base, initialId, initialPersonId = null }
           type="button"
           className={`panel-rail ${selected || person ? 'has-pick' : ''}`}
           onClick={() => setPanelOpen(true)}
-          title="오른쪽 패널 펴기"
-          aria-label={`오른쪽 패널 펴기${selected ? `: ${selected.title}` : person ? `: ${person.name}` : ''}`}
+          title="눌러서 이 내용을 오른쪽에 펼쳐 보기"
+          aria-label={selected ? `${selected.title} 자세히 보기` : person ? `${person.name} 자세히 보기` : '사건 정보 펼쳐 보기'}
         >
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M10 4 6 8l4 4" />

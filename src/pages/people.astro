@@ -5,8 +5,7 @@ import { loadDataset } from '../data/load.ts';
 import { formatLifespan } from '../data/format.ts';
 import { eventSpan } from '../lib/timeScale.ts';
 import HeadCommon from '../components/HeadCommon.astro';
-import Logo from '../components/Logo.tsx';
-import SiteNav from '../components/SiteNav.astro';
+import SiteHeader from '../components/SiteHeader.tsx';
 import { SITE } from '../site.ts';
 import '../styles/table.css';
 
@@ -39,10 +38,7 @@ const total = enriched.filter((x) => x.first).length;
     <HeadCommon title={`인물로 보는 한국사 | ${SITE.name}`} description={`한국사의 주요 인물 ${total}명을 시대별로 모았습니다. 인물을 누르면 관련 사건을 타임라인과 지도에서 볼 수 있습니다.`} />
   </head>
   <body>
-    <header class="t-header">
-      <a class="t-brand" href={`${base}/`}><Logo size={24} /> {SITE.name}</a>
-      <SiteNav current="people" />
-    </header>
+    <SiteHeader client:load base={base} current="people" />
     <main class="t-main">
       <h1>인물로 보는 한국사</h1>
       <p class="t-lead">

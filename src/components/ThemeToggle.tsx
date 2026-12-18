@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LABEL, NEXT, getThemePref, setThemePref, type ThemePref } from '../lib/theme.ts';
 
-/** 화면 모드 버튼: 누를 때마다 시스템 설정 → 밝게 → 어둡게 순서로 바뀐다 */
+/** 화면 모드 버튼: 누를 때마다 자동(기기 설정) → 밝은 모드 → 어두운 모드 순서로 바뀐다 */
 export default function ThemeToggle() {
   // 서버에서 그릴 때는 알 수 없으므로 'system'으로 시작하고, 브라우저에서 저장된 값을 읽는다
   const [pref, setPref] = useState<ThemePref>('system');
@@ -15,8 +15,8 @@ export default function ThemeToggle() {
         setThemePref(next);
         setPref(next);
       }}
-      title={`화면 모드: ${LABEL[pref]} (누르면 ${LABEL[next]})`}
-      aria-label={`화면 모드: ${LABEL[pref]}. 누르면 ${LABEL[next]}`}
+      title={`화면: ${LABEL[pref]}${pref === 'system' ? '(기기 설정을 따름)' : ''} · 누르면 ${LABEL[next]}`}
+      aria-label={`화면: ${LABEL[pref]}. 누르면 ${LABEL[next]}`}
     >
       <ThemeIcon pref={pref} />
       <span>{LABEL[pref]}</span>

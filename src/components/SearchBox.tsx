@@ -11,12 +11,14 @@ interface Props {
   people: Person[];
   onPick: (id: string) => void;
   onPickPerson: (id: string) => void;
+  /** 검색 데이터를 아직 받는 중이면 "없음" 대신 기다리라고 알린다 */
+  loading?: boolean;
 }
 
 const MATCHED_LABEL = { title: '', tag: '태그', person: '인물', place: '장소', text: '설명' } as const;
 
 /** 사건 검색창. "/" 또는 ⌘K·Ctrl+K로 바로 쓸 수 있다. */
-export default function SearchBox({ events, places, eras, people, onPick, onPickPerson }: Props) {
+export default function SearchBox({ events, places, eras, people, onPick, onPickPerson, loading = false }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
@@ -34,6 +36,16 @@ export default function SearchBox({ events, places, eras, people, onPick, onPick
   const eraName = useMemo(() => new Map(eras.map((e) => [e.id, e])), [eras]);
 
   useEffect(() => setActive(0), [query]);
+
+  // 폰처럼 좁은 화면에서는 안내 문구가 잘리므로 짧게 보여 준다
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setNarrow(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   // 어디서든 "/" 나 ⌘K 로 검색창에 들어간다
   useEffect(() => {
@@ -102,7 +114,7 @@ export default function SearchBox({ events, places, eras, people, onPick, onPick
         ref={inputRef}
         type="search"
         value={query}
-        placeholder="사건·인물·장소 검색 (초성도 됩니다)"
+        placeholder={narrow ? '사건·인물·장소 검색' : '사건·인물·장소 검색 (초성도 됩니다)'}
         aria-label="사건 검색"
         role="combobox"
         aria-expanded={showList}
@@ -142,7 +154,9 @@ export default function SearchBox({ events, places, eras, people, onPick, onPick
           role="listbox"
           style={listMax ? { maxHeight: `min(${listMax}px, 60vh, 440px)` } : undefined}
         >
-          {hits.length === 0 && <li className="search-empty">"{query}"에 맞는 사건이 없습니다.</li>}
+          {hits.length === 0 && (
+            <li className="search-empty">{loading ? '검색할 자료를 불러오는 중입니다…' : `"${query}"에 맞는 사건이 없습니다.`}</li>
+          )}
           {hits.map((h, i) => {
             const common = {
               id: `search-${h.kind}-${h.id}`,

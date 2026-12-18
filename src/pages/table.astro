@@ -8,8 +8,7 @@ import { BANDS, bandOf } from '../lib/bands.ts';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/table.css';
 import HeadCommon from '../components/HeadCommon.astro';
-import Logo from '../components/Logo.tsx';
-import SiteNav from '../components/SiteNav.astro';
+import SiteHeader from '../components/SiteHeader.tsx';
 import { SITE } from '../site.ts';
 
 const { dataset } = loadDataset();
@@ -37,10 +36,7 @@ const namesOf = (ids: string[]) => ids.map((id) => personById.get(id)).filter((p
     />
   </head>
   <body>
-    <header class="t-header">
-      <a class="t-brand" href={`${base}/`}><Logo size={24} /> {SITE.name}</a>
-      <SiteNav current="table" />
-    </header>
+    <SiteHeader client:load base={base} current="table" />
     <main class="t-main">
       <h1>표로 보는 한국사 연표</h1>
       <p class="t-lead">

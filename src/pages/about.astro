@@ -2,8 +2,7 @@
 // 소개 페이지: 사이트가 무엇인지, 쓰는 법, 데이터 출처와 라이선스
 import { loadDataset } from '../data/load.ts';
 import HeadCommon from '../components/HeadCommon.astro';
-import Logo from '../components/Logo.tsx';
-import SiteNav from '../components/SiteNav.astro';
+import SiteHeader from '../components/SiteHeader.tsx';
 import { SITE } from '../site.ts';
 import '../styles/table.css';
 
@@ -20,10 +19,7 @@ const relations = dataset.events.reduce((s, e) => s + e.relations.length, 0);
     <HeadCommon title={`소개 | ${SITE.name}`} description={SITE.description} />
   </head>
   <body>
-    <header class="t-header">
-      <a class="t-brand" href={`${base}/`}><Logo size={24} /> {SITE.name}</a>
-      <SiteNav current="about" />
-    </header>
+    <SiteHeader client:load base={base} current="about" />
     <main class="t-main about">
       <p class="about-kicker">{SITE.tagline}</p>
       <h1>{SITE.name} 소개</h1>
@@ -42,7 +38,7 @@ const relations = dataset.events.reduce((s, e) => s + e.relations.length, 0);
         <li><strong>타임라인</strong> — 가로는 시간, 세로는 분야(정치·제도, 전쟁·외교, 경제·사회, 문화)입니다. 축소하면 핵심 사건만, 확대하면 상세 사건까지 보입니다.</li>
         <li><strong>세계사 나란히 보기</strong> — 시간 눈금 아래 한 줄에 같은 시기 중국 왕조와 세계 사건이 보입니다. 누르면 짧은 설명과 이어지는 한국사 사건이 뜨고, 오른쪽 아래 <strong>세계사</strong> 버튼으로 켜고 끕니다.</li>
         <li><strong>지도</strong> — 타임라인에 보이는 기간의 사건이 일어난 곳을 보여 줍니다. 배경 지도는 단순·지형·위성·상세 가운데 고를 수 있습니다.</li>
-        <li><strong>연결 관계</strong> — 고른 사건의 원인과 결과, 앞뒤 사건, 하위 사건을 그래프로 보여 줍니다. 타임라인에서 사건을 더블클릭해도 열립니다.</li>
+        <li><strong>연결 관계</strong> — 고른 사건의 원인과 결과, 앞뒤 사건, 하위 사건을 그래프로 보여 줍니다. 컴퓨터에서는 타임라인의 사건을 더블클릭해도 열리고, 폰에서는 사건을 고른 뒤 위쪽 ‘연결 관계’ 탭을 누르면 됩니다.</li>
         <li><strong>검색</strong> — <kbd>/</kbd> 키로 검색창에 들어갈 수 있고, 사건·인물·장소를 초성(예: ㅇㅈㅇㄹ)으로도 찾습니다.</li>
         <li><strong><a href={`${base}/people/`}>인물</a></strong> — 주요 인물을 시대별로 모아 볼 수 있고, 인물을 누르면 그 인물의 사건을 타임라인과 지도에서 강조해 보여 줍니다.</li>
         <li><strong><a href={`${base}/table/`}>표로 보기</a></strong> — 전체 연표를 시대별 표로 볼 수 있고 인쇄하기 좋습니다.</li>

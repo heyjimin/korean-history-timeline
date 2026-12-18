@@ -51,4 +51,5 @@ export function onThemeChange(cb: () => void): () => void {
 }
 
 export const NEXT: Record<ThemePref, ThemePref> = { system: 'light', light: 'dark', dark: 'system' };
-export const LABEL: Record<ThemePref, string> = { system: '시스템 설정', light: '밝게', dark: '어둡게' };
+/** 버튼에 보이는 이름. '시스템 설정'은 기기 설정 메뉴처럼 읽혀서 '자동 모드'라고 부른다 */
+export const LABEL: Record<ThemePref, string> = { system: '자동 모드', light: '밝은 모드', dark: '어두운 모드' };

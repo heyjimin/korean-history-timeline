@@ -1,16 +1,11 @@
 /* 연결 관계 페이지(/graph/): 위쪽 메뉴 아래를 그래프가 꽉 채운다 */
 .rel-body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
-/* 세로 flex 안에서는 margin: 0 auto 때문에 머리줄이 내용 폭으로 줄어 가운데로 몰리므로 다른 페이지처럼 가로로 꽉 채운다 */
-.rel-body .t-header { flex: none; align-self: stretch; margin: 0; }
 .rel-main { position: relative; flex: 1 1 auto; min-height: 0; }
 /* 화면 읽기 도구용 제목 (그래프 자리를 아끼려고 화면에는 감춘다) */
 .rel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 .rel-stage { position: absolute; inset: 0; }
 .rel-stage > .graph-wrap { position: absolute; inset: 0; min-height: 0; }
 .rel-loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.9rem; }
-
-/* 다른 정적 페이지와 같게: 760px보다 넓으면 화면 모드 버튼에 글자도 보인다 */
-@media (min-width: 761px) { .rel-body .theme-toggle span { display: inline; } }
 
 /* 고른 사건 카드: 넓은 화면은 오른쪽 아래, 휴대폰은 아래쪽에 붙인다 */
 .rel-card {

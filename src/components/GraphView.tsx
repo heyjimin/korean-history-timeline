@@ -27,7 +27,15 @@ function cssVar(name: string, fallback: string): string {
   return v || fallback;
 }
 
+/** 좁은 화면(휴대폰)인지. 이때는 글씨를 키우고 처음에는 직접 연결만 보여 준다 */
+const NARROW_QUERY = '(max-width: 767px)';
+function isNarrow(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia(NARROW_QUERY).matches;
+}
+
 function stylesheet(): StylesheetJson {
+  // 휴대폰에서는 그래프가 작게 그려지므로 글씨를 조금 키운다
+  const narrow = isNarrow();
   const fg = cssVar('--fg', '#1f1d1a');
   const bg = cssVar('--bg', '#fbfaf7');
   const muted = cssVar('--muted', '#6b665e');
@@ -40,12 +48,12 @@ function stylesheet(): StylesheetJson {
       style: {
         label: 'data(label)',
         'font-family': '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif',
-        'font-size': 11,
+        'font-size': narrow ? 13 : 11,
         color: fg,
         'text-valign': 'bottom',
         'text-margin-y': 4,
         'text-wrap': 'wrap',
-        'text-max-width': '96px',
+        'text-max-width': narrow ? '120px' : '96px',
         'text-background-color': bg,
         'text-background-opacity': 0.85,
         'text-background-padding': '1px',
@@ -60,7 +68,9 @@ function stylesheet(): StylesheetJson {
     { selector: 'node[depth = 2]', style: { opacity: 0.75 } },
     {
       selector: 'node[depth = 0]',
-      style: { width: 26, height: 26, 'background-color': accent, 'border-color': accent, 'font-size': 13, 'font-weight': 'bold', color: accent },
+      style: {
+        width: 26, height: 26, 'background-color': accent, 'border-color': accent, 'font-size': narrow ? 15 : 13, 'font-weight': 'bold', color: accent,
+      },
     },
     { selector: 'node:active', style: { 'overlay-opacity': 0.1 } },
     {
@@ -86,6 +96,10 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible 
   const cyRef = useRef<Core | null>(null);
   const [ready, setReady] = useState(false);
   const [depth, setDepth] = useState<1 | 2>(2);
+  // 휴대폰에서는 2단계까지 보이면 사건이 너무 빽빽하므로 직접 연결부터 보여 준다
+  useEffect(() => {
+    if (isNarrow()) setDepth(1);
+  }, []);
   // 칸 크기가 바뀔 때마다 늘어나 배치를 다시 한다
   const [sizeKey, setSizeKey] = useState(0);
   const onSelectRef = useRef(onSelect);

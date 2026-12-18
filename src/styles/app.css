@@ -460,6 +460,11 @@ kbd { font: inherit; font-size: 0.75rem; padding: 0 5px; border: 1px solid var(-
   .sheet-peek .sheet-body { cursor: pointer; }
   .sheet .panel-close { top: 0; }
   .panel h1 { font-size: 1.2rem; }
+  /* 관계 그래프: 손가락으로 누르기 쉬운 버튼, 그래프를 덜 가리는 작은 범례 */
+  .graph-controls button { min-height: 36px; padding: 0 12px; font-size: 0.8rem; }
+  .graph-note { top: 56px; left: 10px; right: 10px; }
+  .graph-legend { gap: 2px 10px; padding: 4px 8px; font-size: 0.7rem; }
+  .graph-legend i { width: 14px; }
 }
 
 /* 화면 모드 버튼: 좁은 화면에서는 아이콘만 */

@@ -53,6 +53,8 @@ function stylesheet(): StylesheetJson {
       selector: 'node',
       style: {
         label: 'data(label)',
+        // 동그라미뿐 아니라 이름 글자를 눌러도 그 사건이 골라지게 한다
+        'text-events': 'yes',
         'font-family': '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif',
         'font-size': narrow ? 13 : 11,
         color: fg,
@@ -104,7 +106,7 @@ function stylesheet(): StylesheetJson {
       selector: 'node.band',
       style: {
         shape: 'rectangle', width: 'data(w)', height: 'data(h)', label: '', 'border-width': 0,
-        'background-color': bandAlt, 'background-opacity': 1, events: 'no', 'z-index': 0,
+        'background-color': bandAlt, 'background-opacity': 1, events: 'no', 'text-events': 'no', 'z-index': 0,
       },
     },
     { selector: 'node.band.plain', style: { 'background-opacity': 0 } },
@@ -112,13 +114,13 @@ function stylesheet(): StylesheetJson {
       selector: 'node.eraline',
       style: {
         shape: 'rectangle', width: 1.5, height: 'data(h)', label: '', 'border-width': 0,
-        'background-color': 'data(color)', 'background-opacity': 0.35, events: 'no', 'z-index': 1,
+        'background-color': 'data(color)', 'background-opacity': 0.35, events: 'no', 'text-events': 'no', 'z-index': 1,
       },
     },
     {
       selector: 'node.era',
       style: {
-        width: 1, height: 1, 'border-width': 0, 'background-opacity': 0, events: 'no', 'z-index': 12,
+        width: 1, height: 1, 'border-width': 0, 'background-opacity': 0, events: 'no', 'text-events': 'no', 'z-index': 12,
         'text-halign': 'right', 'text-valign': 'center', 'text-margin-x': 4, 'text-wrap': 'none',
         'font-size': narrow ? 14 : 13, 'font-weight': 'bold', color: 'data(color)', 'text-background-opacity': 0,
         'min-zoomed-font-size': 6,
@@ -127,7 +129,7 @@ function stylesheet(): StylesheetJson {
     {
       selector: 'node.bandlabel',
       style: {
-        width: 1, height: 1, 'border-width': 0, 'background-opacity': 0, events: 'no', 'z-index': 12,
+        width: 1, height: 1, 'border-width': 0, 'background-opacity': 0, events: 'no', 'text-events': 'no', 'z-index': 12,
         'text-halign': 'left', 'text-valign': 'center', 'text-wrap': 'none',
         'font-size': narrow ? 13 : 12, 'font-weight': 'bold', color: muted, 'text-background-opacity': 0,
         'min-zoomed-font-size': 6,

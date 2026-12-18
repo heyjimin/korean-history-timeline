@@ -1,0 +1,196 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { HistoryEvent, WorldEvent } from '../data/schema.ts';
+import { TimeScale, eventSpan } from '../lib/timeScale.ts';
+import { estimateLabelWidth, layoutLanes } from '../lib/layout.ts';
+import { REGION_COLORS, periodDisplaySpans, worldPoints } from '../lib/world.ts';
+import { formatDate } from '../data/format.ts';
+
+interface Props {
+  world: WorldEvent[];
+  /** 팝업에서 이어지는 한국사 사건 이름을 보여 주려고 쓴다 */
+  koreanById: Map<string, HistoryEvent>;
+  scale: TimeScale;
+  k: number;
+  tx: number;
+  width: number;
+  top: number;
+  height: number;
+  /** 상세 사건이 나타나기 시작하는 확대 정도 (1년당 픽셀, 한국사 띠와 같은 값) */
+  detailMinPxPerYear: number;
+  onSelectKorean: (id: string) => void;
+}
+
+/** 시기 막대 줄 높이 */
+const PERIOD_H = 14;
+
+/**
+ * 세계사 띠: 시간 눈금 바로 아래 한 줄.
+ * 위쪽에는 중국 왕조 막대, 아래쪽에는 세계 사건 점과 이름. 누르면 짧은 설명 팝업이 뜬다.
+ */
+export default function WorldBand({ world, koreanById, scale, k, tx, width, top, height, detailMinPxPerYear, onSelectKorean }: Props) {
+  const [pickedId, setPickedId] = useState<string | null>(null);
+  const popRef = useRef<HTMLDivElement>(null);
+  const toScreen = (t: number) => scale.x(t) * k + tx;
+
+  const byId = useMemo(() => new Map(world.map((w) => [w.id, w])), [world]);
+  const periods = useMemo(() => periodDisplaySpans(world.filter((w) => w.kind === 'period')), [world]);
+  const points = useMemo(() => worldPoints(world), [world]);
+  const spans = useMemo(() => new Map(points.map((w) => [w.id, eventSpan(w.date)])), [points]);
+
+  // 사건 점: 한국사 띠와 같은 규칙으로 한 줄에 놓는다 (자리가 없으면 핵심은 점만, 상세는 숨김)
+  const placements = useMemo(() => {
+    const items = points
+      .filter((w) => {
+        if (w.importance === 'core' || w.id === pickedId) return true;
+        const seg = scale.segmentAt(spans.get(w.id)![0]);
+        return scale.pxPerYear(seg) * k >= detailMinPxPerYear;
+      })
+      .map((w) => {
+        const [s, e] = spans.get(w.id)!;
+        return {
+          id: w.id,
+          core: w.importance === 'core' || w.id === pickedId,
+          x0: toScreen(s),
+          x1: toScreen(e),
+          labelWidth: estimateLabelWidth(w.title) * 0.9,
+        };
+      })
+      .filter((i) => i.x1 > -300 && i.x0 < width + 300);
+    return layoutLanes(items, 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [points, spans, scale, k, tx, width, pickedId, detailMinPxPerYear]);
+
+  // 팝업 밖을 누르거나 Esc를 누르면 닫는다
+  useEffect(() => {
+    if (!pickedId) return;
+    const onDown = (e: PointerEvent) => {
+      const target = e.target as Element | null;
+      if (popRef.current?.contains(target) || target?.closest?.('.tl-world-item')) return;
+      setPickedId(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPickedId(null);
+    };
+    document.addEventListener('pointerdown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [pickedId]);
+
+  const toggle = (id: string) => setPickedId((cur) => (cur === id ? null : id));
+  const picked = pickedId ? byId.get(pickedId) : undefined;
+
+  // 팝업 위치: 고른 항목의 시작점 근처, 화면 밖으로 나가지 않게
+  let popLeft = 8;
+  const popWidth = Math.min(300, width - 16);
+  if (picked) {
+    const [s, e] = eventSpan(picked.date);
+    const anchor = picked.kind === 'period' ? Math.min(Math.max(toScreen(s), 0), width) : toScreen(s);
+    const x = picked.kind === 'period' ? Math.max(anchor, Math.min(toScreen(e), width) - popWidth) : anchor - 20;
+    popLeft = Math.min(Math.max(x, 8), width - popWidth - 8);
+  }
+
+  return (
+    <>
+      <div className="tl-world" style={{ top, height }}>
+        <span className="tl-world-label" aria-hidden="true">세계사</span>
+        {periods.map((p) => {
+          const x0 = toScreen(p.start);
+          const x1 = toScreen(p.end);
+          if (x1 < 0 || x0 > width) return null;
+          const left = Math.max(x0, 0);
+          const w = Math.min(x1, width) - left;
+          const ev = byId.get(p.id)!;
+          return (
+            <button
+              key={p.id}
+              className={`tl-world-item tl-world-period ${p.id === pickedId ? 'picked' : ''}`}
+              style={{ left, width: Math.max(w, 2), top: 2, height: PERIOD_H, ['--region' as string]: REGION_COLORS[ev.region] }}
+              onClick={() => toggle(p.id)}
+              aria-pressed={p.id === pickedId}
+              aria-label={`${ev.title} (${formatDate(ev.date)})`}
+            >
+              {w > 26 && <span>{ev.title}</span>}
+            </button>
+          );
+        })}
+        {placements.map((p) => {
+          const ev = byId.get(p.id)!;
+          const [s, e] = spans.get(p.id)!;
+          const x0 = toScreen(s);
+          const barW = Math.max(toScreen(e) - x0, 0);
+          const style = { ['--region' as string]: REGION_COLORS[ev.region] };
+          const cls = `tl-world-item tl-world-event ${ev.importance} ${p.id === pickedId ? 'picked' : ''}`;
+          if (p.mode === 'dot') {
+            return (
+              <button
+                key={p.id}
+                className={`${cls} dot-only`}
+                style={{ ...style, left: x0 - 4, top: PERIOD_H + 9 }}
+                onClick={() => toggle(p.id)}
+                aria-label={ev.title}
+                title={ev.title}
+              />
+            );
+          }
+          return (
+            <div key={p.id}>
+              {barW > 8 && <span className="tl-world-bar" style={{ ...style, left: x0, top: PERIOD_H + 12, width: barW }} />}
+              <button
+                className={cls}
+                style={{ ...style, left: x0 - 4, top: PERIOD_H + 4 }}
+                onClick={() => toggle(p.id)}
+                aria-pressed={p.id === pickedId}
+              >
+                <span className="tl-world-dot" />
+                <span className="tl-world-name">{ev.title}</span>
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      {picked && (
+        <div
+          ref={popRef}
+          className="tl-world-pop"
+          role="dialog"
+          aria-label={picked.title}
+          style={{ left: popLeft, top: top + height + 4, width: popWidth, ['--region' as string]: REGION_COLORS[picked.region] }}
+        >
+          <button className="tl-world-pop-close" onClick={() => setPickedId(null)} aria-label="닫기">
+            ×
+          </button>
+          <div className="tl-world-pop-meta">
+            <span className="tl-world-chip">{picked.region}</span>
+            <span>{formatDate(picked.date)}</span>
+          </div>
+          <strong className="tl-world-pop-title">{picked.title}</strong>
+          <p>{picked.summary}</p>
+          {picked.korea.some((id) => koreanById.has(id)) && (
+            <div className="tl-world-pop-links">
+              <span>이어지는 한국사</span>
+              {picked.korea
+                .filter((id) => koreanById.has(id))
+                .map((id) => (
+                  <button
+                    key={id}
+                    onClick={() => {
+                      setPickedId(null);
+                      onSelectKorean(id);
+                    }}
+                  >
+                    {koreanById.get(id)!.title}
+                  </button>
+                ))}
+            </div>
+          )}
+          <a className="tl-world-pop-source" href={picked.sources[0]!.url} target="_blank" rel="noreferrer">
+            {picked.sources[0]!.name}
+          </a>
+        </div>
+      )}
+    </>
+  );
+}

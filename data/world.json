@@ -1,0 +1,2772 @@
+{
+  "events": [
+    {
+      "id": "shang",
+      "kind": "period",
+      "title": "상(은)",
+      "date": {
+        "start": {
+          "year": -1600
+        },
+        "end": {
+          "year": -1046
+        },
+        "approximate": true
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "황허 유역에 선 중국의 이른 왕조. 갑골 문자를 남겼다. 시작 연도는 추정이다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "zhou",
+      "kind": "period",
+      "title": "주",
+      "date": {
+        "start": {
+          "year": -1046
+        },
+        "end": {
+          "year": -256
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "상을 무너뜨린 왕조. 기원전 770년 동쪽으로 옮긴 뒤로는 춘추·전국 시대의 혼란이 이어졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "qin",
+      "kind": "period",
+      "title": "진",
+      "date": {
+        "start": {
+          "year": -221
+        },
+        "end": {
+          "year": -206
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "중국을 처음 통일한 왕조. 시황제가 죽은 뒤 곧 무너졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "han",
+      "kind": "period",
+      "title": "한",
+      "date": {
+        "start": {
+          "year": -202
+        },
+        "end": {
+          "year": 220
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "진에 이어 중국을 다스린 왕조. 무제 때 고조선을 무너뜨리고 군현을 두었다. 중간에 신(8~23년)이 끼어 전한과 후한으로 나뉜다.",
+      "korea": [
+        "gojoseon-fall",
+        "han-commanderies"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "wei-jin",
+      "kind": "period",
+      "title": "위진 남북조",
+      "date": {
+        "start": {
+          "year": 220
+        },
+        "end": {
+          "year": 589
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "후한이 무너진 뒤 위·촉·오 삼국, 진(晉), 남북조로 이어진 분열기. 위의 관구검이 고구려를 침입했다.",
+      "korea": [
+        "gwanggu-invasion"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "sui",
+      "kind": "period",
+      "title": "수",
+      "date": {
+        "start": {
+          "year": 581
+        },
+        "end": {
+          "year": 618
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "남북조를 통일한 왕조. 고구려를 여러 차례 침입했다가 실패하고 곧 무너졌다.",
+      "korea": [
+        "sui-first-invasion",
+        "salsu-battle"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "tang",
+      "kind": "period",
+      "title": "당",
+      "date": {
+        "start": {
+          "year": 618
+        },
+        "end": {
+          "year": 907
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "수에 이어 선 왕조. 신라와 손잡고 백제·고구려를 무너뜨린 뒤 나·당 전쟁을 치렀다.",
+      "korea": [
+        "naedang-alliance",
+        "naedang-war"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "five-dynasties",
+      "kind": "period",
+      "title": "오대 십국",
+      "date": {
+        "start": {
+          "year": 907
+        },
+        "end": {
+          "year": 960
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "당이 무너진 뒤 북쪽에 다섯 왕조가 차례로 서고 남쪽에 여러 나라가 나뉜 시기. 960년 송이 서면서 오대가 끝났다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "kind": "period",
+      "title": "송",
+      "date": {
+        "start": {
+          "year": 960
+        },
+        "end": {
+          "year": 1279
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "오대를 끝낸 왕조. 1127년 금에 밀려 남쪽으로 옮겨 남송이 되었고 1279년 원에 멸망했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "yuan",
+      "kind": "period",
+      "title": "원",
+      "date": {
+        "start": {
+          "year": 1271
+        },
+        "end": {
+          "year": 1368
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "몽골의 쿠빌라이가 세운 왕조. 고려는 원의 간섭을 받았다.",
+      "korea": [
+        "yuan-interference"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "ming",
+      "kind": "period",
+      "title": "명",
+      "date": {
+        "start": {
+          "year": 1368
+        },
+        "end": {
+          "year": 1644
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "주원장이 원을 몰아내고 세운 왕조. 임진왜란 때 조선에 원군을 보냈다.",
+      "korea": [
+        "imjin-war"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "qing",
+      "kind": "period",
+      "title": "청",
+      "date": {
+        "start": {
+          "year": 1636
+        },
+        "end": {
+          "year": 1912
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "여진의 후금이 1636년 국호를 바꾼 왕조. 1644년 베이징에 들어가 중국을 다스렸고, 1911년 신해혁명으로 무너졌다.",
+      "korea": [
+        "byeongja-horan"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "roc",
+      "kind": "period",
+      "title": "중화민국",
+      "date": {
+        "start": {
+          "year": 1912
+        },
+        "end": {
+          "year": 1949
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "신해혁명으로 선 공화국. 대한민국 임시 정부가 그 땅에서 활동했다. 1949년 국공 내전에 져 타이완으로 옮겼다.",
+      "korea": [
+        "provisional-government"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 중국의 역사",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EA%B5%AD%EC%9D%98_%EC%97%AD%EC%82%AC"
+        }
+      ]
+    },
+    {
+      "id": "cuneiform",
+      "title": "메소포타미아, 쐐기 문자 사용",
+      "date": {
+        "start": {
+          "year": -3200
+        },
+        "approximate": true
+      },
+      "region": "그 밖",
+      "importance": "core",
+      "summary": "수메르 사람들이 점토판에 쐐기 문자를 새기기 시작했다. 가장 이른 문자 가운데 하나다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 쐐기 문자",
+          "url": "https://ko.wikipedia.org/wiki/%EC%90%90%EA%B8%B0_%EB%AC%B8%EC%9E%90"
+        }
+      ]
+    },
+    {
+      "id": "egypt-unification",
+      "title": "이집트 통일 왕조 성립",
+      "date": {
+        "start": {
+          "year": -3100
+        },
+        "approximate": true
+      },
+      "region": "그 밖",
+      "importance": "detail",
+      "summary": "나일강 유역의 위·아래 이집트가 하나로 합쳐져 파라오가 다스리는 왕조가 시작되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 고대 이집트",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EB%8C%80_%EC%9D%B4%EC%A7%91%ED%8A%B8"
+        }
+      ]
+    },
+    {
+      "id": "indus",
+      "title": "인더스 문명 번성",
+      "date": {
+        "start": {
+          "year": -2600
+        },
+        "end": {
+          "year": -1900
+        },
+        "approximate": true
+      },
+      "region": "그 밖",
+      "importance": "detail",
+      "summary": "인더스강 유역에 하라파·모헨조다로 같은 계획 도시가 번성했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 인더스 문명",
+          "url": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EB%8D%94%EC%8A%A4_%EB%AC%B8%EB%AA%85"
+        }
+      ]
+    },
+    {
+      "id": "great-pyramid",
+      "title": "기자의 대피라미드 건설",
+      "date": {
+        "start": {
+          "year": -2560
+        },
+        "approximate": true
+      },
+      "region": "그 밖",
+      "importance": "core",
+      "summary": "이집트 고왕국의 쿠푸 왕 때 기자에 대피라미드를 세웠다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 기자의 대피라미드",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%9E%90%EC%9D%98_%EB%8C%80%ED%94%BC%EB%9D%BC%EB%AF%B8%EB%93%9C"
+        }
+      ]
+    },
+    {
+      "id": "hammurabi",
+      "title": "함무라비 법전",
+      "date": {
+        "start": {
+          "year": -1754
+        },
+        "approximate": true
+      },
+      "region": "그 밖",
+      "importance": "core",
+      "summary": "바빌로니아의 함무라비 왕이 282개 조항의 법을 돌기둥에 새겼다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 함무라비 법전",
+          "url": "https://ko.wikipedia.org/wiki/%ED%95%A8%EB%AC%B4%EB%9D%BC%EB%B9%84_%EB%B2%95%EC%A0%84"
+        }
+      ]
+    },
+    {
+      "id": "ancient-olympics",
+      "title": "고대 올림픽 시작",
+      "date": {
+        "start": {
+          "year": -776
+        },
+        "approximate": true
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "그리스 올림피아에서 제우스에게 바치는 경기가 열렸다. 전통적으로 기원전 776년을 첫 대회로 친다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 고대 올림픽",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EB%8C%80_%EC%98%AC%EB%A6%BC%ED%94%BD"
+        }
+      ]
+    },
+    {
+      "id": "confucius",
+      "title": "공자 탄생",
+      "date": {
+        "start": {
+          "year": -551
+        },
+        "approximate": true
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "춘추 시대 노나라에서 공자가 태어났다. 그의 가르침은 유교가 되어 한국에도 큰 영향을 주었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 공자",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B3%B5%EC%9E%90"
+        }
+      ]
+    },
+    {
+      "id": "persian-wars",
+      "title": "페르시아 전쟁",
+      "date": {
+        "start": {
+          "year": -499
+        },
+        "end": {
+          "year": -449
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "그리스 도시 국가들이 페르시아 제국의 침입을 막아 냈다. 마라톤 전투(기원전 490년)와 살라미스 해전(기원전 480년)이 유명하다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 페르시아 전쟁",
+          "url": "https://ko.wikipedia.org/wiki/%ED%8E%98%EB%A5%B4%EC%8B%9C%EC%95%84_%EC%A0%84%EC%9F%81"
+        }
+      ]
+    },
+    {
+      "id": "alexander",
+      "title": "알렉산드로스의 동방 원정",
+      "date": {
+        "start": {
+          "year": -334
+        },
+        "end": {
+          "year": -323
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "마케도니아의 알렉산드로스가 페르시아를 무너뜨리고 인도 서북부까지 원정했다. 그리스와 동방의 문화가 섞인 헬레니즘 문화가 퍼졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 알렉산드로스 대왕",
+          "url": "https://ko.wikipedia.org/wiki/%EC%95%8C%EB%A0%89%EC%82%B0%EB%93%9C%EB%A1%9C%EC%8A%A4_%EB%8C%80%EC%99%95"
+        }
+      ]
+    },
+    {
+      "id": "punic-wars",
+      "title": "포에니 전쟁",
+      "date": {
+        "start": {
+          "year": -264
+        },
+        "end": {
+          "year": -146
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "로마가 지중해 패권을 두고 카르타고와 세 차례 싸워 이겼다. 한니발의 알프스 넘기가 유명하다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 포에니 전쟁",
+          "url": "https://ko.wikipedia.org/wiki/%ED%8F%AC%EC%97%90%EB%8B%88_%EC%A0%84%EC%9F%81"
+        }
+      ]
+    },
+    {
+      "id": "qin-unification",
+      "title": "진, 중국 통일",
+      "date": {
+        "start": {
+          "year": -221
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "진나라 왕 정이 전국 시대의 여섯 나라를 무너뜨리고 스스로 시황제라 불렀다. 문자·화폐·도량형을 하나로 맞췄다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 진시황",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A7%84%EC%8B%9C%ED%99%A9"
+        }
+      ]
+    },
+    {
+      "id": "han-wudi",
+      "title": "한 무제 즉위",
+      "date": {
+        "start": {
+          "year": -141
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "한 무제가 즉위해 흉노를 치고 영토를 넓혔다. 기원전 108년에는 고조선을 무너뜨리고 군현을 두었다.",
+      "korea": [
+        "gojoseon-fall",
+        "han-commanderies"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 한 무제",
+          "url": "https://ko.wikipedia.org/wiki/%ED%95%9C_%EB%AC%B4%EC%A0%9C"
+        }
+      ]
+    },
+    {
+      "id": "zhang-qian",
+      "title": "장건, 서역으로 출발",
+      "date": {
+        "start": {
+          "year": -139
+        },
+        "approximate": true
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "한 무제가 흉노를 함께 칠 나라를 찾으려 장건을 서역에 보냈다. 이 길이 뒤에 비단길로 이어졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 장건",
+          "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EA%B1%B4"
+        }
+      ]
+    },
+    {
+      "id": "caesar",
+      "title": "카이사르 암살",
+      "date": {
+        "start": {
+          "year": -44,
+          "month": 3,
+          "day": 15
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "로마의 독재관 카이사르가 원로원 회의장에서 암살되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 율리우스 카이사르",
+          "url": "https://ko.wikipedia.org/wiki/%EC%9C%A8%EB%A6%AC%EC%9A%B0%EC%8A%A4_%EC%B9%B4%EC%9D%B4%EC%82%AC%EB%A5%B4"
+        }
+      ]
+    },
+    {
+      "id": "augustus",
+      "title": "로마 제정 시작",
+      "date": {
+        "start": {
+          "year": -27
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "옥타비아누스가 원로원에게서 아우구스투스라는 칭호를 받아 사실상 첫 황제가 되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 아우구스투스",
+          "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%9A%B0%EA%B5%AC%EC%8A%A4%ED%88%AC%EC%8A%A4"
+        }
+      ]
+    },
+    {
+      "id": "cai-lun",
+      "title": "채륜, 종이 제조법 개량",
+      "date": {
+        "start": {
+          "year": 105
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "후한의 채륜이 나무껍질과 헝겊 등으로 종이 만드는 법을 개량해 황제에게 바쳤다.",
+      "korea": [
+        "damjing"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 채륜",
+          "url": "https://ko.wikipedia.org/wiki/%EC%B1%84%EB%A5%9C"
+        }
+      ]
+    },
+    {
+      "id": "yellow-turbans",
+      "title": "황건적의 난",
+      "date": {
+        "start": {
+          "year": 184
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "후한 말 장각이 이끈 농민 반란이 일어나 후한이 크게 흔들렸다. 이후 위·촉·오 삼국 시대로 이어졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 황건적의 난",
+          "url": "https://ko.wikipedia.org/wiki/%ED%99%A9%EA%B1%B4%EC%A0%81%EC%9D%98_%EB%82%9C"
+        }
+      ]
+    },
+    {
+      "id": "edict-of-milan",
+      "title": "밀라노 칙령 (크리스트교 공인)",
+      "date": {
+        "start": {
+          "year": 313
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "로마 황제 콘스탄티누스가 크리스트교를 공인했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 밀라노 칙령",
+          "url": "https://ko.wikipedia.org/wiki/%EB%B0%80%EB%9D%BC%EB%85%B8_%EC%B9%99%EB%A0%B9"
+        }
+      ]
+    },
+    {
+      "id": "germanic-migration",
+      "title": "게르만족의 대이동 시작",
+      "date": {
+        "start": {
+          "year": 375
+        },
+        "approximate": true
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "훈족에 밀린 게르만족이 로마 제국 안으로 옮겨 오기 시작했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 게르만족의 대이동",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B2%8C%EB%A5%B4%EB%A7%8C%EC%A1%B1%EC%9D%98_%EB%8C%80%EC%9D%B4%EB%8F%99"
+        }
+      ]
+    },
+    {
+      "id": "rome-split",
+      "title": "로마 제국 동서 분열",
+      "date": {
+        "start": {
+          "year": 395
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "테오도시우스 황제가 죽은 뒤 로마 제국이 동로마와 서로마로 나뉘었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 로마 제국",
+          "url": "https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%A7%88_%EC%A0%9C%EA%B5%AD"
+        }
+      ]
+    },
+    {
+      "id": "western-rome-fall",
+      "title": "서로마 제국 멸망",
+      "date": {
+        "start": {
+          "year": 476
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "게르만족 용병 대장 오도아케르가 서로마 황제를 몰아내 서로마 제국이 끝났다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 서로마 제국",
+          "url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EB%A1%9C%EB%A7%88_%EC%A0%9C%EA%B5%AD"
+        }
+      ]
+    },
+    {
+      "id": "sui-unification",
+      "title": "수, 중국 통일",
+      "date": {
+        "start": {
+          "year": 589
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "수 문제가 남조의 진(陳)을 무너뜨려 오랜 분열을 끝내고 중국을 다시 통일했다. 이후 고구려를 여러 차례 침입했다.",
+      "korea": [
+        "sui-first-invasion",
+        "salsu-battle"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 수나라",
+          "url": "https://ko.wikipedia.org/wiki/%EC%88%98%EB%82%98%EB%9D%BC"
+        }
+      ]
+    },
+    {
+      "id": "hijra",
+      "title": "무함마드의 메디나 이주 (헤지라)",
+      "date": {
+        "start": {
+          "year": 622
+        }
+      },
+      "region": "그 밖",
+      "importance": "core",
+      "summary": "무함마드가 메카에서 메디나로 옮겨 가 이슬람 공동체를 세웠다. 이 해가 이슬람력 원년이다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 무함마드",
+          "url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%ED%95%A8%EB%A7%88%EB%93%9C"
+        }
+      ]
+    },
+    {
+      "id": "tang-taizong",
+      "title": "당 태종 즉위",
+      "date": {
+        "start": {
+          "year": 626
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "당 태종이 즉위해 '정관의 치'라 불리는 안정기를 열었다. 645년에는 고구려를 직접 침입했다.",
+      "korea": [
+        "ansi-battle"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 당 태종",
+          "url": "https://ko.wikipedia.org/wiki/%EB%8B%B9_%ED%83%9C%EC%A2%85"
+        }
+      ]
+    },
+    {
+      "id": "taika-reform",
+      "title": "다이카 개신",
+      "date": {
+        "start": {
+          "year": 645
+        }
+      },
+      "region": "일본",
+      "importance": "core",
+      "summary": "나카노오에 황자 등이 소가씨를 몰아내고 당의 제도를 본떠 천황 중심의 정치 개혁을 시작했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 다이카 개신",
+          "url": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EC%9D%B4%EC%B9%B4_%EA%B0%9C%EC%8B%A0"
+        }
+      ]
+    },
+    {
+      "id": "umayyad",
+      "title": "우마이야 왕조 성립",
+      "date": {
+        "start": {
+          "year": 661
+        }
+      },
+      "region": "그 밖",
+      "importance": "detail",
+      "summary": "무아위야가 칼리프가 되어 다마스쿠스를 수도로 한 우마이야 왕조를 열었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 우마이야 왕조",
+          "url": "https://ko.wikipedia.org/wiki/%EC%9A%B0%EB%A7%88%EC%9D%B4%EC%95%BC_%EC%99%95%EC%A1%B0"
+        }
+      ]
+    },
+    {
+      "id": "taiho-code",
+      "title": "다이호 율령 반포",
+      "date": {
+        "start": {
+          "year": 701
+        }
+      },
+      "region": "일본",
+      "importance": "detail",
+      "summary": "일본이 당의 율령을 본뜬 다이호 율령을 반포해 율령 국가 체제를 갖췄다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 다이호 율령",
+          "url": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EC%9D%B4%ED%98%B8_%EC%9C%A8%EB%A0%B9"
+        }
+      ]
+    },
+    {
+      "id": "nara-period",
+      "title": "나라 시대 시작 (헤이조쿄 천도)",
+      "date": {
+        "start": {
+          "year": 710
+        }
+      },
+      "region": "일본",
+      "importance": "detail",
+      "summary": "일본이 당의 장안을 본뜬 새 수도 헤이조쿄(지금의 나라)로 옮겼다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 나라 시대",
+          "url": "https://ko.wikipedia.org/wiki/%EB%82%98%EB%9D%BC_%EC%8B%9C%EB%8C%80"
+        }
+      ]
+    },
+    {
+      "id": "abbasid",
+      "title": "아바스 왕조 성립",
+      "date": {
+        "start": {
+          "year": 750
+        }
+      },
+      "region": "그 밖",
+      "importance": "detail",
+      "summary": "우마이야 왕조가 무너지고 아바스 왕조가 들어섰다. 뒤에 바그다드를 새 수도로 삼았다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 아바스 왕조",
+          "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%B0%94%EC%8A%A4_%EC%99%95%EC%A1%B0"
+        }
+      ]
+    },
+    {
+      "id": "talas",
+      "title": "탈라스 전투",
+      "date": {
+        "start": {
+          "year": 751
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "고구려 유민 출신 당나라 장수 고선지가 이끈 당군이 아바스 왕조 군대에 졌다. 이때 포로를 통해 제지술이 서쪽으로 전해졌다고 한다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 탈라스 전투",
+          "url": "https://ko.wikipedia.org/wiki/%ED%83%88%EB%9D%BC%EC%8A%A4_%EC%A0%84%ED%88%AC"
+        }
+      ]
+    },
+    {
+      "id": "an-lushan",
+      "title": "안사의 난",
+      "date": {
+        "start": {
+          "year": 755
+        },
+        "end": {
+          "year": 763
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "당의 절도사 안녹산과 사사명이 일으킨 반란으로 당이 크게 약해졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 안사의 난",
+          "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%82%AC%EC%9D%98_%EB%82%9C"
+        }
+      ]
+    },
+    {
+      "id": "heian-period",
+      "title": "헤이안 시대 시작 (헤이안쿄 천도)",
+      "date": {
+        "start": {
+          "year": 794
+        }
+      },
+      "region": "일본",
+      "importance": "detail",
+      "summary": "간무 천황이 수도를 헤이안쿄(지금의 교토)로 옮겼다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 헤이안 시대",
+          "url": "https://ko.wikipedia.org/wiki/%ED%97%A4%EC%9D%B4%EC%95%88_%EC%8B%9C%EB%8C%80"
+        }
+      ]
+    },
+    {
+      "id": "charlemagne",
+      "title": "카롤루스 대제, 서로마 황제 대관",
+      "date": {
+        "start": {
+          "year": 800,
+          "month": 12,
+          "day": 25
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "프랑크 왕국의 카롤루스가 교황에게서 서로마 황제의 관을 받았다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 카롤루스 대제",
+          "url": "https://ko.wikipedia.org/wiki/%EC%B9%B4%EB%A1%A4%EB%A3%A8%EC%8A%A4_%EB%8C%80%EC%A0%9C"
+        }
+      ]
+    },
+    {
+      "id": "verdun",
+      "title": "베르됭 조약",
+      "date": {
+        "start": {
+          "year": 843
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "프랑크 왕국이 셋으로 나뉘어 뒤에 프랑스·독일·이탈리아의 바탕이 되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 베르됭 조약",
+          "url": "https://ko.wikipedia.org/wiki/%EB%B2%A0%EB%A5%B4%EB%90%AD_%EC%A1%B0%EC%95%BD"
+        }
+      ]
+    },
+    {
+      "id": "huang-chao",
+      "title": "황소의 난",
+      "date": {
+        "start": {
+          "year": 875
+        },
+        "end": {
+          "year": 884
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "당 말 황소가 이끈 농민 반란으로 당이 무너지는 길로 들어섰다. 당에 있던 신라의 최치원이 「토황소격문」을 지었다.",
+      "korea": [
+        "choi-chiwon-reform"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 황소의 난",
+          "url": "https://ko.wikipedia.org/wiki/%ED%99%A9%EC%86%8C%EC%9D%98_%EB%82%9C"
+        }
+      ]
+    },
+    {
+      "id": "khitan-founding",
+      "title": "거란 건국 (뒤의 요)",
+      "date": {
+        "start": {
+          "year": 916
+        }
+      },
+      "region": "북방",
+      "importance": "core",
+      "summary": "야율아보기가 거란 부족을 통합해 나라를 세웠다(뒤에 국호를 요로 바꿈). 926년 발해를 무너뜨렸고 고려를 세 차례 침입했다.",
+      "korea": [
+        "balhae-fall",
+        "khitan-invasions"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 요나라",
+          "url": "https://ko.wikipedia.org/wiki/%EC%9A%94%EB%82%98%EB%9D%BC"
+        }
+      ]
+    },
+    {
+      "id": "hre",
+      "title": "신성 로마 제국 성립",
+      "date": {
+        "start": {
+          "year": 962
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "독일 왕 오토 1세가 교황에게서 황제의 관을 받아 신성 로마 제국이 시작되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 신성 로마 제국",
+          "url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%84%B1_%EB%A1%9C%EB%A7%88_%EC%A0%9C%EA%B5%AD"
+        }
+      ]
+    },
+    {
+      "id": "great-schism",
+      "title": "동서 교회 분열",
+      "date": {
+        "start": {
+          "year": 1054
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "로마 가톨릭 교회와 그리스 정교회가 서로 파문하며 갈라섰다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 동서 교회 분열",
+          "url": "https://ko.wikipedia.org/wiki/%EB%8F%99%EC%84%9C_%EA%B5%90%ED%9A%8C_%EB%B6%84%EC%97%B4"
+        }
+      ]
+    },
+    {
+      "id": "norman-conquest",
+      "title": "노르만 정복",
+      "date": {
+        "start": {
+          "year": 1066
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "노르망디 공 윌리엄이 잉글랜드를 정복하고 왕이 되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 노르만 정복",
+          "url": "https://ko.wikipedia.org/wiki/%EB%85%B8%EB%A5%B4%EB%A7%8C_%EC%A0%95%EB%B3%B5"
+        }
+      ]
+    },
+    {
+      "id": "canossa",
+      "title": "카노사의 굴욕",
+      "date": {
+        "start": {
+          "year": 1077
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "신성 로마 황제 하인리히 4세가 교황 그레고리우스 7세를 찾아가 파문을 풀어 달라고 빌었다. 교황권이 강해진 상징이 되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 카노사의 굴욕",
+          "url": "https://ko.wikipedia.org/wiki/%EC%B9%B4%EB%85%B8%EC%82%AC%EC%9D%98_%EA%B5%B4%EC%9A%95"
+        }
+      ]
+    },
+    {
+      "id": "first-crusade",
+      "title": "제1차 십자군",
+      "date": {
+        "start": {
+          "year": 1096
+        },
+        "end": {
+          "year": 1099
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "교황의 호소로 서유럽 기사들이 원정에 나서 1099년 예루살렘을 차지했다. 이후 약 200년 동안 십자군 원정이 이어졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 제1차 십자군",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C1%EC%B0%A8_%EC%8B%AD%EC%9E%90%EA%B5%B0"
+        }
+      ]
+    },
+    {
+      "id": "jin-founding",
+      "title": "여진, 금 건국",
+      "date": {
+        "start": {
+          "year": 1115
+        }
+      },
+      "region": "북방",
+      "importance": "core",
+      "summary": "완안부의 아구다가 여진을 통합해 금을 세웠다. 요를 무너뜨리고 고려에 사대를 요구했다.",
+      "korea": [
+        "byeolmuban",
+        "jin-sadae"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 금나라",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EB%82%98%EB%9D%BC"
+        }
+      ]
+    },
+    {
+      "id": "jingkang",
+      "title": "정강의 변 (북송 멸망)",
+      "date": {
+        "start": {
+          "year": 1127
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "금이 송의 수도 카이펑을 함락하고 두 황제를 잡아갔다. 송은 남쪽으로 옮겨 남송이 되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 정강의 변",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EA%B0%95%EC%9D%98_%EB%B3%80"
+        }
+      ]
+    },
+    {
+      "id": "kamakura",
+      "title": "가마쿠라 막부 (요리토모, 쇼군 취임)",
+      "date": {
+        "start": {
+          "year": 1192
+        }
+      },
+      "region": "일본",
+      "importance": "core",
+      "summary": "미나모토노 요리토모가 정이대장군에 올라 가마쿠라의 무사 정권이 자리 잡았다. 실질적인 성립은 1185년으로 보기도 한다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 가마쿠라 막부",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%A7%88%EC%BF%A0%EB%9D%BC_%EB%A7%89%EB%B6%80"
+        }
+      ]
+    },
+    {
+      "id": "genghis-khan",
+      "title": "칭기즈 칸 즉위",
+      "date": {
+        "start": {
+          "year": 1206
+        }
+      },
+      "region": "북방",
+      "importance": "core",
+      "summary": "테무친이 몽골 부족을 통일하고 칭기즈 칸이 되었다. 몽골은 뒤에 유라시아 대부분을 정복했고 고려도 침입했다.",
+      "korea": [
+        "mongol-invasions"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 칭기즈 칸",
+          "url": "https://ko.wikipedia.org/wiki/%EC%B9%AD%EA%B8%B0%EC%A6%88_%EC%B9%B8"
+        }
+      ]
+    },
+    {
+      "id": "magna-carta",
+      "title": "마그나 카르타",
+      "date": {
+        "start": {
+          "year": 1215,
+          "month": 6,
+          "day": 15
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "잉글랜드 귀족들이 존 왕에게 왕권을 제한하는 문서를 승인하게 했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 마그나 카르타",
+          "url": "https://ko.wikipedia.org/wiki/%EB%A7%88%EA%B7%B8%EB%82%98_%EC%B9%B4%EB%A5%B4%ED%83%80"
+        }
+      ]
+    },
+    {
+      "id": "jin-fall",
+      "title": "금 멸망",
+      "date": {
+        "start": {
+          "year": 1234
+        }
+      },
+      "region": "북방",
+      "importance": "detail",
+      "summary": "몽골과 남송의 협공으로 금이 무너졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 금나라",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EB%82%98%EB%9D%BC"
+        }
+      ]
+    },
+    {
+      "id": "ottoman-founding",
+      "title": "오스만 제국 성립",
+      "date": {
+        "start": {
+          "year": 1299
+        },
+        "approximate": true
+      },
+      "region": "그 밖",
+      "importance": "core",
+      "summary": "오스만 1세가 아나톨리아 서북부에 나라를 세웠다. 뒤에 서아시아·북아프리카·발칸을 아우르는 대제국이 되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 오스만 제국",
+          "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%8A%A4%EB%A7%8C_%EC%A0%9C%EA%B5%AD"
+        }
+      ]
+    },
+    {
+      "id": "hundred-years-war",
+      "title": "백년 전쟁",
+      "date": {
+        "start": {
+          "year": 1337
+        },
+        "end": {
+          "year": 1453
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "잉글랜드와 프랑스가 왕위 계승과 영토를 두고 오래 싸웠다. 잔 다르크가 활약했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 백년 전쟁",
+          "url": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EB%85%84_%EC%A0%84%EC%9F%81"
+        }
+      ]
+    },
+    {
+      "id": "muromachi",
+      "title": "무로마치 막부 성립",
+      "date": {
+        "start": {
+          "year": 1338
+        }
+      },
+      "region": "일본",
+      "importance": "detail",
+      "summary": "아시카가 다카우지가 정이대장군이 되어 교토에 막부를 열었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 무로마치 막부",
+          "url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EB%A1%9C%EB%A7%88%EC%B9%98_%EB%A7%89%EB%B6%80"
+        }
+      ]
+    },
+    {
+      "id": "black-death",
+      "title": "흑사병 대유행",
+      "date": {
+        "start": {
+          "year": 1347
+        },
+        "end": {
+          "year": 1351
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "흑사병이 유럽 전역에 퍼져 인구의 3분의 1 이상이 죽은 것으로 본다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 흑사병",
+          "url": "https://ko.wikipedia.org/wiki/%ED%9D%91%EC%82%AC%EB%B3%91"
+        }
+      ]
+    },
+    {
+      "id": "red-turban-rebellion",
+      "title": "홍건적의 난",
+      "date": {
+        "start": {
+          "year": 1351
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "원 말 백련교도를 중심으로 한 홍건적이 봉기했다. 그 일부가 고려에 침입했고, 홍건적 출신 주원장이 명을 세웠다.",
+      "korea": [
+        "red-turbans"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 홍건적의 난",
+          "url": "https://ko.wikipedia.org/wiki/%ED%99%8D%EA%B1%B4%EC%A0%81%EC%9D%98_%EB%82%9C"
+        }
+      ]
+    },
+    {
+      "id": "zheng-he",
+      "title": "정화의 남해 원정",
+      "date": {
+        "start": {
+          "year": 1405
+        },
+        "end": {
+          "year": 1433
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "명 영락제의 명령으로 정화가 큰 함대를 이끌고 일곱 차례 동남아시아·인도양을 거쳐 아프리카 동해안까지 항해했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 정화의 원정",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%ED%99%94%EC%9D%98_%EC%9B%90%EC%A0%95"
+        }
+      ]
+    },
+    {
+      "id": "gutenberg",
+      "title": "구텐베르크의 금속 활자 인쇄",
+      "date": {
+        "start": {
+          "year": 1450
+        },
+        "approximate": true
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "독일의 구텐베르크가 금속 활자 인쇄술을 실용화했다. 고려의 『직지』는 이보다 70여 년 앞선다.",
+      "korea": [
+        "jikji"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 요하네스 구텐베르크",
+          "url": "https://ko.wikipedia.org/wiki/%EC%9A%94%ED%95%98%EB%84%A4%EC%8A%A4_%EA%B5%AC%ED%85%90%EB%B2%A0%EB%A5%B4%ED%81%AC"
+        }
+      ]
+    },
+    {
+      "id": "constantinople",
+      "title": "동로마 제국 멸망",
+      "date": {
+        "start": {
+          "year": 1453,
+          "month": 5,
+          "day": 29
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "오스만 제국이 콘스탄티노폴리스를 함락해 동로마(비잔티움) 제국이 끝났다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 콘스탄티노폴리스 함락",
+          "url": "https://ko.wikipedia.org/wiki/%EC%BD%98%EC%8A%A4%ED%83%84%ED%8B%B0%EB%85%B8%ED%8F%B4%EB%A6%AC%EC%8A%A4_%ED%95%A8%EB%9D%BD"
+        }
+      ]
+    },
+    {
+      "id": "onin-war",
+      "title": "오닌의 난 (센고쿠 시대 시작)",
+      "date": {
+        "start": {
+          "year": 1467
+        },
+        "end": {
+          "year": 1477
+        }
+      },
+      "region": "일본",
+      "importance": "detail",
+      "summary": "무로마치 막부의 후계 다툼으로 교토에서 큰 전란이 벌어졌다. 이후 지방 무사들이 서로 다투는 센고쿠(전국) 시대가 이어졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 오닌의 난",
+          "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%8B%8C%EC%9D%98_%EB%82%9C"
+        }
+      ]
+    },
+    {
+      "id": "columbus",
+      "title": "콜럼버스, 아메리카 도착",
+      "date": {
+        "start": {
+          "year": 1492,
+          "month": 10,
+          "day": 12
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "에스파냐의 지원을 받은 콜럼버스가 대서양을 건너 카리브해의 섬에 닿았다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 크리스토퍼 콜럼버스",
+          "url": "https://ko.wikipedia.org/wiki/%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%86%A0%ED%8D%BC_%EC%BD%9C%EB%9F%BC%EB%B2%84%EC%8A%A4"
+        }
+      ]
+    },
+    {
+      "id": "da-gama",
+      "title": "바스쿠 다 가마, 인도 항로 개척",
+      "date": {
+        "start": {
+          "year": 1498
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "포르투갈의 바스쿠 다 가마가 아프리카 남쪽 끝을 돌아 인도 캘리컷에 도착했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 바스쿠 다 가마",
+          "url": "https://ko.wikipedia.org/wiki/%EB%B0%94%EC%8A%A4%EC%BF%A0_%EB%8B%A4_%EA%B0%80%EB%A7%88"
+        }
+      ]
+    },
+    {
+      "id": "reformation",
+      "title": "루터의 종교 개혁",
+      "date": {
+        "start": {
+          "year": 1517,
+          "month": 10,
+          "day": 31
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "루터가 면벌부 판매를 비판하는 95개 논제를 내걸어 종교 개혁이 시작되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 종교 개혁",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A2%85%EA%B5%90_%EA%B0%9C%ED%98%81"
+        }
+      ]
+    },
+    {
+      "id": "magellan",
+      "title": "마젤란 일행의 세계 일주",
+      "date": {
+        "start": {
+          "year": 1519
+        },
+        "end": {
+          "year": 1522
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "마젤란이 이끈 에스파냐 함대가 처음으로 지구를 한 바퀴 돌았다. 마젤란은 항해 도중 필리핀에서 죽었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 페르디난드 마젤란",
+          "url": "https://ko.wikipedia.org/wiki/%ED%8E%98%EB%A5%B4%EB%94%94%EB%82%9C%EB%93%9C_%EB%A7%88%EC%A0%A4%EB%9E%80"
+        }
+      ]
+    },
+    {
+      "id": "mughal",
+      "title": "무굴 제국 성립",
+      "date": {
+        "start": {
+          "year": 1526
+        }
+      },
+      "region": "그 밖",
+      "importance": "detail",
+      "summary": "바부르가 북인도에 무굴 제국을 세웠다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 무굴 제국",
+          "url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EA%B5%B4_%EC%A0%9C%EA%B5%AD"
+        }
+      ]
+    },
+    {
+      "id": "tanegashima",
+      "title": "일본에 조총 전래",
+      "date": {
+        "start": {
+          "year": 1543
+        }
+      },
+      "region": "일본",
+      "importance": "core",
+      "summary": "다네가시마에 닿은 포르투갈인이 조총(화승총)을 전했다. 조총은 임진왜란 때 일본군의 주력 무기가 되었다.",
+      "korea": [
+        "imjin-war"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 다네가시마",
+          "url": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EB%84%A4%EA%B0%80%EC%8B%9C%EB%A7%88"
+        }
+      ]
+    },
+    {
+      "id": "armada",
+      "title": "에스파냐 무적함대 격파",
+      "date": {
+        "start": {
+          "year": 1588
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "잉글랜드가 에스파냐의 무적함대를 물리치고 해상 강국으로 떠올랐다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 무적함대",
+          "url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EC%A0%81%ED%95%A8%EB%8C%80"
+        }
+      ]
+    },
+    {
+      "id": "hideyoshi-unification",
+      "title": "도요토미 히데요시, 일본 통일",
+      "date": {
+        "start": {
+          "year": 1590
+        }
+      },
+      "region": "일본",
+      "importance": "core",
+      "summary": "도요토미 히데요시가 센고쿠 시대를 끝내고 일본을 통일했다. 2년 뒤 조선을 침략했다.",
+      "korea": [
+        "tongsinsa-1590",
+        "imjin-war"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 도요토미 히데요시",
+          "url": "https://ko.wikipedia.org/wiki/%EB%8F%84%EC%9A%94%ED%86%A0%EB%AF%B8_%ED%9E%88%EB%8D%B0%EC%9A%94%EC%8B%9C"
+        }
+      ]
+    },
+    {
+      "id": "sekigahara",
+      "title": "세키가하라 전투",
+      "date": {
+        "start": {
+          "year": 1600
+        }
+      },
+      "region": "일본",
+      "importance": "detail",
+      "summary": "도쿠가와 이에야스가 도요토미 쪽 세력을 이기고 일본의 실권을 잡았다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 세키가하라 전투",
+          "url": "https://ko.wikipedia.org/wiki/%EC%84%B8%ED%82%A4%EA%B0%80%ED%95%98%EB%9D%BC_%EC%A0%84%ED%88%AC"
+        }
+      ]
+    },
+    {
+      "id": "edo",
+      "title": "에도 막부 성립",
+      "date": {
+        "start": {
+          "year": 1603
+        }
+      },
+      "region": "일본",
+      "importance": "core",
+      "summary": "도쿠가와 이에야스가 정이대장군이 되어 에도(지금의 도쿄)에 막부를 열었다. 조선과 다시 국교를 맺고 통신사를 맞았다.",
+      "korea": [
+        "giyu-treaty",
+        "tongsinsa"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 에도 막부",
+          "url": "https://ko.wikipedia.org/wiki/%EC%97%90%EB%8F%84_%EB%A7%89%EB%B6%80"
+        }
+      ]
+    },
+    {
+      "id": "later-jin",
+      "title": "누르하치, 후금 건국",
+      "date": {
+        "start": {
+          "year": 1616
+        }
+      },
+      "region": "북방",
+      "importance": "core",
+      "summary": "누르하치가 여진을 통합해 후금을 세웠다. 1619년 사르후 전투에서 명·조선 연합군을 이겼고 1627년 조선을 침입했다.",
+      "korea": [
+        "sarhu-battle",
+        "jeongmyo-horan"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 누르하치",
+          "url": "https://ko.wikipedia.org/wiki/%EB%88%84%EB%A5%B4%ED%95%98%EC%B9%98"
+        }
+      ]
+    },
+    {
+      "id": "thirty-years-war",
+      "title": "30년 전쟁",
+      "date": {
+        "start": {
+          "year": 1618
+        },
+        "end": {
+          "year": 1648
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "종교 갈등에서 시작해 유럽 여러 나라가 뛰어든 전쟁. 1648년 베스트팔렌 조약으로 끝났다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 30년 전쟁",
+          "url": "https://ko.wikipedia.org/wiki/30%EB%85%84_%EC%A0%84%EC%9F%81"
+        }
+      ]
+    },
+    {
+      "id": "qing-name",
+      "title": "후금, 국호를 청으로 바꿈",
+      "date": {
+        "start": {
+          "year": 1636
+        }
+      },
+      "region": "북방",
+      "importance": "detail",
+      "summary": "홍타이지가 황제에 오르며 국호를 청으로 바꿨다. 같은 해 조선을 침입했다.",
+      "korea": [
+        "byeongja-horan"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 홍타이지",
+          "url": "https://ko.wikipedia.org/wiki/%ED%99%8D%ED%83%80%EC%9D%B4%EC%A7%80"
+        }
+      ]
+    },
+    {
+      "id": "ming-fall",
+      "title": "명 멸망, 청의 베이징 입성",
+      "date": {
+        "start": {
+          "year": 1644
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "이자성의 반란군이 베이징을 함락해 명이 무너졌고, 곧 청이 산해관을 넘어 베이징에 들어왔다.",
+      "korea": [
+        "bukbeol"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 명나라",
+          "url": "https://ko.wikipedia.org/wiki/%EB%AA%85%EB%82%98%EB%9D%BC"
+        }
+      ]
+    },
+    {
+      "id": "kangxi",
+      "title": "강희제 즉위",
+      "date": {
+        "start": {
+          "year": 1661
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "강희제가 즉위해 강희·옹정·건륭으로 이어지는 청의 전성기를 열었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 강희제",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B0%95%ED%9D%AC%EC%A0%9C"
+        }
+      ]
+    },
+    {
+      "id": "glorious-revolution",
+      "title": "명예혁명",
+      "date": {
+        "start": {
+          "year": 1688
+        },
+        "end": {
+          "year": 1689
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "영국 의회가 제임스 2세를 몰아내고 권리 장전을 받아들였다. 입헌 군주제의 바탕이 되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 명예혁명",
+          "url": "https://ko.wikipedia.org/wiki/%EB%AA%85%EC%98%88%ED%98%81%EB%AA%85"
+        }
+      ]
+    },
+    {
+      "id": "watt",
+      "title": "와트의 증기 기관 개량 (산업 혁명)",
+      "date": {
+        "start": {
+          "year": 1769
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "제임스 와트가 효율을 크게 높인 증기 기관으로 특허를 받았다. 영국에서 시작된 산업 혁명을 이끈 기술이 되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 산업 혁명",
+          "url": "https://ko.wikipedia.org/wiki/%EC%82%B0%EC%97%85_%ED%98%81%EB%AA%85"
+        }
+      ]
+    },
+    {
+      "id": "us-independence",
+      "title": "미국 독립 선언",
+      "date": {
+        "start": {
+          "year": 1776,
+          "month": 7,
+          "day": 4
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "북아메리카의 13개 식민지가 영국에서 독립을 선언했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 미국 독립 선언",
+          "url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EA%B5%AD_%EB%8F%85%EB%A6%BD_%EC%84%A0%EC%96%B8"
+        }
+      ]
+    },
+    {
+      "id": "french-revolution",
+      "title": "프랑스 혁명",
+      "date": {
+        "start": {
+          "year": 1789,
+          "month": 7,
+          "day": 14
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "파리 시민이 바스티유 감옥을 습격하면서 프랑스 혁명이 시작되었다. 인권 선언으로 자유와 평등의 원칙을 내세웠다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 프랑스 혁명",
+          "url": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%9E%91%EC%8A%A4_%ED%98%81%EB%AA%85"
+        }
+      ]
+    },
+    {
+      "id": "napoleon",
+      "title": "나폴레옹, 황제 즉위",
+      "date": {
+        "start": {
+          "year": 1804,
+          "month": 12,
+          "day": 2
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "나폴레옹이 프랑스 황제에 올라 유럽 대부분을 정복했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 나폴레옹 1세",
+          "url": "https://ko.wikipedia.org/wiki/%EB%82%98%ED%8F%B4%EB%A0%88%EC%98%B9_1%EC%84%B8"
+        }
+      ]
+    },
+    {
+      "id": "congress-of-vienna",
+      "title": "빈 회의",
+      "date": {
+        "start": {
+          "year": 1814
+        },
+        "end": {
+          "year": 1815
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "나폴레옹 전쟁 뒤 유럽 질서를 혁명 전으로 되돌리려는 회의가 열렸다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 빈 회의",
+          "url": "https://ko.wikipedia.org/wiki/%EB%B9%88_%ED%9A%8C%EC%9D%98"
+        }
+      ]
+    },
+    {
+      "id": "opium-war",
+      "title": "아편 전쟁",
+      "date": {
+        "start": {
+          "year": 1840
+        },
+        "end": {
+          "year": 1842
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "청이 아편 단속에 나서자 영국이 전쟁을 일으켰다. 청은 져서 난징 조약으로 홍콩을 내주고 항구를 열었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 제1차 아편 전쟁",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C1%EC%B0%A8_%EC%95%84%ED%8E%B8_%EC%A0%84%EC%9F%81"
+        }
+      ]
+    },
+    {
+      "id": "taiping",
+      "title": "태평천국 운동",
+      "date": {
+        "start": {
+          "year": 1851
+        },
+        "end": {
+          "year": 1864
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "홍수전이 이끈 태평천국이 난징을 수도로 삼고 청에 맞섰다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 태평천국 운동",
+          "url": "https://ko.wikipedia.org/wiki/%ED%83%9C%ED%8F%89%EC%B2%9C%EA%B5%AD_%EC%9A%B4%EB%8F%99"
+        }
+      ]
+    },
+    {
+      "id": "perry",
+      "title": "페리 내항과 일본의 개항",
+      "date": {
+        "start": {
+          "year": 1853
+        },
+        "end": {
+          "year": 1854
+        }
+      },
+      "region": "일본",
+      "importance": "core",
+      "summary": "미국의 페리 함대가 일본에 와서 개항을 요구했고, 이듬해 미·일 화친 조약이 맺어졌다.",
+      "korea": [
+        "unyo-incident"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 매슈 C. 페리",
+          "url": "https://ko.wikipedia.org/wiki/%EB%A7%A4%EC%8A%88_C._%ED%8E%98%EB%A6%AC"
+        }
+      ]
+    },
+    {
+      "id": "second-opium-war",
+      "title": "제2차 아편 전쟁",
+      "date": {
+        "start": {
+          "year": 1856
+        },
+        "end": {
+          "year": 1860
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "영국·프랑스가 청과 다시 전쟁을 벌여 1860년 베이징을 점령했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 제2차 아편 전쟁",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C2%EC%B0%A8_%EC%95%84%ED%8E%B8_%EC%A0%84%EC%9F%81"
+        }
+      ]
+    },
+    {
+      "id": "us-civil-war",
+      "title": "미국 남북 전쟁",
+      "date": {
+        "start": {
+          "year": 1861
+        },
+        "end": {
+          "year": 1865
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "노예제를 둘러싼 갈등으로 미국 남부와 북부가 싸웠다. 북부가 이겨 노예제가 폐지되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 미국 남북 전쟁",
+          "url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EA%B5%AD_%EB%82%A8%EB%B6%81_%EC%A0%84%EC%9F%81"
+        }
+      ]
+    },
+    {
+      "id": "self-strengthening",
+      "title": "양무운동",
+      "date": {
+        "start": {
+          "year": 1861
+        },
+        "end": {
+          "year": 1895
+        },
+        "approximate": true
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "청이 서양의 무기와 기술을 받아들여 나라를 강하게 만들려 했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 양무운동",
+          "url": "https://ko.wikipedia.org/wiki/%EC%96%91%EB%AC%B4%EC%9A%B4%EB%8F%99"
+        }
+      ]
+    },
+    {
+      "id": "meiji-restoration",
+      "title": "메이지 유신",
+      "date": {
+        "start": {
+          "year": 1868
+        }
+      },
+      "region": "일본",
+      "importance": "core",
+      "summary": "에도 막부가 무너지고 천황 중심의 새 정부가 서양식 근대화를 밀어붙였다. 이후 일본은 조선에 개항을 강요했다.",
+      "korea": [
+        "unyo-incident",
+        "ganghwa-treaty"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 메이지 유신",
+          "url": "https://ko.wikipedia.org/wiki/%EB%A9%94%EC%9D%B4%EC%A7%80_%EC%9C%A0%EC%8B%A0"
+        }
+      ]
+    },
+    {
+      "id": "suez-canal",
+      "title": "수에즈 운하 개통",
+      "date": {
+        "start": {
+          "year": 1869,
+          "month": 11,
+          "day": 17
+        }
+      },
+      "region": "그 밖",
+      "importance": "detail",
+      "summary": "지중해와 홍해를 잇는 운하가 열려 유럽과 아시아 사이 바닷길이 크게 짧아졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 수에즈 운하",
+          "url": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%97%90%EC%A6%88_%EC%9A%B4%ED%95%98"
+        }
+      ]
+    },
+    {
+      "id": "german-empire",
+      "title": "독일 제국 수립",
+      "date": {
+        "start": {
+          "year": 1871,
+          "month": 1,
+          "day": 18
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "프로이센이 프랑스를 이기고 베르사유 궁전에서 독일 제국을 선포했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 독일 제국",
+          "url": "https://ko.wikipedia.org/wiki/%EB%8F%85%EC%9D%BC_%EC%A0%9C%EA%B5%AD"
+        }
+      ]
+    },
+    {
+      "id": "hundred-days-reform",
+      "title": "무술변법",
+      "date": {
+        "start": {
+          "year": 1898
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "캉유웨이 등이 메이지 유신을 본뜬 개혁을 추진했지만 서태후 세력에 막혀 100여 일 만에 끝났다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 무술변법",
+          "url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EC%88%A0%EB%B3%80%EB%B2%95"
+        }
+      ]
+    },
+    {
+      "id": "boxer",
+      "title": "의화단 운동",
+      "date": {
+        "start": {
+          "year": 1899
+        },
+        "end": {
+          "year": 1901
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "서양 세력을 몰아내자는 의화단이 봉기했고, 8개국 연합군이 베이징을 점령했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 의화단 운동",
+          "url": "https://ko.wikipedia.org/wiki/%EC%9D%98%ED%99%94%EB%8B%A8_%EC%9A%B4%EB%8F%99"
+        }
+      ]
+    },
+    {
+      "id": "anglo-japanese-alliance",
+      "title": "영·일 동맹",
+      "date": {
+        "start": {
+          "year": 1902,
+          "month": 1,
+          "day": 30
+        }
+      },
+      "region": "일본",
+      "importance": "detail",
+      "summary": "영국과 일본이 러시아를 견제하려고 동맹을 맺었다. 2년 뒤 러·일 전쟁이 일어났다.",
+      "korea": [
+        "russo-japanese-war"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 영일 동맹",
+          "url": "https://ko.wikipedia.org/wiki/%EC%98%81%EC%9D%BC_%EB%8F%99%EB%A7%B9"
+        }
+      ]
+    },
+    {
+      "id": "xinhai",
+      "title": "신해혁명",
+      "date": {
+        "start": {
+          "year": 1911
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "우창 봉기를 시작으로 청이 무너지고 1912년 중화민국이 세워졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 신해혁명",
+          "url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%ED%95%B4%ED%98%81%EB%AA%85"
+        }
+      ]
+    },
+    {
+      "id": "ww1",
+      "title": "제1차 세계 대전",
+      "date": {
+        "start": {
+          "year": 1914,
+          "month": 7,
+          "day": 28
+        },
+        "end": {
+          "year": 1918,
+          "month": 11,
+          "day": 11
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "유럽 강대국들이 두 편으로 갈려 싸운 전쟁. 전쟁이 끝난 뒤 민족 자결주의가 퍼졌다.",
+      "korea": [
+        "march-first"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 제1차 세계 대전",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C1%EC%B0%A8_%EC%84%B8%EA%B3%84_%EB%8C%80%EC%A0%84"
+        }
+      ]
+    },
+    {
+      "id": "russian-revolution",
+      "title": "러시아 혁명",
+      "date": {
+        "start": {
+          "year": 1917
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "제정 러시아가 무너지고 레닌이 이끈 볼셰비키가 정권을 잡았다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 러시아 혁명",
+          "url": "https://ko.wikipedia.org/wiki/%EB%9F%AC%EC%8B%9C%EC%95%84_%ED%98%81%EB%AA%85"
+        }
+      ]
+    },
+    {
+      "id": "paris-peace",
+      "title": "파리 강화 회의",
+      "date": {
+        "start": {
+          "year": 1919,
+          "month": 1,
+          "day": 18
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "제1차 세계 대전 뒤처리를 위한 회의. 미국 윌슨 대통령이 내세운 민족 자결주의가 식민지 민족들에게 희망을 주었다.",
+      "korea": [
+        "sinhan-cheongnyeondang",
+        "march-first"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 파리 강화 회의",
+          "url": "https://ko.wikipedia.org/wiki/%ED%8C%8C%EB%A6%AC_%EA%B0%95%ED%99%94_%ED%9A%8C%EC%9D%98"
+        }
+      ]
+    },
+    {
+      "id": "may-fourth",
+      "title": "5·4 운동",
+      "date": {
+        "start": {
+          "year": 1919,
+          "month": 5,
+          "day": 4
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "베이징 학생들이 일본의 산둥 이권 차지에 반대하며 시작한 반제국주의 운동. 3·1 운동의 영향을 받았다.",
+      "korea": [
+        "march-first"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 5·4 운동",
+          "url": "https://ko.wikipedia.org/wiki/5%C2%B74_%EC%9A%B4%EB%8F%99"
+        }
+      ]
+    },
+    {
+      "id": "great-depression",
+      "title": "세계 대공황",
+      "date": {
+        "start": {
+          "year": 1929,
+          "month": 10,
+          "day": 24
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "미국 뉴욕 증권 거래소의 주가 폭락으로 시작된 경제 위기가 온 세계로 퍼졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 대공황",
+          "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EA%B3%B5%ED%99%A9"
+        }
+      ]
+    },
+    {
+      "id": "ww2",
+      "title": "제2차 세계 대전",
+      "date": {
+        "start": {
+          "year": 1939,
+          "month": 9,
+          "day": 1
+        },
+        "end": {
+          "year": 1945,
+          "month": 9,
+          "day": 2
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "독일의 폴란드 침공으로 시작되어 1945년 독일과 일본이 항복하며 끝났다.",
+      "korea": [
+        "liberation"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 제2차 세계 대전",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C2%EC%B0%A8_%EC%84%B8%EA%B3%84_%EB%8C%80%EC%A0%84"
+        }
+      ]
+    },
+    {
+      "id": "pearl-harbor",
+      "title": "태평양 전쟁 (진주만 공습)",
+      "date": {
+        "start": {
+          "year": 1941,
+          "month": 12,
+          "day": 7
+        }
+      },
+      "region": "일본",
+      "importance": "core",
+      "summary": "일본이 하와이 진주만의 미국 해군 기지를 기습했다(한국 시각 12월 8일). 이후 일본은 조선에서 전시 동원을 더 심하게 했다.",
+      "korea": [
+        "wartime-mobilization"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 진주만 공습",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A7%84%EC%A3%BC%EB%A7%8C_%EA%B3%B5%EC%8A%B5"
+        }
+      ]
+    },
+    {
+      "id": "atomic-bombs",
+      "title": "히로시마·나가사키 원자 폭탄 투하",
+      "date": {
+        "start": {
+          "year": 1945,
+          "month": 8,
+          "day": 6
+        },
+        "end": {
+          "year": 1945,
+          "month": 8,
+          "day": 9
+        }
+      },
+      "region": "일본",
+      "importance": "core",
+      "summary": "미국이 히로시마와 나가사키에 원자 폭탄을 떨어뜨렸고, 일본은 8월 15일 항복을 발표했다.",
+      "korea": [
+        "liberation"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 히로시마·나가사키 원자폭탄 투하",
+          "url": "https://ko.wikipedia.org/wiki/%ED%9E%88%EB%A1%9C%EC%8B%9C%EB%A7%88%C2%B7%EB%82%98%EA%B0%80%EC%82%AC%ED%82%A4_%EC%9B%90%EC%9E%90%ED%8F%AD%ED%83%84_%ED%88%AC%ED%95%98"
+        }
+      ]
+    },
+    {
+      "id": "united-nations",
+      "title": "국제 연합(UN) 창설",
+      "date": {
+        "start": {
+          "year": 1945,
+          "month": 10,
+          "day": 24
+        }
+      },
+      "region": "그 밖",
+      "importance": "core",
+      "summary": "제2차 세계 대전 뒤 세계 평화를 지키려고 국제 연합이 출범했다.",
+      "korea": [
+        "un-resolution",
+        "un-joint-entry"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 국제 연합",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EC%A0%9C_%EC%97%B0%ED%95%A9"
+        }
+      ]
+    },
+    {
+      "id": "india-independence",
+      "title": "인도 독립",
+      "date": {
+        "start": {
+          "year": 1947,
+          "month": 8,
+          "day": 15
+        }
+      },
+      "region": "그 밖",
+      "importance": "detail",
+      "summary": "인도가 영국에서 독립했다. 하루 전 파키스탄이 따로 독립했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 인도의 독립",
+          "url": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EB%8F%84%EC%9D%98_%EB%8F%85%EB%A6%BD"
+        }
+      ]
+    },
+    {
+      "id": "nato",
+      "title": "북대서양 조약 기구(NATO) 창설",
+      "date": {
+        "start": {
+          "year": 1949,
+          "month": 4,
+          "day": 4
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "미국과 서유럽 나라들이 소련에 맞서 군사 동맹을 맺었다. 냉전이 굳어졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 북대서양 조약 기구",
+          "url": "https://ko.wikipedia.org/wiki/%EB%B6%81%EB%8C%80%EC%84%9C%EC%96%91_%EC%A1%B0%EC%95%BD_%EA%B8%B0%EA%B5%AC"
+        }
+      ]
+    },
+    {
+      "id": "prc",
+      "title": "중화인민공화국 수립",
+      "date": {
+        "start": {
+          "year": 1949,
+          "month": 10,
+          "day": 1
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "국공 내전에서 이긴 중국 공산당이 중화인민공화국을 세웠다. 이듬해 6·25 전쟁에 군대를 보냈다.",
+      "korea": [
+        "chinese-intervention"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 중화인민공화국",
+          "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%ED%99%94%EC%9D%B8%EB%AF%BC%EA%B3%B5%ED%99%94%EA%B5%AD"
+        }
+      ]
+    },
+    {
+      "id": "sf-treaty",
+      "title": "샌프란시스코 강화 조약",
+      "date": {
+        "start": {
+          "year": 1951,
+          "month": 9,
+          "day": 8
+        }
+      },
+      "region": "일본",
+      "importance": "detail",
+      "summary": "일본이 연합국과 강화 조약을 맺고 이듬해 주권을 되찾았다.",
+      "korea": [
+        "korea-japan-normalization"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 샌프란시스코 강화 조약",
+          "url": "https://ko.wikipedia.org/wiki/%EC%83%8C%ED%94%84%EB%9E%80%EC%8B%9C%EC%8A%A4%EC%BD%94_%EA%B0%95%ED%99%94_%EC%A1%B0%EC%95%BD"
+        }
+      ]
+    },
+    {
+      "id": "vietnam-war",
+      "title": "베트남 전쟁",
+      "date": {
+        "start": {
+          "year": 1955
+        },
+        "end": {
+          "year": 1975,
+          "month": 4,
+          "day": 30
+        }
+      },
+      "region": "그 밖",
+      "importance": "core",
+      "summary": "남북으로 갈린 베트남에서 벌어진 전쟁. 미국이 본격적으로 뛰어들었고 한국군도 파병되었다. 1975년 북베트남이 통일했다.",
+      "korea": [
+        "vietnam-dispatch"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 베트남 전쟁",
+          "url": "https://ko.wikipedia.org/wiki/%EB%B2%A0%ED%8A%B8%EB%82%A8_%EC%A0%84%EC%9F%81"
+        }
+      ]
+    },
+    {
+      "id": "cuban-missile",
+      "title": "쿠바 미사일 위기",
+      "date": {
+        "start": {
+          "year": 1962,
+          "month": 10
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "소련이 쿠바에 핵미사일 기지를 세우려 해 미국과 소련이 핵전쟁 직전까지 갔다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 쿠바 미사일 위기",
+          "url": "https://ko.wikipedia.org/wiki/%EC%BF%A0%EB%B0%94_%EB%AF%B8%EC%82%AC%EC%9D%BC_%EC%9C%84%EA%B8%B0"
+        }
+      ]
+    },
+    {
+      "id": "cultural-revolution",
+      "title": "문화 대혁명",
+      "date": {
+        "start": {
+          "year": 1966
+        },
+        "end": {
+          "year": 1976
+        }
+      },
+      "region": "중국",
+      "importance": "detail",
+      "summary": "마오쩌둥이 일으킨 정치 운동으로 중국 사회가 10년 동안 큰 혼란에 빠졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 문화 대혁명",
+          "url": "https://ko.wikipedia.org/wiki/%EB%AC%B8%ED%99%94_%EB%8C%80%ED%98%81%EB%AA%85"
+        }
+      ]
+    },
+    {
+      "id": "moon-landing",
+      "title": "아폴로 11호 달 착륙",
+      "date": {
+        "start": {
+          "year": 1969,
+          "month": 7,
+          "day": 20
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "미국의 아폴로 11호 우주 비행사들이 처음으로 달에 내렸다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 아폴로 11호",
+          "url": "https://ko.wikipedia.org/wiki/%EC%95%84%ED%8F%B4%EB%A1%9C_11%ED%98%B8"
+        }
+      ]
+    },
+    {
+      "id": "reform-opening",
+      "title": "중국 개혁·개방",
+      "date": {
+        "start": {
+          "year": 1978,
+          "month": 12
+        }
+      },
+      "region": "중국",
+      "importance": "core",
+      "summary": "덩샤오핑이 이끈 중국 공산당이 시장 경제를 받아들이는 개혁·개방 정책을 시작했다.",
+      "korea": [
+        "northern-policy"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 개혁개방",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B0%9C%ED%98%81%EA%B0%9C%EB%B0%A9"
+        }
+      ]
+    },
+    {
+      "id": "berlin-wall",
+      "title": "베를린 장벽 붕괴",
+      "date": {
+        "start": {
+          "year": 1989,
+          "month": 11,
+          "day": 9
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "동서독을 가르던 베를린 장벽이 무너졌다. 냉전이 끝나 가는 상징이 되었다.",
+      "korea": [
+        "northern-policy"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 베를린 장벽 붕괴",
+          "url": "https://ko.wikipedia.org/wiki/%EB%B2%A0%EB%A5%BC%EB%A6%B0_%EC%9E%A5%EB%B2%BD_%EB%B6%95%EA%B4%B4"
+        }
+      ]
+    },
+    {
+      "id": "german-reunification",
+      "title": "독일 통일",
+      "date": {
+        "start": {
+          "year": 1990,
+          "month": 10,
+          "day": 3
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "동독이 서독에 편입되어 독일이 다시 하나가 되었다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 독일 재통일",
+          "url": "https://ko.wikipedia.org/wiki/%EB%8F%85%EC%9D%BC_%EC%9E%AC%ED%86%B5%EC%9D%BC"
+        }
+      ]
+    },
+    {
+      "id": "ussr-dissolution",
+      "title": "소련 해체",
+      "date": {
+        "start": {
+          "year": 1991,
+          "month": 12,
+          "day": 26
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "소련을 이루던 공화국들이 독립하면서 소련이 해체되었다.",
+      "korea": [
+        "northern-policy"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 소련 해체",
+          "url": "https://ko.wikipedia.org/wiki/%EC%86%8C%EB%A0%A8_%ED%95%B4%EC%B2%B4"
+        }
+      ]
+    },
+    {
+      "id": "eu",
+      "title": "유럽 연합(EU) 출범",
+      "date": {
+        "start": {
+          "year": 1993,
+          "month": 11,
+          "day": 1
+        }
+      },
+      "region": "서양",
+      "importance": "detail",
+      "summary": "마스트리흐트 조약이 발효되어 유럽 연합이 출범했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 유럽 연합",
+          "url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%9F%BD_%EC%97%B0%ED%95%A9"
+        }
+      ]
+    },
+    {
+      "id": "asian-financial-crisis",
+      "title": "아시아 외환 위기",
+      "date": {
+        "start": {
+          "year": 1997,
+          "month": 7,
+          "day": 2
+        }
+      },
+      "region": "그 밖",
+      "importance": "detail",
+      "summary": "태국 바트화 폭락을 시작으로 동아시아 여러 나라에 외환 위기가 번졌다.",
+      "korea": [
+        "imf-crisis"
+      ],
+      "sources": [
+        {
+          "name": "위키백과: 1997년 아시아 금융 위기",
+          "url": "https://ko.wikipedia.org/wiki/1997%EB%85%84_%EC%95%84%EC%8B%9C%EC%95%84_%EA%B8%88%EC%9C%B5_%EC%9C%84%EA%B8%B0"
+        }
+      ]
+    },
+    {
+      "id": "september-11",
+      "title": "9·11 테러",
+      "date": {
+        "start": {
+          "year": 2001,
+          "month": 9,
+          "day": 11
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "알카에다가 납치한 여객기로 미국 뉴욕의 세계 무역 센터 등을 공격했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 9·11 테러",
+          "url": "https://ko.wikipedia.org/wiki/9%C2%B711_%ED%85%8C%EB%9F%AC"
+        }
+      ]
+    },
+    {
+      "id": "global-financial-crisis",
+      "title": "세계 금융 위기",
+      "date": {
+        "start": {
+          "year": 2008,
+          "month": 9,
+          "day": 15
+        }
+      },
+      "region": "서양",
+      "importance": "core",
+      "summary": "미국 투자 은행 리먼 브라더스의 파산을 계기로 금융 위기가 온 세계로 번졌다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 세계 금융 위기",
+          "url": "https://ko.wikipedia.org/wiki/%EC%84%B8%EA%B3%84_%EA%B8%88%EC%9C%B5_%EC%9C%84%EA%B8%B0"
+        }
+      ]
+    },
+    {
+      "id": "covid-19",
+      "title": "코로나19 세계적 대유행",
+      "date": {
+        "start": {
+          "year": 2020,
+          "month": 3,
+          "day": 11
+        }
+      },
+      "region": "그 밖",
+      "importance": "core",
+      "summary": "세계 보건 기구(WHO)가 코로나19의 세계적 대유행(팬데믹)을 선언했다.",
+      "korea": [],
+      "sources": [
+        {
+          "name": "위키백과: 코로나19 범유행",
+          "url": "https://ko.wikipedia.org/wiki/%EC%BD%94%EB%A1%9C%EB%82%9819_%EB%B2%94%EC%9C%A0%ED%96%89"
+        }
+      ]
+    }
+  ]
+}

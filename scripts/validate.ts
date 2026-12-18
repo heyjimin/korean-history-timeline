@@ -15,7 +15,7 @@ for (const i of [...errors, ...warnings]) {
 
 const core = dataset.events.filter((e) => e.importance === 'core').length;
 console.log(
-  `\n사건 ${dataset.events.length}건 (핵심 ${core}건) · 시대 ${dataset.eras.length}개 · 장소 ${dataset.places.length}곳 · 인물 ${dataset.people.length}명` +
+  `\n사건 ${dataset.events.length}건 (핵심 ${core}건) · 시대 ${dataset.eras.length}개 · 장소 ${dataset.places.length}곳 · 인물 ${dataset.people.length}명 · 세계사 ${dataset.world.length}건` +
     ` · 오류 ${errors.length} · 경고 ${warnings.length}`,
 );
 

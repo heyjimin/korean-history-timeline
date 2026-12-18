@@ -2,11 +2,13 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 import 'd3-transition';
-import type { Era, HistoryEvent } from '../data/schema.ts';
+import type { Era, HistoryEvent, WorldEvent } from '../data/schema.ts';
 import { TimeScale, buildSegments, eventSpan, ticks, yearToT } from '../lib/timeScale.ts';
 import { estimateLabelWidth, layoutLanes, type Placement } from '../lib/layout.ts';
 import { bandBoxes, bandOf, type BandId } from '../lib/bands.ts';
 import { passesFilter, type EventFilter } from '../lib/search.ts';
+import { readWorldSetting, saveWorldSetting } from '../lib/world.ts';
+import WorldBand from './WorldBand.tsx';
 
 interface Props {
   events: HistoryEvent[];
@@ -25,6 +27,10 @@ interface Props {
   focus: { id?: string; range?: [number, number]; nonce: number; animate: boolean } | null;
   /** 화면에 보이는 기간(연속 시간 t)이 바뀔 때 */
   onViewChange?: (range: [number, number]) => void;
+  /** 세계사 띠 (같은 시기 세계 사건). 비어 있으면 띠도 버튼도 없다 */
+  world?: WorldEvent[];
+  /** 세계사 팝업에서 이어지는 한국사 사건을 골랐을 때 (그 사건으로 화면을 옮긴다) */
+  onSelectFocus?: (id: string) => void;
 }
 
 /** 맨 위 미니맵(전체 시대 개요) 높이 */
@@ -37,12 +43,14 @@ const LANE_H = 30;
 /** 다른 띠를 펼쳤을 때 접힌 띠의 높이 (이름과 점 한 줄) */
 const COLLAPSED_BAND_H = 24;
 const TOP = MINI_H + ERA_H + AXIS_H + 8;
+/** 세계사 띠 높이 (켰을 때 분야 띠가 이만큼 내려간다) */
+const WORLD_H = 40;
 /** 상세 사건이 나타나기 시작하는 확대 정도 (1년당 픽셀) */
 const DETAIL_MIN_PX_PER_YEAR = 12;
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-export default function Timeline({ events, eras, selectedId, filter, relatedIds, dimOthers, onSelect, onOpenRelations, focus, onViewChange }: Props) {
+export default function Timeline({ events, eras, selectedId, filter, relatedIds, dimOthers, onSelect, onOpenRelations, focus, onViewChange, world = [], onSelectFocus }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<ZoomBehavior<HTMLDivElement, unknown> | null>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -50,6 +58,11 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   const transformRef = useRef(transform);
   transformRef.current = transform;
   const [ready, setReady] = useState(false);
+  // 세계사 띠 켜기·끄기 (이 브라우저에 기억한다). 서버 렌더와 맞추려고 처음엔 켠 상태로 두고 읽어 온다
+  const [worldOn, setWorldOn] = useState(true);
+  useEffect(() => setWorldOn(readWorldSetting()), []);
+  const showWorld = worldOn && world.length > 0;
+  const bandsTop = TOP + (showWorld ? WORLD_H : 0);
   const prevViewRef = useRef<{ scale: TimeScale; w: number } | null>(null);
 
   /**
@@ -103,7 +116,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       // 가로 스크롤(트랙패드 좌우 밀기)은 확대가 아니라 이동으로 처리한다
       .filter((e: Event) => {
         const target = e.target as Element | null;
-        if (target?.closest?.('.tl-mini, .tl-band-labels')) return false;
+        if (target?.closest?.('.tl-mini, .tl-band-labels, .tl-world-pop')) return false;
         if (e.type === 'wheel' && !(e as WheelEvent).ctrlKey) {
           const box = target?.closest?.('.tl-band-scroll');
           if (box && box.scrollHeight > box.clientHeight && Math.abs((e as WheelEvent).deltaY) > Math.abs((e as WheelEvent).deltaX)) return false;
@@ -274,8 +287,8 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
 
   const boxes = useMemo(() => {
     if (size.w === 0) return [];
-    const top = TOP - 6;
-    const height = Math.max(size.h - TOP, 0);
+    const top = bandsTop - 6;
+    const height = Math.max(size.h - bandsTop, 0);
     const normal = bandBoxes(top, height, JSON.parse(demandKey), LANE_H + 6, shownBands);
     if (!expanded) return normal;
     const collapsedTotal = COLLAPSED_BAND_H * (normal.length - 1);
@@ -286,7 +299,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       y += h;
       return box;
     });
-  }, [demandKey, size.w, size.h, shownBands, expanded]);
+  }, [demandKey, size.w, size.h, shownBands, expanded, bandsTop]);
 
   const placements = useMemo(() => {
     const out: (Placement & { band: BandId })[] = [];
@@ -420,6 +433,20 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
               </div>
             ))}
           </div>
+          {showWorld && (
+            <WorldBand
+              world={world}
+              koreanById={byId}
+              scale={scale}
+              k={k}
+              tx={tx}
+              width={size.w}
+              top={TOP - 6}
+              height={WORLD_H}
+              detailMinPxPerYear={DETAIL_MIN_PX_PER_YEAR}
+              onSelectKorean={(id) => (onSelectFocus ?? onSelect)(id)}
+            />
+          )}
           <div className="tl-bands" aria-hidden="true">
             {boxes.map((b, i) => (
               <div key={b.id} className={`tl-band ${i % 2 ? 'alt' : ''}`} style={{ top: b.top, height: b.height }} />
@@ -457,6 +484,19 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
             <button onClick={() => zoomBy(2)} aria-label="확대">＋</button>
             <button onClick={() => zoomBy(0.5)} aria-label="축소">－</button>
             <button onClick={() => fitRange(scale.domain[0], scale.domain[1])}>전체</button>
+            {world.length > 0 && (
+              <button
+                className="tl-world-toggle"
+                aria-pressed={worldOn}
+                onClick={() => {
+                  setWorldOn(!worldOn);
+                  saveWorldSetting(!worldOn);
+                }}
+                title={worldOn ? '세계사 띠 숨기기' : '같은 시기 세계사 보기'}
+              >
+                세계사
+              </button>
+            )}
           </div>
         </>
       )}

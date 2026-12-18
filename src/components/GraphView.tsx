@@ -3,7 +3,10 @@ import type { Core, ElementDefinition, EventObject, StylesheetJson } from 'cytos
 import type { Era, HistoryEvent, RelationType } from '../data/schema.ts';
 import { formatDate } from '../data/format.ts';
 import { buildEgoGraph, roleLayout } from '../lib/graphData.ts';
-import { eventSpan } from '../lib/timeScale.ts';
+import { buildFullGraph, neighborIds, timeAxisLayout, type AxisLayout } from '../lib/fullGraph.ts';
+import { bandOf } from '../lib/bands.ts';
+import { estimateLabelWidth } from '../lib/layout.ts';
+import { TimeScale, buildSegments, eventSpan, yearToT } from '../lib/timeScale.ts';
 import { onThemeChange } from '../lib/theme.ts';
 
 interface Props {
@@ -42,6 +45,7 @@ function stylesheet(): StylesheetJson {
   const accent = cssVar('--accent', '#3457c9');
   const related = cssVar('--related', '#d9822b');
   const line = cssVar('--line', '#e3dfd6');
+  const bandAlt = cssVar('--band-alt', 'rgba(31, 29, 26, 0.04)');
   return [
     {
       selector: 'node',
@@ -88,14 +92,111 @@ function stylesheet(): StylesheetJson {
     { selector: 'edge[type = "followed_by"]', style: { 'line-color': accent, 'target-arrow-color': accent, width: 2 } },
     { selector: 'edge[type = "led_to"]', style: { 'line-color': related, 'target-arrow-color': related, width: 3 } },
     { selector: 'edge[type = "related"]', style: { 'line-style': 'dashed', 'line-color': muted, 'target-arrow-shape': 'none', opacity: 0.7 } },
+
+    // ── 전체 그래프 ── (가로 연도, 세로 분야 띠. 겹침 순서를 직접 정한다)
+    {
+      selector: '.full',
+      style: { 'z-index-compare': 'manual', 'transition-property': 'opacity', 'transition-duration': 200 },
+    },
+    {
+      selector: 'node.band',
+      style: {
+        shape: 'rectangle', width: 'data(w)', height: 'data(h)', label: '', 'border-width': 0,
+        'background-color': bandAlt, 'background-opacity': 1, events: 'no', 'z-index': 0,
+      },
+    },
+    { selector: 'node.band.plain', style: { 'background-opacity': 0 } },
+    {
+      selector: 'node.eraline',
+      style: {
+        shape: 'rectangle', width: 1.5, height: 'data(h)', label: '', 'border-width': 0,
+        'background-color': 'data(color)', 'background-opacity': 0.35, events: 'no', 'z-index': 1,
+      },
+    },
+    {
+      selector: 'node.era',
+      style: {
+        width: 1, height: 1, 'border-width': 0, 'background-opacity': 0, events: 'no', 'z-index': 12,
+        'text-halign': 'right', 'text-valign': 'center', 'text-margin-x': 4, 'text-wrap': 'none',
+        'font-size': narrow ? 14 : 13, 'font-weight': 'bold', color: 'data(color)', 'text-background-opacity': 0,
+        'min-zoomed-font-size': 6,
+      },
+    },
+    {
+      selector: 'node.bandlabel',
+      style: {
+        width: 1, height: 1, 'border-width': 0, 'background-opacity': 0, events: 'no', 'z-index': 12,
+        'text-halign': 'left', 'text-valign': 'center', 'text-wrap': 'none',
+        'font-size': narrow ? 13 : 12, 'font-weight': 'bold', color: muted, 'text-background-opacity': 0,
+        'min-zoomed-font-size': 6,
+      },
+    },
+    {
+      selector: 'node.ev',
+      style: {
+        width: 12, height: 12, 'border-width': 2, 'background-color': bg, 'z-index': 10,
+        'text-halign': 'right', 'text-valign': 'center', 'text-margin-x': 5, 'text-margin-y': 0, 'text-wrap': 'none',
+        'font-size': narrow ? 12 : 11, 'font-weight': 'normal', color: fg, 'text-background-opacity': 0,
+        // 많이 축소하면 이름은 감추고 점만 남긴다
+        'min-zoomed-font-size': 7,
+      },
+    },
+    { selector: 'node.ev[?core]', style: { width: 15, height: 15, 'background-color': 'data(color)', 'font-size': narrow ? 13 : 12, 'font-weight': 'bold' } },
+    // 관계가 하나도 없는 사건: 속이 빈 점선 동그라미, 흐린 이름
+    { selector: 'node.ev[?iso]', style: { 'background-color': bg, 'border-style': 'dashed', color: muted } },
+    {
+      selector: 'edge.fe',
+      style: {
+        // 세로로 거의 겹치는 선(한 사건의 하위 사건 줄)은 왼쪽으로 휘게 해서 서로 구분되게 한다
+        'curve-style': 'unbundled-bezier', 'control-point-distances': 'data(bend)', 'control-point-weights': 0.5,
+        'arrow-scale': 0.7, opacity: 0.4, 'z-index': 5,
+      },
+    },
+    { selector: 'edge.fe[type = "related"]', style: { opacity: 0.3 } },
+    { selector: 'node.ev.faded', style: { opacity: 0.18 } },
+    { selector: 'edge.fe.faded', style: { opacity: 0.05 } },
+    { selector: 'edge.fe.hl', style: { opacity: 1, width: 2.5, 'arrow-scale': 1, 'z-index': 8 } },
+    { selector: 'node.ev.near', style: { 'z-index': 11 } },
+    {
+      selector: 'node.ev.focus',
+      style: {
+        width: 22, height: 22, 'border-width': 3, 'border-color': accent, 'background-color': accent,
+        color: accent, 'font-weight': 'bold', 'font-size': narrow ? 14 : 13, 'z-index': 13,
+        'text-background-color': bg, 'text-background-opacity': 0.9, 'text-background-padding': '2px',
+      },
+    },
+    { selector: 'node.ev.isohl', style: { 'border-color': related, 'border-width': 3, color: fg, 'z-index': 11 } },
   ];
+}
+
+/** 전체 그래프 가로 축척: 시대별 축척 단위 하나의 길이 (그래프 좌표) */
+const FULL_PX_PER_UNIT = 2;
+/** 시대 이름 줄의 높이 (첫 띠 위) */
+const ERA_ROW = 34;
+
+type Mode = 'ego' | 'full';
+
+/**
+ * 거의 세로로 놓인 선(같은 시기 사건끼리, 예: 전쟁과 그 하위 전투들)은 곧게 그리면 서로 겹친다.
+ * 길이에 비례해 왼쪽(이름이 없는 쪽)으로 휘게 한다. 휘는 방향은 선의 방향 기준이므로 부호를 맞춘다.
+ */
+function edgeBend(a: { x: number; y: number }, b: { x: number; y: number }): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  if (Math.abs(dx) >= 40 || Math.abs(dy) < 1) return 0;
+  const size = Math.min(90, 10 + Math.abs(dy) * 0.15);
+  return dy > 0 ? size : -size;
 }
 
 export default function GraphView({ events, eras, selectedId, onSelect, visible }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const cyRef = useRef<Core | null>(null);
   const [ready, setReady] = useState(false);
+  const [mode, setMode] = useState<Mode>('ego');
   const [depth, setDepth] = useState<1 | 2>(2);
+  // 전체 그래프: 상세 사건도 보일지, 관계 없는 사건을 강조할지
+  const [withDetail, setWithDetail] = useState(false);
+  const [showIsolated, setShowIsolated] = useState(false);
   // 휴대폰에서는 2단계까지 보이면 사건이 너무 빽빽하므로 직접 연결부터 보여 준다
   useEffect(() => {
     if (isNarrow()) setDepth(1);
@@ -104,13 +205,43 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible 
   const [sizeKey, setSizeKey] = useState(0);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  // 전체 그래프의 화면 위치를 처음 정했는지 (사건을 고를 때마다 화면이 튀지 않도록)
+  const viewKeyRef = useRef('');
+  // 전체 그래프에서 마지막으로 가운데에 맞춘 사건
+  const centeredRef = useRef<string | null>(null);
 
   const byId = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
   const eraColor = useMemo(() => new Map(eras.map((e) => [e.id, e.color])), [eras]);
   const graph = useMemo(
-    () => (selectedId ? buildEgoGraph(events, selectedId, depth) : null),
-    [events, selectedId, depth],
+    () => (mode === 'ego' && selectedId ? buildEgoGraph(events, selectedId, depth) : null),
+    [events, selectedId, depth, mode],
   );
+
+  // 전체 그래프: 그릴 사건과 선, 그리고 자리
+  const full = useMemo(
+    () => (mode === 'full' ? buildFullGraph(events, { includeDetail: withDetail, keepId: selectedId }) : null),
+    [events, withDetail, selectedId, mode],
+  );
+  const scale = useMemo(() => {
+    if (mode !== 'full' || events.length === 0 || eras.length === 0) return null;
+    return new TimeScale(buildSegments(eras, events.map((e) => eventSpan(e.date)[0])), FULL_PX_PER_UNIT);
+  }, [events, eras, mode]);
+  const axis = useMemo<AxisLayout | null>(() => {
+    if (!full || !scale) return null;
+    return timeAxisLayout(
+      full.nodeIds.map((id) => {
+        const e = byId.get(id)!;
+        const core = e.importance === 'core';
+        return {
+          id,
+          x: scale.x(eventSpan(e.date)[0]),
+          band: bandOf(e),
+          core,
+          labelWidth: estimateLabelWidth(e.title) * (core ? 1 : 0.92),
+        };
+      }),
+    );
+  }, [full, scale, byId]);
 
   // 그래프 칸을 처음 열 때 Cytoscape를 불러온다 (다른 화면만 보는 사람은 내려받지 않는다)
   useEffect(() => {
@@ -156,10 +287,13 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible 
     [],
   );
 
-  // 그래프 그리기: 가운데 사건, 1단계, 2단계를 동심원으로 배치한다
+  // 한 사건 그래프: 가운데 사건, 1단계, 2단계를 동심원(또는 역할별)으로 배치한다
   useEffect(() => {
     const cy = cyRef.current;
-    if (!ready || !cy || cy.destroyed() || !visible || cy.width() === 0) return;
+    if (mode !== 'ego' || !ready || !cy || cy.destroyed() || !visible || cy.width() === 0) return;
+    viewKeyRef.current = '';
+    cy.minZoom(0.3);
+    cy.autoungrabify(false);
     cy.resize();
     cy.elements().remove();
     if (!graph || graph.nodes.length === 0) return;
@@ -211,7 +345,143 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible 
       fit: true,
       padding: 36,
     }).run();
-  }, [ready, visible, graph, byId, eraColor, depth, selectedId, sizeKey]);
+  }, [mode, ready, visible, graph, byId, eraColor, depth, selectedId, sizeKey]);
+
+  // 전체 그래프 그리기: 자리는 미리 계산해 두었으므로 그대로 놓는다
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (mode !== 'full' || !ready || !cy || cy.destroyed() || !visible || cy.width() === 0) return;
+    if (!full || !axis || !scale) return;
+    cy.resize();
+    cy.minZoom(0.06);
+    cy.autoungrabify(true);
+    const last = axis.bands[axis.bands.length - 1];
+    const totalH = last ? last.top + last.height : 0;
+    const left = axis.x0 - 24;
+    const right = axis.x1 + 24;
+    const elements: ElementDefinition[] = [];
+    axis.bands.forEach((b, i) => {
+      elements.push({
+        data: { id: `band:${b.id}`, w: right - left, h: b.height },
+        position: { x: (left + right) / 2, y: b.top + b.height / 2 },
+        classes: `full band${i % 2 === 0 ? ' plain' : ''}`,
+      });
+      elements.push({
+        data: { id: `bandlabel:${b.id}`, label: b.label },
+        position: { x: left - 8, y: b.top + Math.min(b.height / 2, 18) },
+        classes: 'full bandlabel',
+      });
+    });
+    for (const era of eras) {
+      const x = scale.x(yearToT(era.start));
+      elements.push({
+        data: { id: `eraline:${era.id}`, h: totalH + ERA_ROW, color: era.color },
+        position: { x, y: (totalH - ERA_ROW) / 2 },
+        classes: 'full eraline',
+      });
+      elements.push({
+        data: { id: `era:${era.id}`, label: era.name, color: era.color },
+        position: { x, y: -ERA_ROW / 2 - 4 },
+        classes: 'full era',
+      });
+    }
+    for (const id of full.nodeIds) {
+      const e = byId.get(id)!;
+      elements.push({
+        data: {
+          id,
+          label: e.title,
+          core: e.importance === 'core',
+          iso: full.isolated.has(id),
+          color: eraColor.get(e.era) ?? '#888888',
+        },
+        position: axis.positions.get(id)!,
+        classes: 'full ev',
+      });
+    }
+    for (const ed of full.edges) {
+      elements.push({
+        data: {
+          id: `${ed.type}:${ed.source}>${ed.target}`,
+          source: ed.source,
+          target: ed.target,
+          type: ed.type,
+          bend: edgeBend(axis.positions.get(ed.source)!, axis.positions.get(ed.target)!),
+        },
+        classes: 'full fe',
+      });
+    }
+    cy.batch(() => {
+      cy.elements().remove();
+      cy.add(elements);
+    });
+
+    const key = `full:${withDetail}`;
+    const sel = selectedId ? cy.getElementById(selectedId) : null;
+    if (viewKeyRef.current !== key) {
+      // 처음 열 때: 띠 전체 높이가 들어오도록 맞추되 이름이 읽힐 만큼은 확대한다
+      viewKeyRef.current = key;
+      const top = -ERA_ROW - 12;
+      const modelH = totalH - top + 12;
+      const narrow = isNarrow();
+      const z = Math.min(1, Math.max(narrow ? 0.62 : 0.7, cy.height() / modelH));
+      cy.zoom(z);
+      if (sel && sel.nonempty()) {
+        cy.center(sel);
+        centeredRef.current = selectedId;
+      } else {
+        // 왼쪽(가장 이른 시기)부터 오른쪽으로 읽어 나가도록 띠 이름이 보이는 왼쪽 끝에 맞춘다
+        const pad = 10;
+        const fitsV = modelH * z <= cy.height();
+        cy.pan({
+          x: pad - (left - 80) * z,
+          y: fitsV ? (cy.height() - modelH * z) / 2 - top * z : pad - top * z,
+        });
+      }
+    } else if (sel && sel.nonempty()) {
+      // 다른 사건을 고르면 그 사건을 가운데로 옮긴다 (이웃 사건이 더해져 띠 높이가 바뀌어도 놓치지 않도록).
+      // 같은 사건인데 칸 크기만 바뀌었으면 화면 밖으로 나갔을 때만 옮긴다
+      const p = sel.position();
+      const ext = cy.extent();
+      const outside = p.x < ext.x1 || p.x > ext.x2 || p.y < ext.y1 || p.y > ext.y2;
+      if (centeredRef.current !== selectedId || outside) {
+        cy.stop();
+        cy.animate({ center: { eles: sel } }, { duration: 400 });
+      }
+    }
+    centeredRef.current = selectedId;
+  }, [mode, ready, visible, full, axis, scale, byId, eraColor, eras, withDetail, selectedId, sizeKey]);
+
+  // 전체 그래프 강조: 고른 사건과 바로 이어진 것만 진하게, 또는 관계 없는 사건만 진하게
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (mode !== 'full' || !ready || !cy || cy.destroyed() || !full) return;
+    cy.batch(() => {
+      const evs = cy.nodes('.ev');
+      const fes = cy.edges('.fe');
+      evs.removeClass('faded focus near isohl');
+      fes.removeClass('faded hl');
+      if (showIsolated) {
+        evs.forEach((n) => {
+          n.addClass(full.isolated.has(n.id()) ? 'isohl' : 'faded');
+        });
+        fes.addClass('faded');
+        return;
+      }
+      if (!selectedId) return;
+      const sel = cy.getElementById(selectedId);
+      if (sel.empty()) return;
+      const near = neighborIds(full.edges, selectedId);
+      evs.forEach((n) => {
+        if (n.id() === selectedId) n.addClass('focus');
+        else if (near.has(n.id())) n.addClass('near');
+        else n.addClass('faded');
+      });
+      fes.forEach((ed) => {
+        ed.addClass(ed.data('source') === selectedId || ed.data('target') === selectedId ? 'hl' : 'faded');
+      });
+    });
+  }, [mode, ready, full, selectedId, showIsolated, axis, sizeKey, visible]);
 
   // 마우스를 올리면 사건 이름과 날짜를 보여준다
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
@@ -234,23 +504,74 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible 
   }, [ready]);
 
   const hovered = hover ? byId.get(hover.id) : undefined;
-  const presentTypes = new Set(graph?.edges.map((e) => e.type));
+  const shownEdges = mode === 'full' ? full?.edges : graph?.edges;
+  const presentTypes = new Set(shownEdges?.map((e) => e.type));
+  const isolatedCount = full?.isolated.size ?? 0;
+  const isolatedCore = full ? [...full.isolated].filter((id) => byId.get(id)?.importance === 'core').length : 0;
+  const selectedIsolated = mode === 'full' && selectedId !== null && full?.isolated.has(selectedId);
 
   return (
-    <div className="graph-wrap">
-      <div ref={elRef} className="graph" role="img" aria-label="선택한 사건의 연결 관계 그래프" />
-      {!selectedId && (
-        <div className="graph-empty muted">사건을 고르면 그 사건과 연결된 사건들이 그래프로 나타납니다.</div>
+    <div className={`graph-wrap graph-mode-${mode}`}>
+      <div
+        ref={elRef}
+        className="graph"
+        role="img"
+        aria-label={mode === 'full' ? '모든 사건의 연결 관계 그래프 (가로는 연도, 세로는 분야)' : '선택한 사건의 연결 관계 그래프'}
+      />
+      {mode === 'ego' && !selectedId && (
+        <div className="graph-empty muted">
+          사건을 고르면 그 사건과 연결된 사건들이 그래프로 나타납니다.
+          <br />
+          모든 사건의 연결은 ‘전체’에서 볼 수 있습니다.
+        </div>
       )}
-      {selectedId && graph && graph.nodes.length <= 1 && (
+      {mode === 'ego' && selectedId && graph && graph.nodes.length <= 1 && (
         <div className="graph-empty muted">이 사건에는 아직 연결된 사건이 없습니다.</div>
       )}
-      <div className="graph-controls" role="group" aria-label="연결 단계">
-        <button aria-pressed={depth === 1} onClick={() => setDepth(1)}>직접 연결</button>
-        <button aria-pressed={depth === 2} onClick={() => setDepth(2)}>2단계까지</button>
+      <div className="graph-toolbar">
+        <div className="graph-controls" role="group" aria-label="그래프 범위">
+          <button aria-pressed={mode === 'ego'} onClick={() => setMode('ego')} title="고른 사건과 그 주변만">
+            한 사건
+          </button>
+          <button aria-pressed={mode === 'full'} onClick={() => setMode('full')} title="모든 사건을 연도·분야별로">
+            전체
+          </button>
+        </div>
+        {mode === 'ego' ? (
+          <div className="graph-controls" role="group" aria-label="연결 단계">
+            <button aria-pressed={depth === 1} onClick={() => setDepth(1)}>직접 연결</button>
+            <button aria-pressed={depth === 2} onClick={() => setDepth(2)}>2단계까지</button>
+          </div>
+        ) : (
+          <div className="graph-controls" role="group" aria-label="전체 그래프 보기 설정">
+            <button
+              aria-pressed={withDetail}
+              onClick={() => setWithDetail((x) => !x)}
+              title="핵심 사건만 보이다가, 켜면 상세 사건까지 모두 보입니다"
+            >
+              상세 사건도
+            </button>
+            <button
+              aria-pressed={showIsolated}
+              onClick={() => setShowIsolated((x) => !x)}
+              title="관계가 하나도 적히지 않은 사건만 진하게 보기"
+            >
+              연결 없음 {isolatedCount}
+            </button>
+          </div>
+        )}
       </div>
-      {graph && graph.truncated > 0 && (
+      {mode === 'ego' && graph && graph.truncated > 0 && (
         <div className="graph-note muted">사건이 많아 {graph.truncated}건은 생략했습니다.</div>
+      )}
+      {mode === 'full' && showIsolated && (
+        <div className="graph-note muted">
+          관계가 하나도 없는 사건 {isolatedCount}건 (핵심 {isolatedCore}건)
+          {!withDetail && isolatedCount > isolatedCore && ' · 나머지는 ‘상세 사건도’를 켜면 보입니다'}
+        </div>
+      )}
+      {mode === 'full' && !showIsolated && selectedIsolated && (
+        <div className="graph-note muted">고른 사건에는 아직 연결된 사건이 없습니다.</div>
       )}
       {presentTypes.size > 0 && (
         <div className="graph-legend">
@@ -262,6 +583,12 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible 
                 {EDGE_LABEL[t]}
               </span>
             ))}
+          {mode === 'full' && isolatedCount > 0 && (
+            <span>
+              <i className="gl-isolated" />
+              연결 없음
+            </span>
+          )}
         </div>
       )}
       {hovered && hover && (
@@ -273,3 +600,4 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible 
     </div>
   );
 }
+

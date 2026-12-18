@@ -27,6 +27,10 @@ const HOME_BOUNDS: Leaflet.LatLngBoundsExpression = [
 ];
 /** region(넓은 지역) 장소를 그리는 원의 반지름 (m) */
 const REGION_RADIUS = 18000;
+/** 멀리서 볼 때(축소) 점이 서로 겹쳐 뭉치지 않도록 작게 그린다. 확대할수록 원래 크기로 */
+function markerScale(zoom: number): number {
+  return zoom <= 5 ? 0.6 : zoom <= 6 ? 0.8 : 1;
+}
 
 /**
  * 지도 레이아웃 (배경 지도). 모두 키 없이 출처 표기 조건으로 쓸 수 있다.
@@ -113,7 +117,7 @@ function esc(s: string): string {
 /** MapLibre-Leaflet 연결 레이어 가운데 여기서 다루는 부분 */
 interface GlLayer {
   addTo(group: Leaflet.LayerGroup): unknown;
-  getMaplibreMap(): { once(type: string, fn: () => void): unknown } | null | undefined;
+  getMaplibreMap(): { once(type: string, fn: () => void): unknown; loaded(): boolean } | null | undefined;
   _map?: Leaflet.Map | null;
   _glMap?: { remove(): void } | null;
   _container?: HTMLElement;
@@ -181,6 +185,8 @@ export default function MapView({ events, places, selectedId, relatedIds, person
   // 탭 전환으로 숨겨지면 크기가 0이 된다. 그동안 지도를 움직이면 좌표 계산이 깨지므로 보일 때까지 미룬다
   const [hasSize, setHasSize] = useState(false);
   const [basemap, setBasemap] = useState<BasemapId>('simple');
+  // 배경 지도를 받는 동안 "불러오는 중"을 보여 준다 (빈 칸만 보이면 고장 난 것처럼 보여서)
+  const [baseLoading, setBaseLoading] = useState(true);
   // 화면 모드가 바뀌면 표시 색(CSS 변수)을 다시 읽어 그린다
   const [themeKey, setThemeKey] = useState(0);
   useEffect(() => onThemeChange(() => setThemeKey((k) => k + 1)), []);
@@ -284,6 +290,12 @@ export default function MapView({ events, places, selectedId, relatedIds, person
     const attribution = m.map.attributionControl;
     attribution.addAttribution(def.attribution);
     for (const l of def.raster) m.L.tileLayer(l.url, { maxZoom: 18, maxNativeZoom: l.maxNativeZoom }).addTo(tiles);
+    setBaseLoading(true);
+    const done = () => {
+      if (!cancelled) setBaseLoading(false);
+    };
+    // 너무 오래 걸리면 안내만 거둔다 (지도는 받는 대로 계속 그려진다)
+    const giveUp = setTimeout(done, 20000);
     // 벡터 지도(한국어 지명)는 MapLibre로 그려 Leaflet 위에 얹는다. 처음 쓸 때만 불러온다.
     Promise.all([fetchStyle(def.vector.style), loadMaplibre()])
       .then(([raw, bridge]) => {
@@ -323,15 +335,20 @@ export default function MapView({ events, places, selectedId, relatedIds, person
           },
         };
         glRef.current = entry;
+        const ml = entry.layer.getMaplibreMap();
+        if (!ml || ml.loaded()) done();
+        else ml.once('load', done);
       })
       .catch((err) => {
         // 벡터 지도를 못 불러오면 OpenStreetMap 기본 지도라도 보여 준다
         console.error('벡터 지도를 불러오지 못했습니다', err);
         if (cancelled) return;
+        done();
         m.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(tiles);
       });
     return () => {
       cancelled = true;
+      clearTimeout(giveUp);
       attribution.removeAttribution(def.attribution);
     };
   }, [ready, basemap]);
@@ -373,6 +390,11 @@ export default function MapView({ events, places, selectedId, relatedIds, person
     const order = { dim: 0, normal: 1, related: 2, selected: 3 } as const;
     const groups = [...content.groups].sort((a, b) => order[roleOf(a.eventIds)] - order[roleOf(b.eventIds)]);
 
+    // 확대·축소에 따라 크기를 바꿀 점과 원래 반지름. 고른 사건과 연결된 사건은 멀리서도 잘 보이게 늘 원래 크기로 둔다
+    const sized: [Leaflet.CircleMarker, number][] = [];
+    const sizeAt = (base: number, role: string, zoom: number) =>
+      role === 'selected' || role === 'related' ? base : base * markerScale(zoom);
+    const zoomNow = m.map.getZoom();
     for (const g of groups) {
       const role = roleOf(g.eventIds);
       const color = colorOf(role);
@@ -385,13 +407,17 @@ export default function MapView({ events, places, selectedId, relatedIds, person
           radius: REGION_RADIUS, color, weight: 1.5, opacity, fillColor: color, fillOpacity: 0.12 * opacity, dashArray: '4 4',
         });
       } else if (g.place.precision === 'approx') {
-        marker = L.circleMarker(latlng, {
-          radius: 9, color, weight: 2, opacity, fillColor: color, fillOpacity: 0.3 * opacity, dashArray: '3 3',
+        const cm = L.circleMarker(latlng, {
+          radius: sizeAt(9, role, zoomNow), color, weight: 2, opacity, fillColor: color, fillOpacity: 0.3 * opacity, dashArray: '3 3',
         });
+        if (role !== 'selected' && role !== 'related') sized.push([cm, 9]);
+        marker = cm;
       } else {
-        marker = L.circleMarker(latlng, {
-          radius: 7, color: '#fff', weight: 2, opacity, fillColor: color, fillOpacity: opacity,
+        const cm = L.circleMarker(latlng, {
+          radius: sizeAt(7, role, zoomNow), color: '#fff', weight: 2, opacity, fillColor: color, fillOpacity: opacity,
         });
+        if (role !== 'selected' && role !== 'related') sized.push([cm, 7]);
+        marker = cm;
       }
       const precisionNote = { exact: '', approx: ' (대략적 위치)', region: ' (지역)' }[g.place.precision];
       marker.bindTooltip(`<strong>${esc(g.place.name)}</strong>${precisionNote}<br>${titles.map(esc).join('<br>')}`, {
@@ -423,6 +449,14 @@ export default function MapView({ events, places, selectedId, relatedIds, person
       });
       marker.addTo(layer);
     }
+    const onZoom = () => {
+      const k = markerScale(m.map.getZoom());
+      for (const [cm, base] of sized) cm.setRadius(base * k);
+    };
+    m.map.on('zoomend', onZoom);
+    return () => {
+      m.map.off('zoomend', onZoom);
+    };
   }, [ready, content, selectedId, relatedIds, byId, themeKey]);
 
   // 사건을 고르면 그 장소로 부드럽게 날아가 확대한다.
@@ -473,14 +507,20 @@ export default function MapView({ events, places, selectedId, relatedIds, person
         <span><i className="lg-approx" />대략적 위치</span>
         <span><i className="lg-region" />넓은 지역</span>
         {content.routes.length > 0 && <span><i className="lg-route" />경로(개략)</span>}
+        {!selected && content.unlocated > 0 && (
+          <span className="lg-note" title="장소 정보가 없는 사건은 지도에 나오지 않습니다">장소 정보 없는 사건 {content.unlocated}건 제외</span>
+        )}
       </div>
+      {baseLoading && (
+        <div className="map-loading" role="status">
+          <span className="map-loading-spin" aria-hidden="true" />
+          지도를 불러오는 중…
+        </div>
+      )}
       {selected && selected.locations.length === 0 && (
         <div className="map-note">
           「{selected.title}」은(는) 장소 정보가 없어{relatedIds.size > 0 ? ' 연결된 사건의 장소를 보여줍니다.' : ' 지도에 표시되지 않습니다.'}
         </div>
-      )}
-      {!selected && content.unlocated > 0 && (
-        <div className="map-note muted">지금 기간의 사건 중 {content.unlocated}건은 장소 정보가 없어 지도에 나오지 않습니다.</div>
       )}
       <div className="map-tools">
         <label className="map-basemap">

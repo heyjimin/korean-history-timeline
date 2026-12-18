@@ -229,6 +229,66 @@ a { color: var(--accent); }
   background: var(--surface); color: var(--fg); font: inherit; font-size: 0.9rem; cursor: pointer; box-shadow: var(--shadow);
 }
 .tl-controls button:hover { border-color: var(--accent); }
+.tl-controls button.tl-world-toggle { font-size: 0.8rem; color: var(--muted); }
+.tl-controls button.tl-world-toggle[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+/* ── 세계사 띠 (시간 눈금 바로 아래 한 줄) ─────────────── */
+.tl-world {
+  position: absolute; left: 0; right: 0; pointer-events: none;
+  border-bottom: 1px dashed var(--band-line);
+  background: color-mix(in srgb, var(--fg) 2.5%, transparent);
+}
+.tl-world-label {
+  position: absolute; left: 0; bottom: 0; z-index: 2; padding: 0 6px; font-size: 0.64rem; font-weight: 700;
+  color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-left: 0; border-bottom: 0;
+  border-radius: 0 6px 0 0; letter-spacing: 0.02em; line-height: 16px;
+}
+.tl-world-item { pointer-events: auto; position: absolute; font: inherit; cursor: pointer; }
+.tl-world-period {
+  border: 0; padding: 0 6px; border-radius: 3px; overflow: hidden; white-space: nowrap; text-align: left;
+  font-size: 0.66rem; font-weight: 700; line-height: 14px; color: var(--fg);
+  background: color-mix(in srgb, var(--region) 22%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--region) 70%, transparent);
+}
+.tl-world-period span { position: sticky; left: 4px; }
+.tl-world-period:hover, .tl-world-period.picked { background: color-mix(in srgb, var(--region) 38%, transparent); }
+.tl-world-event {
+  height: 20px; display: flex; align-items: center; gap: 4px; padding: 0 4px 0 0; border: 0; background: none;
+  color: var(--muted); font-size: 0.74rem; white-space: nowrap; border-radius: 5px;
+}
+.tl-world-event.core { color: var(--fg); }
+.tl-world-event:hover .tl-world-name, .tl-world-event.picked .tl-world-name { text-decoration: underline; }
+.tl-world-event:focus-visible, .tl-world-period:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tl-world-dot { width: 8px; height: 8px; flex: none; transform: rotate(45deg); border-radius: 1px; background: var(--region); }
+.tl-world-event.detail .tl-world-dot { background: var(--bg); border: 1.5px solid var(--region); }
+.tl-world-event.picked .tl-world-dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--region) 30%, transparent); }
+.tl-world-name { background: color-mix(in srgb, var(--bg) 80%, transparent); padding: 0 2px; border-radius: 3px; }
+.tl-world-event.dot-only { width: 8px; height: 8px; padding: 0; border-radius: 1px; transform: rotate(45deg); background: var(--region); }
+.tl-world-bar {
+  position: absolute; height: 4px; border-radius: 2px; pointer-events: none;
+  background: color-mix(in srgb, var(--region) 30%, transparent);
+}
+.tl-world-pop {
+  position: absolute; z-index: 5; padding: 10px 12px 10px; border-radius: 10px; touch-action: pan-y; cursor: auto;
+  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--region);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); font-size: 0.82rem; line-height: 1.5; max-height: 60%; overflow-y: auto;
+}
+.tl-world-pop p { margin: 4px 0 6px; }
+.tl-world-pop-title { display: block; font-size: 0.92rem; padding-right: 24px; }
+.tl-world-pop-meta { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--muted); margin-bottom: 2px; }
+.tl-world-chip { padding: 0 6px; border-radius: 999px; color: #fff; background: var(--region); font-weight: 700; }
+.tl-world-pop-close {
+  position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; border: 0; border-radius: 8px;
+  background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer;
+}
+.tl-world-pop-close:hover { color: var(--fg); background: var(--accent-soft); }
+.tl-world-pop-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 6px; }
+.tl-world-pop-links span { font-size: 0.72rem; color: var(--muted); margin-right: 2px; }
+.tl-world-pop-links button {
+  font: inherit; font-size: 0.76rem; padding: 2px 8px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+}
+.tl-world-pop-source { font-size: 0.7rem; color: var(--muted); }
 
 /* 손가락(터치)으로 쓸 때: 보이는 모양은 그대로 두고 누를 수 있는 범위만 넓힌다 */
 @media (pointer: coarse) {
@@ -240,6 +300,10 @@ a { color: var(--accent); }
   .tl-band-label { padding: 3px 10px 3px 8px; }
   .tl-controls { gap: 6px; }
   .tl-controls button { min-width: 44px; height: 44px; font-size: 1rem; }
+  /* 세계사 띠도 손가락으로 누르기 쉽게 누르는 범위만 넓힌다 */
+  .tl-world-event::after { content: ''; position: absolute; inset: -4px 0; }
+  .tl-world-event.dot-only::after { inset: -9px; }
+  .tl-world-pop { font-size: 0.88rem; }
 }
 
 /* ── 타임라인 + 지도 (가운데 영역) ─────────────── */

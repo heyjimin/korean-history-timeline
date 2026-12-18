@@ -126,6 +126,32 @@ export const Place = z.object({
   modernRegion: z.string(),
 });
 
+/**
+ * 세계사 띠(타임라인 위 한 줄)에 놓는 사건. 한국사 사건과 따로 data/world.json에 둔다.
+ * - kind: period는 중국 왕조처럼 긴 시기(막대), event는 한 사건(점)
+ * - korea: 이어지는 한국사 사건 id (팝업에서 그 사건으로 바로 간다)
+ * - 세계사 날짜는 대부분 양력이라 calendar 기본값이 solar다
+ */
+export const WorldRegion = z.enum(['중국', '북방', '일본', '서양', '그 밖']);
+
+export const WorldEvent = z
+  .object({
+    id,
+    kind: z.enum(['event', 'period']).default('event'),
+    title: z.string().min(1),
+    date: EventDate.extend({ calendar: z.enum(['lunar', 'solar']).default('solar') }),
+    region: WorldRegion,
+    /** core: 축소해도 보임, detail: 확대해야 보임 (한국사와 같은 규칙) */
+    importance: z.enum(['core', 'detail']),
+    /** 1~2문장 */
+    summary: z.string().min(1),
+    korea: z.array(id).default([]),
+    sources: z.array(Source).min(1),
+  })
+  .refine((e) => e.kind !== 'period' || e.date.end !== undefined, '시기(period)는 끝(end)이 있어야 한다');
+
+export const WorldFile = z.object({ events: z.array(z.unknown()) });
+
 export type DatePoint = z.infer<typeof DatePoint>;
 export type EventDate = z.infer<typeof EventDate>;
 export type RelationType = z.infer<typeof RelationType>;
@@ -133,3 +159,5 @@ export type HistoryEvent = z.infer<typeof HistoryEvent>;
 export type Era = z.infer<typeof Era>;
 export type Place = z.infer<typeof Place>;
 export type Person = z.infer<typeof Person>;
+export type WorldRegion = z.infer<typeof WorldRegion>;
+export type WorldEvent = z.infer<typeof WorldEvent>;

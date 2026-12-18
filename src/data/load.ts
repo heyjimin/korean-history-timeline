@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { Era, EraFile, HistoryEvent, Person, Place, type DatePoint } from './schema.ts';
+import { Era, EraFile, HistoryEvent, Person, Place, WorldEvent, WorldFile, type DatePoint } from './schema.ts';
 import { existsSync } from 'node:fs';
 
 export interface Dataset {
@@ -9,6 +9,8 @@ export interface Dataset {
   places: Place[];
   events: HistoryEvent[];
   people: Person[];
+  /** 세계사 띠 (data/world.json) */
+  world: WorldEvent[];
 }
 
 export interface Issue {
@@ -73,8 +75,23 @@ export function loadDataset(): { dataset: Dataset; issues: Issue[] } {
     });
   }
 
-  const dataset = { eras, places, events, people };
+  const world: WorldEvent[] = [];
+  const worldPath = join(DATA_DIR, 'world.json');
+  if (existsSync(worldPath)) {
+    const shell = WorldFile.safeParse(readJson(worldPath));
+    if (!shell.success) issues.push(...describeZodError('world.json', shell.error));
+    else
+      shell.data.events.forEach((raw, index) => {
+        const result = WorldEvent.safeParse(raw);
+        const label = (raw as { id?: unknown })?.id ?? `#${index}`;
+        if (!result.success) issues.push(...describeZodError(`world.json › ${String(label)}`, result.error));
+        else world.push(result.data);
+      });
+  }
+
+  const dataset = { eras, places, events, people, world };
   issues.push(...checkReferences(dataset));
+  issues.push(...checkWorld(dataset));
   return { dataset, issues };
 }
 
@@ -100,6 +117,28 @@ export function comparePrecise(a: DatePoint, b: DatePoint): number {
   if (a.month !== b.month) return a.month - b.month;
   if (a.day === undefined || b.day === undefined) return 0;
   return a.day - b.day;
+}
+
+/** 세계사 띠 데이터 검사: 중복 id, 날짜 순서, 한국사 사건 참조 */
+function checkWorld({ events, world }: Dataset): Issue[] {
+  const issues: Issue[] = [];
+  const where = (id: string) => `world.json › ${id}`;
+  for (const d of findDuplicates(world.map((w) => w.id))) issues.push({ level: 'error', where: 'world.json', message: `중복된 세계사 id: ${d}` });
+  const korean = new Set(events.map((e) => e.id));
+  for (const w of world) {
+    const { start, end } = w.date;
+    if (end && dateKey(end) < dateKey(start)) issues.push({ level: 'error', where: where(w.id), message: '종료일이 시작일보다 앞선다' });
+    for (const k of w.korea) {
+      if (!korean.has(k)) issues.push({ level: 'error', where: where(w.id), message: `없는 한국사 사건: ${k}` });
+    }
+    if (new Set(w.korea).size !== w.korea.length) issues.push({ level: 'error', where: where(w.id), message: '같은 한국사 사건이 두 번 들어 있다' });
+    for (const s of w.sources) {
+      if (s.kind === 'adapted' && s.url.includes('wikipedia.org')) {
+        issues.push({ level: 'error', where: where(w.id), message: '위키백과(CC BY-SA) 문장은 adapted로 쓸 수 없다' });
+      }
+    }
+  }
+  return issues;
 }
 
 function checkReferences({ eras, places, events, people }: Dataset): Issue[] {

@@ -1,5 +1,5 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import type { Era, HistoryEvent, Person, Place } from '../data/schema.ts';
+import type { Era, HistoryEvent, Person, Place, WorldEvent } from '../data/schema.ts';
 import { eventSpan } from '../lib/timeScale.ts';
 import { linksOf } from '../data/relations.ts';
 import Timeline from './Timeline.tsx';
@@ -24,6 +24,8 @@ export interface AppData {
   eras: Era[];
   places: Place[];
   people: Person[];
+  /** 세계사 띠. 첫 화면 데이터에는 없고 data.json을 받은 뒤에 채워진다 */
+  world?: WorldEvent[];
 }
 
 interface Props {
@@ -294,6 +296,8 @@ export default function App({ initial, base, initialId, initialPersonId = null }
             onOpenRelations={openRelations}
             focus={focus}
             onViewChange={setViewRange}
+            world={data.world}
+            onSelectFocus={(id) => select(id, { focus: true })}
           />
           <div className="lower-tabs" role="tablist" aria-label="아래 칸 보기">
             {(['map', 'graph'] as const).map((v) => (

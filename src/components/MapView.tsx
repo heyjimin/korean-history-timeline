@@ -110,6 +110,29 @@ function esc(s: string): string {
   return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 }
 
+/** MapLibre-Leaflet 연결 레이어에서 크기를 다시 맞출 때 쓰는 부분 */
+interface GlLayer {
+  getMaplibreMap(): { resize(): void } | undefined;
+  _resizeContainer?(): void;
+  _update?(): void;
+}
+
+/**
+ * 지도 칸 크기가 바뀐 뒤 벡터 지도(MapLibre)의 그림판 크기를 맞춘다.
+ * 연결 모듈은 감싼 칸의 크기만 바꾸고 MapLibre의 그림판은 그대로 두는 경우가 있어,
+ * 오른쪽 패널을 접거나 너비를 바꾸면 지도 양옆이 비어 보였다.
+ */
+function fitGlLayer(gl: GlLayer | null) {
+  if (!gl) return;
+  try {
+    gl._resizeContainer?.();
+    gl.getMaplibreMap()?.resize();
+    gl._update?.();
+  } catch {
+    // 레이어가 아직 지도에 붙기 전이면 다음 크기 변경 때 맞춘다
+  }
+}
+
 function cssVar(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
@@ -125,6 +148,8 @@ export default function MapView({ events, places, selectedId, relatedIds, person
   const [themeKey, setThemeKey] = useState(0);
   useEffect(() => onThemeChange(() => setThemeKey((k) => k + 1)), []);
   const tilesRef = useRef<Leaflet.LayerGroup | null>(null);
+  // 벡터 지도(MapLibre) 레이어. 지도 칸 크기가 바뀌면 직접 다시 맞춘다
+  const glRef = useRef<GlLayer | null>(null);
   // 고른 지도 레이아웃은 이 브라우저에만 기억한다
   useEffect(() => {
     try {
@@ -165,7 +190,10 @@ export default function MapView({ events, places, selectedId, relatedIds, person
         // 지도가 들어 있는 칸의 크기가 바뀌면 다시 맞춘다 (숨겨진 동안은 건드리지 않는다)
         const ro = new ResizeObserver(() => {
           const visible = hasArea();
-          if (visible) map.invalidateSize();
+          if (visible) {
+            map.invalidateSize();
+            fitGlLayer(glRef.current);
+          }
           setHasSize(visible);
         });
         ro.observe(el);
@@ -213,7 +241,9 @@ export default function MapView({ events, places, selectedId, relatedIds, person
         if (cancelled) return;
         const style = koreanizeStyle(raw, def.vector);
         const options = { style, attributionControl: false, pane: 'vectorPane' };
-        bridge.maplibreGL(options as unknown as Parameters<typeof bridge.maplibreGL>[0]).addTo(tiles);
+        const gl = bridge.maplibreGL(options as unknown as Parameters<typeof bridge.maplibreGL>[0]);
+        gl.addTo(tiles);
+        glRef.current = gl as unknown as GlLayer;
       })
       .catch((err) => {
         // 벡터 지도를 못 불러오면 OpenStreetMap 기본 지도라도 보여 준다
@@ -223,6 +253,7 @@ export default function MapView({ events, places, selectedId, relatedIds, person
       });
     return () => {
       cancelled = true;
+      glRef.current = null;
       attribution.removeAttribution(def.attribution);
     };
   }, [ready, basemap]);

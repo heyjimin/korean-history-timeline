@@ -19,6 +19,7 @@ import ThemeToggle from './ThemeToggle.tsx';
 import HeaderMenu from './HeaderMenu.tsx';
 import BottomSheet, { type SheetState } from './BottomSheet.tsx';
 import { setPanelPref } from '../lib/panel.ts';
+import PanelResizer from './PanelResizer.tsx';
 
 export interface AppData {
   events: HistoryEvent[];
@@ -377,6 +378,7 @@ export default function App({ initial, base, initialId, initialPersonId = null }
             />
           </ErrorBoundary>
         </div>
+        <PanelResizer />
         <BottomSheet state={sheet} onChange={setSheet}>
         <DetailPanel
           event={selected}

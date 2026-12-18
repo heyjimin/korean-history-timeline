@@ -136,7 +136,9 @@ a { color: var(--accent); }
 
 .toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; user-select: none; }
 .toggle input { width: 16px; height: 16px; accent-color: var(--accent); }
-.app-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 400px; }
+/* 오른쪽 패널 너비: 손잡이로 끌어서 바꾼다 (--panel-w, src/lib/panel.ts의 clampPanelWidth와 같은 범위) */
+:root { --panel-col: clamp(300px, var(--panel-w, 400px), min(60vw, 800px)); }
+.app-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-col); position: relative; }
 .app-footer { flex: none; padding: 6px 16px; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--line); }
 
 /* ── 타임라인 ───────────────────────────── */
@@ -677,3 +679,20 @@ kbd { font: inherit; font-size: 0.75rem; padding: 0 5px; border: 1px solid var(-
 }
 /* 좁은 화면은 하단 시트를 쓰므로 접기 버튼을 감춘다 */
 @media (max-width: 767px) { .panel-toggle { display: none; } }
+
+/* ── 오른쪽 패널 너비 손잡이 (넓은 화면 전용) ── */
+.panel-resizer { display: none; }
+@media (min-width: 768px) {
+  .panel-resizer {
+    display: block; position: absolute; top: 0; bottom: 0; right: calc(var(--panel-col) - 5px); width: 10px;
+    z-index: 600; cursor: col-resize; touch-action: none; outline: none;
+  }
+  /* 가운데 선: 평소엔 안 보이다가 올리거나 끌 때 강조색으로 */
+  .panel-resizer::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; background: transparent; transition: background 0.15s;
+  }
+  .panel-resizer:hover::after, .panel-resizer.dragging::after, .panel-resizer:focus-visible::after { background: var(--accent); }
+  :root[data-panel='collapsed'] .panel-resizer { display: none; }
+  /* 끄는 동안 글자가 선택되거나 지도·타임라인이 커서를 바꾸지 않게 */
+  :root.panel-resizing, :root.panel-resizing * { cursor: col-resize !important; user-select: none !important; }
+}

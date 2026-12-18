@@ -1,7 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { HistoryEvent, WorldEvent } from '../data/schema.ts';
 import { TimeScale, eventSpan } from '../lib/timeScale.ts';
-import { REGION_COLORS, layoutWorldRow, periodDisplaySpans, worldLabelWidth, worldPoints } from '../lib/world.ts';
+import {
+  REGION_COLORS,
+  WORLD_LANES,
+  WORLD_LANE_H,
+  WORLD_PERIOD_H,
+  layoutWorldRow,
+  periodDisplaySpans,
+  worldLabelWidth,
+  worldPoints,
+} from '../lib/world.ts';
 import { formatDate } from '../data/format.ts';
 
 interface Props {
@@ -19,8 +28,11 @@ interface Props {
   onSelectKorean: (id: string) => void;
 }
 
-/** 시기 막대 줄 높이 */
-const PERIOD_H = 14;
+const PERIOD_H = WORLD_PERIOD_H;
+/** 이름 줄 첫째 줄 위치 */
+const LANES_TOP = PERIOD_H + 4;
+/** 이름 줄에 자리가 없는 핵심 사건 점을 놓는 맨 아래 점 줄 위치 */
+const DOT_ROW_TOP = LANES_TOP + WORLD_LANES * WORLD_LANE_H + 2;
 /** 왼쪽 위 '세계사' 이름표 너비. 시기 막대 줄에 놓고, 그 아래로 지나가는 왕조 이름은 이만큼 비켜 쓴다 */
 const LABEL_W = 46;
 
@@ -38,7 +50,7 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
   const points = useMemo(() => worldPoints(world), [world]);
   const spans = useMemo(() => new Map(points.map((w) => [w.id, eventSpan(w.date)])), [points]);
 
-  // 사건 점: 한 줄뿐이라 이름표가 다른 점이나 이름을 덮지 않게 놓는다 (layoutWorldRow 설명 참고)
+  // 사건: 이름 줄 두 개에 이름과 함께 놓고, 자리가 없는 핵심 사건은 맨 아래 점 줄에 점으로 둔다
   const placements = useMemo(() => {
     const items = points
       .filter((w) => {
@@ -46,13 +58,17 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
         const seg = scale.segmentAt(spans.get(w.id)![0]);
         return scale.pxPerYear(seg) * k >= detailMinPxPerYear;
       })
-      .map((w) => ({
-        id: w.id,
-        core: w.importance === 'core' || w.id === pickedId,
-        x: toScreen(spans.get(w.id)![0]),
-        labelWidth: worldLabelWidth(w.title),
-      }));
-    // 화면 밖 사건도 배치에는 넣어야 화면 가장자리 이름표가 그 점을 덮지 않는다
+      .map((w) => {
+        const [s, e] = spans.get(w.id)!;
+        return {
+          id: w.id,
+          core: w.importance === 'core' || w.id === pickedId,
+          x: toScreen(s),
+          x1: toScreen(e),
+          labelWidth: worldLabelWidth(w.title),
+        };
+      });
+    // 화면 밖 사건도 배치에는 넣어야 화면 가장자리 이름표가 서로 겹치지 않는다
     const xById = new Map(items.map((i) => [i.id, i.x]));
     return layoutWorldRow(items).filter((p) => {
       const x = xById.get(p.id)!;
@@ -140,19 +156,20 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
               <button
                 key={p.id}
                 className={`${cls} dot-only`}
-                style={{ ...style, left: x0 - 4, top: PERIOD_H + 9 }}
+                style={{ ...style, left: x0 - 4, top: DOT_ROW_TOP + 2 }}
                 onClick={() => toggle(p.id)}
                 aria-label={ev.title}
                 title={ev.title}
               />
             );
           }
+          const laneTop = LANES_TOP + p.lane * WORLD_LANE_H;
           return (
             <div key={p.id}>
-              {barW > 8 && <span className="tl-world-bar" style={{ ...style, left: x0, top: PERIOD_H + 12, width: barW }} />}
+              {barW > 8 && <span className="tl-world-bar" style={{ ...style, left: x0, top: laneTop + 7, width: barW }} />}
               <button
                 className={cls}
-                style={{ ...style, left: x0 - 4, top: PERIOD_H + 4 }}
+                style={{ ...style, left: x0 - 4, top: laneTop, height: WORLD_LANE_H }}
                 onClick={() => toggle(p.id)}
                 aria-pressed={p.id === pickedId}
               >

@@ -1,5 +1,6 @@
 import type { WorldEvent, WorldRegion } from '../data/schema.ts';
 import { eventSpan } from './timeScale.ts';
+import { layoutLanes } from './layout.ts';
 
 /**
  * 세계사 띠: 타임라인 시간 눈금 바로 아래 한 줄.
@@ -69,56 +70,36 @@ export function worldLabelWidth(title: string): number {
   return w + 20;
 }
 
+/** 세계사 띠 안의 높이 (픽셀). 위에서부터 왕조 막대 줄, 이름 줄 두 개, 점 줄 */
+export const WORLD_PERIOD_H = 14;
+export const WORLD_LANE_H = 18;
+export const WORLD_LANES = 2;
+export const WORLD_DOT_H = 12;
+export const WORLD_BAND_H = 2 + WORLD_PERIOD_H + 2 + WORLD_LANES * WORLD_LANE_H + WORLD_DOT_H;
+
 export interface WorldRowItem {
   id: string;
   /** 점이 놓이는 화면 x (픽셀) */
   x: number;
+  /** 기간이 있는 사건의 끝 화면 x. 없으면 x와 같다 */
+  x1?: number;
   labelWidth: number;
   /** 핵심 사건이거나 지금 고른 사건 */
   core: boolean;
 }
 
-export type WorldPlacement = { id: string; mode: 'full' } | { id: string; mode: 'dot' };
-
-/** 이름표끼리, 그리고 이름표와 다른 점 사이에 두는 최소 간격 */
-const ROW_GAP = 8;
-/** 점 하나가 차지하는 폭의 절반 */
-const DOT_R = 5;
+export type WorldPlacement = { id: string; mode: 'full'; lane: number } | { id: string; mode: 'dot' };
 
 /**
- * 세계사 띠의 사건 한 줄 배치.
+ * 세계사 띠의 사건 배치.
  *
- * 한 줄뿐이라 이름표가 다른 사건 점이나 이름을 덮지 않도록 한다.
- * - 핵심 사건은 모두 점으로 남는다. 이름은 바로 오른쪽 핵심 사건 점까지 자리가 있을 때만 붙인다.
- *   (몰려 있는 사건들은 맨 오른쪽 하나만 이름이 붙고 나머지는 점만 남는다)
- * - 상세 사건은 이름까지 통째로 들어갈 빈자리가 있을 때만 보이고, 아니면 숨긴다.
- * 그래서 이름표가 점이나 다른 이름표 위에 겹쳐 그려지는 일이 없다.
+ * 이름 줄 여러 개(lanes)에 핵심 사건부터 이름과 함께 넣고, 상세 사건은 남는 자리에만 넣는다.
+ * 이름 줄에 자리가 없는 핵심 사건은 맨 아래 점 줄에 점으로만 남긴다 (한국사 띠와 같은 방식).
+ * 점 줄은 이름 줄과 따로 있으므로 이름 글자가 점을 덮는 일이 없다.
  */
-export function layoutWorldRow(items: WorldRowItem[]): WorldPlacement[] {
-  const cores = items.filter((i) => i.core).sort((a, b) => a.x - b.x);
-  const details = items.filter((i) => !i.core).sort((a, b) => a.x - b.x);
-  const out: WorldPlacement[] = [];
-  const taken: [number, number][] = [];
-
-  cores.forEach((item, i) => {
-    const next = cores[i + 1];
-    const end = item.x - DOT_R + item.labelWidth;
-    if (!next || end + ROW_GAP <= next.x - DOT_R) {
-      out.push({ id: item.id, mode: 'full' });
-      taken.push([item.x - DOT_R, end]);
-    } else {
-      out.push({ id: item.id, mode: 'dot' });
-      taken.push([item.x - DOT_R, item.x + DOT_R]);
-    }
-  });
-
-  for (const item of details) {
-    const start = item.x - DOT_R;
-    const end = start + item.labelWidth;
-    if (taken.every(([a, b]) => end + ROW_GAP <= a || start >= b + ROW_GAP)) {
-      out.push({ id: item.id, mode: 'full' });
-      taken.push([start, end]);
-    }
-  }
-  return out;
+export function layoutWorldRow(items: WorldRowItem[], lanes = WORLD_LANES): WorldPlacement[] {
+  return layoutLanes(
+    items.map((i) => ({ id: i.id, core: i.core, x0: i.x - 5, x1: (i.x1 ?? i.x) - 5, labelWidth: i.labelWidth })),
+    lanes,
+  ) as WorldPlacement[];
 }

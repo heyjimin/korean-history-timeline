@@ -7,7 +7,7 @@ import { TimeScale, buildSegments, eventSpan, ticks, yearToT } from '../lib/time
 import { estimateLabelWidth, layoutLanes, type Placement } from '../lib/layout.ts';
 import { bandBoxes, bandOf, type BandId } from '../lib/bands.ts';
 import { passesFilter, type EventFilter } from '../lib/search.ts';
-import { readWorldSetting, saveWorldSetting } from '../lib/world.ts';
+import { WORLD_BAND_H, readWorldSetting, saveWorldSetting } from '../lib/world.ts';
 import WorldBand from './WorldBand.tsx';
 
 interface Props {
@@ -44,7 +44,7 @@ const LANE_H = 30;
 const COLLAPSED_BAND_H = 24;
 const TOP = MINI_H + ERA_H + AXIS_H + 8;
 /** 세계사 띠 높이 (켰을 때 분야 띠가 이만큼 내려간다) */
-const WORLD_H = 40;
+const WORLD_H = WORLD_BAND_H;
 /** 상세 사건이 나타나기 시작하는 확대 정도 (1년당 픽셀) */
 const DETAIL_MIN_PX_PER_YEAR = 12;
 

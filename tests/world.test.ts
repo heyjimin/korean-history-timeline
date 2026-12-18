@@ -47,58 +47,68 @@ test('실제 왕조 막대는 한 줄에서 서로 겹치지 않는다', () => {
   for (let i = 1; i < spans.length; i++) assert.ok(spans[i]!.start >= spans[i - 1]!.end, spans[i]!.id);
 });
 
-/** 이름 글자가 다른 점이나 다른 이름 위에 그려지지 않는지 본다 (점끼리 붙는 것은 괜찮다) */
+/** 같은 이름 줄 안에서 이름표끼리 겹치지 않는지 본다 (점은 따로 점 줄에 놓인다) */
 function assertNoOverlap(items: WorldRowItem[]) {
   const byId = new Map(items.map((i) => [i.id, i]));
   const placed = layoutWorldRow(items);
-  const boxes = placed.map((p) => {
-    const i = byId.get(p.id)!;
-    // 이름 글자는 자기 점 오른쪽에서 시작한다
-    return p.mode === 'full' ? [i.x + 5, i.x - 5 + i.labelWidth] : [i.x - 5, i.x + 5];
-  });
-  for (let a = 0; a < boxes.length; a++)
-    for (let b = a + 1; b < boxes.length; b++) {
-      const [a0, a1] = boxes[a]!;
-      const [b0, b1] = boxes[b]!;
-      const fullA = placed[a]!.mode === 'full';
-      const fullB = placed[b]!.mode === 'full';
-      if (fullA || fullB) assert.ok(a1 <= b0 || b1 <= a0, `${placed[a]!.id} / ${placed[b]!.id}`);
+  const full = placed.filter((p) => p.mode === 'full') as { id: string; lane: number }[];
+  for (const a of full)
+    for (const b of full) {
+      if (a.id >= b.id || a.lane !== b.lane) continue;
+      const ia = byId.get(a.id)!;
+      const ib = byId.get(b.id)!;
+      const ea: [number, number] = [ia.x - 5, Math.max(ia.x1 ?? ia.x, ia.x - 5 + ia.labelWidth)];
+      const eb: [number, number] = [ib.x - 5, Math.max(ib.x1 ?? ib.x, ib.x - 5 + ib.labelWidth)];
+      assert.ok(ea[1] <= eb[0] || eb[1] <= ea[0], `${a.id} / ${b.id}`);
     }
   return placed;
 }
 
-test('세계사 줄: 몰려 있는 핵심 사건은 맨 오른쪽만 이름이 붙고 나머지는 점만 남는다', () => {
+test('세계사 띠: 이름 줄 두 개를 쓰므로 가까이 붙은 핵심 사건도 이름이 붙는다', () => {
   const items: WorldRowItem[] = [
     { id: 'a', x: 100, labelWidth: 80, core: true },
-    { id: 'b', x: 120, labelWidth: 80, core: true },
-    { id: 'c', x: 140, labelWidth: 80, core: true },
+    { id: 'b', x: 140, labelWidth: 80, core: true },
+    { id: 'c', x: 160, labelWidth: 80, core: true },
   ];
   const placed = assertNoOverlap(items);
-  assert.deepEqual(placed.map((p) => `${p.id}:${p.mode}`), ['a:dot', 'b:dot', 'c:full']);
+  assert.deepEqual(
+    placed.map((p) => `${p.id}:${p.mode}`).sort(),
+    ['a:full', 'b:full', 'c:dot'],
+  );
 });
 
-test('세계사 줄: 핵심 사건은 숨지 않고, 상세 사건은 빈자리가 없으면 숨는다', () => {
+test('세계사 띠: 핵심 사건은 숨지 않고, 상세 사건은 빈자리가 없으면 숨는다', () => {
   const items: WorldRowItem[] = [
     { id: 'core1', x: 100, labelWidth: 60, core: true },
-    { id: 'detailInLabel', x: 130, labelWidth: 40, core: false },
+    { id: 'core2', x: 110, labelWidth: 60, core: true },
+    { id: 'detailCrowded', x: 120, labelWidth: 40, core: false },
     { id: 'detailFree', x: 300, labelWidth: 40, core: false },
-    { id: 'core2', x: 500, labelWidth: 60, core: true },
   ];
   const placed = assertNoOverlap(items);
-  const ids = placed.map((p) => p.id).sort();
-  assert.deepEqual(ids, ['core1', 'core2', 'detailFree']);
+  assert.deepEqual(placed.map((p) => p.id).sort(), ['core1', 'core2', 'detailFree']);
 });
 
-test('세계사 줄: 실제 자료를 전체 기간으로 줄여도 이름표가 겹치지 않는다', () => {
-  // 화면 폭 400px에 기원전 3200년부터 지금까지를 눌러 담은 정도
+test('세계사 띠: 휴대폰 폭에서 고려 시대(1100~1300년)를 보면 핵심 사건 대부분에 이름이 붙는다', () => {
+  // 사용자 화면과 비슷하게 360px 폭에 1060~1340년을 담는다
+  const toX = (y: number) => ((y - 1060) / 280) * 360;
+  const items = worldPoints(dataset.world)
+    .filter((w) => w.importance === 'core')
+    .map((w) => ({ id: w.id, x: toX(w.date.start.year), labelWidth: worldLabelWidth(w.title), core: true }))
+    .filter((i) => i.x > 0 && i.x < 360);
+  const placed = assertNoOverlap(items);
+  const named = placed.filter((p) => p.mode === 'full').length;
+  assert.ok(items.length > 0);
+  assert.ok(named / items.length >= 0.5, `${named}/${items.length}`);
+});
+
+test('세계사 띠: 실제 자료를 전체 기간으로 줄여도 이름표가 겹치지 않고 핵심 사건은 모두 남는다', () => {
   const points = worldPoints(dataset.world);
   const toX = (y: number) => ((y + 3300) / 5330) * 400;
   for (const withDetail of [false, true]) {
     const items = points
       .filter((w) => withDetail || w.importance === 'core')
-      .map((w) => ({ id: w.id, x: toX(eventSpan(w.date)[0]), labelWidth: worldLabelWidth(w.title), core: w.importance === 'core' }));
+      .map((w) => ({ id: w.id, x: toX(w.date.start.year), labelWidth: worldLabelWidth(w.title), core: w.importance === 'core' }));
     const placed = assertNoOverlap(items);
-    // 핵심 사건은 모두 남는다
     const coreCount = items.filter((i) => i.core).length;
     assert.equal(placed.filter((p) => items.find((i) => i.id === p.id)!.core).length, coreCount);
   }

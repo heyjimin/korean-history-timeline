@@ -67,7 +67,10 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   // 세계사 띠 켜기·끄기 (이 브라우저에 기억한다). 서버 렌더와 맞추려고 처음엔 켠 상태로 두고 읽어 온다
   const [worldOn, setWorldOn] = useState(true);
   useEffect(() => setWorldOn(readWorldSetting()), []);
-  const showWorld = worldOn && world.length > 0;
+  // 화면이 낮아(폰에서 아래 시트를 반쯤 올렸을 때 등) 세계사 띠까지 두면 분야 띠가 너무 얇아지면 잠시 숨긴다
+  const roomForBands = size.h - (size.w > 0 && size.w < CONTROLS_ROW_MAX_W ? CONTROLS_ROW_H : 0) - TOP - WORLD_H;
+  const tooShortForWorld = size.h > 0 && roomForBands < BANDS.length * (LANE_H + BAND_DOT_H);
+  const showWorld = worldOn && world.length > 0 && !tooShortForWorld;
   // 세계사 띠 펼쳐보기: 분야 띠를 펼칠 때처럼 세계사 사건 이름을 모두 보여 주고, 분야 띠는 점 한 줄로 접는다
   const [worldExpandedState, setWorldExpanded] = useState(false);
   const worldExpanded = showWorld && worldExpandedState;
@@ -248,7 +251,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       // 1년이 DETAIL_MIN_PX_PER_YEAR 픽셀보다 좁게 보일 만큼 축소했으면 상세 사건은 숨긴다
       .filter((e) => {
         if (!passesFilter(e, filter, selectedId)) return false;
-        if (e.importance === 'core' || e.id === selectedId) return true;
+        if (e.importance === 'core' || e.id === selectedId || relatedIds.has(e.id)) return true;
         const seg = scale.segmentAt(spans.get(e.id)![0]);
         return scale.pxPerYear(seg) * k >= DETAIL_MIN_PX_PER_YEAR;
       })
@@ -260,6 +263,8 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
           id: e.id,
           // 선택한 사건은 상세 사건이어도 핵심처럼 먼저 자리를 잡는다
           core: e.importance === 'core' || e.id === selectedId,
+          // 고른 사건·인물과 연결된 사건(주황)은 이름을 먼저 달아 "+N" 묶음에 묻히지 않게 한다
+          pin: e.id === selectedId || relatedIds.has(e.id),
           band: bandOf(e),
           // 왼쪽 밖에서 시작하는 기간 사건은 이름이 왼쪽 끝에 붙으므로 그 자리로 계산한다 (renderEvent와 같은 규칙)
           x0: x0 < 4 && x1 > 80 ? 4 : x0,
@@ -269,7 +274,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       })
       .filter((i) => i.x1 > -margin && i.x0 < size.w + margin);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [events, spans, scale, k, tx, size.w, selectedId, filter]);
+  }, [events, spans, scale, k, tx, size.w, selectedId, filter, relatedIds]);
 
   // 세로축: 분야별 띠 (정치·제도 / 전쟁·외교 / 경제·사회 / 문화).
   // 띠마다 필요한 높이(이름을 다 놓는 줄 수)만큼 나누되, 확대·이동하는 동안에는 높이를 고정하고
@@ -303,6 +308,11 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   const shownBands = filter.bands;
   const expanded = expandedBand && (shownBands.length === 0 || shownBands.includes(expandedBand)) ? expandedBand : null;
 
+  // 고른 사건과 연결된 사건(인물 모드면 그 인물의 사건)이 있는 띠
+  const pinnedBands = useMemo(() => {
+    const ids = new Set([...relatedIds, ...(selectedId ? [selectedId] : [])]);
+    return new Set(events.filter((e) => ids.has(e.id) && passesFilter(e, filter, selectedId)).map((e) => bandOf(e)));
+  }, [events, relatedIds, selectedId, filter]);
   const boxes = useMemo(() => {
     if (size.w === 0) return [];
     const top = bandsTop - 6;
@@ -312,7 +322,25 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       // 세계사 띠를 펼쳤을 때: 분야 띠는 모두 점 한 줄로 접는다
       return normal.map((b, i) => ({ ...b, top: top + i * COLLAPSED_BAND_H, height: COLLAPSED_BAND_H }));
     }
-    if (!expanded) return normal;
+    if (!expanded) {
+      // 화면이 낮아 띠마다 두 줄도 못 놓을 때(폰에서 시트를 올렸을 때 등) 사건을 고르거나 인물을 보고 있으면,
+      // 고른 사건·연결된 사건이 없는 띠는 점 한 줄로 접고 그 높이를 연결된 사건이 있는 띠에 준다
+      const thin = normal.length > 0 && height / normal.length < LANE_H * 2 + BAND_DOT_H + 8;
+      if (!thin || pinnedBands.size === 0) return normal;
+      const loud = normal.filter((b) => pinnedBands.has(b.id)).map((b) => b.id);
+      const quiet = normal.length - loud.length;
+      if (quiet === 0 || loud.length === 0) return normal;
+      const sub = new Map(
+        bandBoxes(top, height - COLLAPSED_BAND_H * quiet, JSON.parse(demandKey), LANE_H + 6, loud).map((b) => [b.id, b.height]),
+      );
+      let y = top;
+      return normal.map((b) => {
+        const h = sub.get(b.id) ?? COLLAPSED_BAND_H;
+        const box = { ...b, top: y, height: h, quiet: !sub.has(b.id) };
+        y += h;
+        return box;
+      });
+    }
     const collapsedTotal = COLLAPSED_BAND_H * (normal.length - 1);
     let y = top;
     return normal.map((b) => {
@@ -321,12 +349,12 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       y += h;
       return box;
     });
-  }, [demandKey, size.w, size.h, shownBands, expanded, bandsTop, worldExpanded, controlsRow]);
+  }, [demandKey, size.w, size.h, shownBands, expanded, bandsTop, worldExpanded, controlsRow, pinnedBands]);
 
   const placements = useMemo(() => {
     const out: (Placement & { band: BandId })[] = [];
     for (const box of boxes) {
-      const lanes = worldExpanded
+      const lanes = worldExpanded || ('quiet' in box && box.quiet)
         ? 0
         : expanded === null
           ? Math.max(1, Math.floor((box.height - BAND_DOT_H - 4) / LANE_H))
@@ -347,7 +375,8 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   // 가까이 몰려 있으면 "+N" 묶음 하나로 보여 주고, 누르면 목록을 연다. 펼친 띠에는 숨은 사건이 없다.
   const marks = useMemo(() => {
     const full = new Set(placements.filter((p) => p.mode === 'full').map((p) => p.id));
-    const keep = new Set(selectedId ? [selectedId] : []);
+    // 고른 사건과 연결된 사건은 이름을 못 달았더라도 묶음에 넣지 않고 따로 점으로 둔다
+    const keep = new Set([...(selectedId ? [selectedId] : []), ...relatedIds]);
     const out: { band: BandId; mark: HiddenMark }[] = [];
     for (const box of boxes) {
       if (box.id === expanded) continue;
@@ -357,7 +386,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       for (const mark of hiddenMarks(hidden, keep)) out.push({ band: box.id, mark });
     }
     return out;
-  }, [placements, items, boxes, expanded, selectedId, scale, spans, k, tx]);
+  }, [placements, items, boxes, expanded, selectedId, relatedIds, scale, spans, k, tx]);
 
   // 점만 있는 사건의 이름 말풍선 (손가락: 한 번 누르면 이름, 한 번 더 누르면 상세 / 마우스: 올리면 이름)
   const [peek, setPeek] = useState<{ id: string; pinned: boolean } | null>(null);
@@ -651,7 +680,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
             <button onClick={() => zoomBy(2)} aria-label="확대">＋</button>
             <button onClick={() => zoomBy(0.5)} aria-label="축소">－</button>
             <button onClick={() => fitRange(scale.domain[0], scale.domain[1])}>전체</button>
-            {world.length > 0 && (
+            {world.length > 0 && !tooShortForWorld && (
               <button
                 className="tl-world-toggle"
                 aria-pressed={worldOn}

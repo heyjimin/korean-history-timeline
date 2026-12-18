@@ -61,3 +61,18 @@ test('줄이 모자라면 상세는 숨기고 핵심은 점으로 남긴다', ()
   // 줄이 넉넉하면 모두 이름과 함께 보인다
   assert.ok(layoutLanes(items, 3).every((p) => p.mode === 'full'));
 });
+
+test('연결된 사건(pin)은 핵심 사건보다 먼저 이름 자리를 잡는다', () => {
+  const items = [
+    { id: 'core1', core: true, x0: 0, x1: 0, labelWidth: 100 },
+    { id: 'rel', core: false, pin: true, x0: 10, x1: 10, labelWidth: 100 },
+  ];
+  const out = layoutLanes(items, 1);
+  assert.deepEqual(out.find((p) => p.id === 'rel'), { id: 'rel', mode: 'full', lane: 0 });
+  assert.deepEqual(out.find((p) => p.id === 'core1'), { id: 'core1', mode: 'dot' });
+});
+
+test('첫 줄의 띠 이름표 자리에는 사건 이름을 놓지 않는다', () => {
+  const out = layoutLanes([{ id: 'a', core: true, x0: 20, x1: 20, labelWidth: 80 }], 2, 70);
+  assert.deepEqual(out, [{ id: 'a', mode: 'full', lane: 1 }]);
+});

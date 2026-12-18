@@ -13,6 +13,8 @@ export interface LayoutInput {
   x0: number;
   x1: number;
   labelWidth: number;
+  /** 고른 사건·인물과 연결된 사건: 핵심 사건보다도 먼저 자리를 잡고, 자리가 없어도 점으로 남는다 */
+  pin?: boolean;
 }
 
 export type Placement =
@@ -43,7 +45,7 @@ export function bandLabelWidth(label: string, coarse = false): number {
  */
 export function layoutLanes(items: LayoutInput[], maxLanes: number, reserveFirstLane = 0): Placement[] {
   const result: Placement[] = [];
-  const ordered = [...items].sort((a, b) => Number(b.core) - Number(a.core) || a.x0 - b.x0);
+  const ordered = [...items].sort((a, b) => Number(!!b.pin) - Number(!!a.pin) || Number(b.core) - Number(a.core) || a.x0 - b.x0);
 
   // 줄마다 차지한 구간 목록 (핵심을 먼저 넣으므로 x 순서가 섞인다 → 구간 겹침으로 검사)
   const lanes: [number, number][][] = [];
@@ -61,7 +63,7 @@ export function layoutLanes(items: LayoutInput[], maxLanes: number, reserveFirst
       }
     }
     if (placed >= 0) result.push({ id: item.id, mode: 'full', lane: placed });
-    else if (item.core) result.push({ id: item.id, mode: 'dot' });
+    else if (item.core || item.pin) result.push({ id: item.id, mode: 'dot' });
   }
   return result;
 }

@@ -155,10 +155,12 @@ function stylesheet(): StylesheetJson {
       },
     },
     { selector: 'edge.fe[type = "related"]', style: { opacity: 0.3 } },
-    { selector: 'node.ev.faded', style: { opacity: 0.18 } },
-    { selector: 'edge.fe.faded', style: { opacity: 0.05 } },
+    // 고른 사건과 상관없는 사건도 전체 흐름이 읽히도록 반쯤만 흐리게 한다 (너무 흐리면 흐름이 안 보인다)
+    { selector: 'node.ev.faded', style: { opacity: 0.5 } },
+    { selector: 'edge.fe.faded', style: { opacity: 0.18 } },
     { selector: 'edge.fe.hl', style: { opacity: 1, width: 2.5, 'arrow-scale': 1, 'z-index': 8 } },
-    { selector: 'node.ev.near', style: { 'z-index': 11 } },
+    // 바로 이어진 사건은 이름을 굵게 해서 흐려진 사건과 구분한다
+    { selector: 'node.ev.near', style: { 'z-index': 11, 'font-weight': 'bold', 'border-width': 3 } },
     {
       selector: 'node.ev.focus',
       style: {

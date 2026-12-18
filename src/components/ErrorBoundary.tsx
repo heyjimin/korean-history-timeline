@@ -17,6 +17,8 @@ export default class ErrorBoundary extends Component<{ name: string; className: 
       return (
         <div className={`${this.props.className} pane-error`}>
           <p>{this.props.name}을(를) 표시하지 못했습니다.</p>
+          {/* 원인을 알려 줄 때 쓸 수 있게 오류 내용을 작게 보여 준다 */}
+          <small className="pane-error-detail">{this.state.error.message}</small>
           <button onClick={() => this.setState({ error: null })}>다시 시도</button>
         </div>
       );

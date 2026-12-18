@@ -16,6 +16,8 @@ interface Props {
   onSelect: (id: string) => void;
   /** 그래프 칸이 화면에 보이는지 (숨겨져 있을 때 크기 계산을 미룬다) */
   visible: boolean;
+  /** 처음 보일 모양. 연결 관계 페이지는 '전체'로 연다 */
+  initialMode?: Mode;
 }
 
 const EDGE_LABEL: Record<RelationType, string> = {
@@ -174,7 +176,7 @@ const FULL_PX_PER_UNIT = 2;
 /** 시대 이름 줄의 높이 (첫 띠 위) */
 const ERA_ROW = 34;
 
-type Mode = 'ego' | 'full';
+export type Mode = 'ego' | 'full';
 
 /**
  * 거의 세로로 놓인 선(같은 시기 사건끼리, 예: 전쟁과 그 하위 전투들)은 곧게 그리면 서로 겹친다.
@@ -188,11 +190,11 @@ function edgeBend(a: { x: number; y: number }, b: { x: number; y: number }): num
   return dy > 0 ? size : -size;
 }
 
-export default function GraphView({ events, eras, selectedId, onSelect, visible }: Props) {
+export default function GraphView({ events, eras, selectedId, onSelect, visible, initialMode = 'ego' }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const cyRef = useRef<Core | null>(null);
   const [ready, setReady] = useState(false);
-  const [mode, setMode] = useState<Mode>('ego');
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [depth, setDepth] = useState<1 | 2>(2);
   // 전체 그래프: 상세 사건도 보일지, 관계 없는 사건을 강조할지
   const [withDetail, setWithDetail] = useState(false);

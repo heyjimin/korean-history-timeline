@@ -1,0 +1,38 @@
+---
+// 연결 관계: 모든 사건이 서로 어떻게 이어지는지 한 화면의 그래프로 본다.
+// 가로는 연도, 세로는 분야. 사건을 누르면 그 사건과 바로 이어진 사건이 강조된다.
+import { loadDataset } from '../data/load.ts';
+import HeadCommon from '../components/HeadCommon.astro';
+import Logo from '../components/Logo.tsx';
+import SiteNav from '../components/SiteNav.astro';
+import RelationsPage from '../components/RelationsPage.tsx';
+import { SITE } from '../site.ts';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '../styles/table.css';
+import '../styles/app.css';
+import '../styles/graph-page.css';
+
+const { dataset } = loadDataset();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const linked = new Set(dataset.events.flatMap((e) => (e.relations.length > 0 ? [e.id, ...e.relations.map((r) => r.target)] : [])));
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <HeadCommon
+      title={`사건 연결 관계 | ${SITE.name}`}
+      description={`한국사 사건 ${dataset.events.length}건이 서로 어떻게 이어지는지 연도와 분야로 펼친 그래프입니다. 사건 ${linked.size}건이 원인·결과, 이어짐, 관련으로 연결되어 있습니다.`}
+    />
+  </head>
+  <body class="rel-body">
+    <header class="t-header">
+      <a class="t-brand" href={`${base}/`}><Logo size={24} /> {SITE.name}</a>
+      <SiteNav current="graph" />
+    </header>
+    <main class="rel-main">
+      <h1 class="rel-title">사건 연결 관계</h1>
+      <RelationsPage client:load base={base} />
+    </main>
+  </body>
+</html>

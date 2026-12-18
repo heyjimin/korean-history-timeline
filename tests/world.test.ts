@@ -113,3 +113,25 @@ test('세계사 띠: 실제 자료를 전체 기간으로 줄여도 이름표가
     assert.equal(placed.filter((p) => items.find((i) => i.id === p.id)!.core).length, coreCount);
   }
 });
+
+test('세계사 띠를 펼치면 같은 고려 시대 화면에서 모든 사건이 이름과 함께 놓이고 겹치지 않는다', () => {
+  const toX = (y: number) => ((y - 1060) / 280) * 360;
+  const items: WorldRowItem[] = worldPoints(dataset.world)
+    .map((w) => ({ id: w.id, x: toX(w.date.start.year), labelWidth: worldLabelWidth(w.title), core: w.importance === 'core' }))
+    .filter((i) => i.x > 0 && i.x < 360);
+  const placed = layoutWorldRow(items, 500);
+  assert.ok(items.length > 0);
+  assert.equal(placed.length, items.length);
+  assert.ok(placed.every((p) => p.mode === 'full'));
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const full = placed as { id: string; lane: number }[];
+  for (const a of full)
+    for (const b of full) {
+      if (a.id >= b.id || a.lane !== b.lane) continue;
+      const ia = byId.get(a.id)!;
+      const ib = byId.get(b.id)!;
+      const ea = [ia.x - 5, ia.x - 5 + ia.labelWidth];
+      const eb = [ib.x - 5, ib.x - 5 + ib.labelWidth];
+      assert.ok(ea[1]! <= eb[0]! || eb[1]! <= ea[0]!, `${a.id} / ${b.id}`);
+    }
+});

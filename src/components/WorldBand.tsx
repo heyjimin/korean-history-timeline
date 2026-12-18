@@ -27,6 +27,9 @@ interface Props {
   height: number;
   /** 상세 사건이 나타나기 시작하는 확대 정도 (1년당 픽셀, 한국사 띠와 같은 값) */
   detailMinPxPerYear: number;
+  /** 펼친 상태: 분야 띠를 펼칠 때처럼 사건 이름을 줄 수 제한 없이 모두 보여 준다 */
+  expanded: boolean;
+  onToggleExpand: () => void;
   onSelectKorean: (id: string) => void;
 }
 
@@ -36,13 +39,28 @@ const LANES_TOP = PERIOD_H + 4;
 /** 이름 줄에 자리가 없는 핵심 사건 점을 놓는 맨 아래 점 줄 위치 */
 const DOT_ROW_TOP = LANES_TOP + WORLD_LANES * WORLD_LANE_H + 2;
 /** 왼쪽 위 '세계사' 이름표 너비. 시기 막대 줄에 놓고, 그 아래로 지나가는 왕조 이름은 이만큼 비켜 쓴다 */
-const LABEL_W = 46;
+const LABEL_W = 58;
+/** 펼쳤을 때 줄 수 (사실상 제한 없음: 모든 사건이 이름과 함께 놓인다) */
+const EXPANDED_LANES = 500;
 
 /**
  * 세계사 띠: 시간 눈금 바로 아래 한 줄.
  * 위쪽에는 중국 왕조 막대, 아래쪽에는 세계 사건 점과 이름. 누르면 짧은 설명 팝업이 뜬다.
  */
-export default function WorldBand({ world, koreanById, scale, k, tx, width, top, height, detailMinPxPerYear, onSelectKorean }: Props) {
+export default function WorldBand({
+  world,
+  koreanById,
+  scale,
+  k,
+  tx,
+  width,
+  top,
+  height,
+  detailMinPxPerYear,
+  expanded,
+  onToggleExpand,
+  onSelectKorean,
+}: Props) {
   const [pickedId, setPickedId] = useState<string | null>(null);
   // "+N" 묶음을 눌러 연 목록 (이름이 가려진 사건들)
   const [listIds, setListIds] = useState<string[] | null>(null);
@@ -78,16 +96,19 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
       const x = xById.get(id)!;
       return x > -300 && x < width + 300;
     };
-    const placed = layoutWorldRow(items);
+    const placed = layoutWorldRow(items, expanded ? EXPANDED_LANES : undefined);
     const full = new Set(placed.filter((p) => p.mode === 'full').map((p) => p.id));
-    // 이름 줄에 못 들어간 사건(점으로 남은 핵심 사건, 빠진 상세 사건)은 점 줄에 모으고 몰린 곳은 "+N"으로 묶는다
+    // 이름 줄에 못 들어간 사건(점으로 남은 핵심 사건, 빠진 상세 사건)은 점 줄에 모으고 몰린 곳은 "+N"으로 묶는다.
+    // 펼친 띠에는 숨은 사건이 없다
     const hidden = items.filter((i) => !full.has(i.id) && onScreen(i.id)).map((i) => ({ id: i.id, x: i.x, core: i.core }));
+    const fullOnScreen = placed.filter((p): p is Extract<typeof p, { mode: 'full' }> => p.mode === 'full' && onScreen(p.id));
     return {
-      full: placed.filter((p): p is Extract<typeof p, { mode: 'full' }> => p.mode === 'full' && onScreen(p.id)),
-      marks: hiddenMarks(hidden, new Set(pickedId ? [pickedId] : [])),
+      full: fullOnScreen,
+      marks: expanded ? [] : hiddenMarks(hidden, new Set(pickedId ? [pickedId] : [])),
+      lanes: fullOnScreen.reduce((m, p) => Math.max(m, p.lane + 1), 0),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [points, spans, scale, k, tx, width, pickedId, detailMinPxPerYear]);
+  }, [points, spans, scale, k, tx, width, pickedId, detailMinPxPerYear, expanded]);
 
   // 팝업 밖을 누르거나 Esc를 누르면 닫는다
   const anyOpen = pickedId !== null || listIds !== null;
@@ -119,6 +140,8 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
   };
   const picked = pickedId ? byId.get(pickedId) : undefined;
 
+  // 팝업 세로 위치: 보통은 띠 바로 아래, 펼쳤을 때는 띠가 화면 대부분을 차지하므로 시기 막대 줄 바로 아래
+  const popTop = expanded ? top + LANES_TOP + 4 : top + height + 4;
   // 팝업 위치: 고른 항목의 시작점 근처, 화면 밖으로 나가지 않게
   let popLeft = 8;
   const popWidth = Math.min(300, width - 16);
@@ -129,12 +152,49 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
     popLeft = Math.min(Math.max(x, 8), width - popWidth - 8);
   }
 
+  const renderEvent = (p: { id: string; lane: number }, lanesTop: number) => {
+    const ev = byId.get(p.id)!;
+    const [s, e] = spans.get(p.id)!;
+    const x0 = toScreen(s);
+    const barW = Math.max(toScreen(e) - x0, 0);
+    const style = { ['--region' as string]: REGION_COLORS[ev.region] };
+    const cls = `tl-world-item tl-world-event ${ev.importance} ${p.id === pickedId ? 'picked' : ''}`;
+    const laneTop = lanesTop + p.lane * WORLD_LANE_H;
+    return (
+      <div key={p.id}>
+        {barW > 8 && <span className="tl-world-bar" style={{ ...style, left: x0, top: laneTop + 7, width: barW }} />}
+        <button
+          className={cls}
+          style={{ ...style, left: x0 - 4, top: laneTop, height: WORLD_LANE_H }}
+          onClick={() => toggle(p.id)}
+          aria-pressed={p.id === pickedId}
+        >
+          <span className="tl-world-dot" />
+          <span className="tl-world-name">{ev.title}</span>
+        </button>
+      </div>
+    );
+  };
+
   return (
     <>
       <div className="tl-world" style={{ top, height }}>
-        <span className="tl-world-label" style={{ top: 2, width: LABEL_W, height: PERIOD_H }} aria-hidden="true">
+        <button
+          className={`tl-world-item tl-world-label ${expanded ? 'expanded' : ''}`}
+          style={{ top: 2, width: LABEL_W, height: PERIOD_H }}
+          onClick={() => {
+            setPickedId(null);
+            setListIds(null);
+            onToggleExpand();
+          }}
+          aria-pressed={expanded}
+          title={expanded ? '원래대로 접기' : '세계사 사건 이름을 모두 펼쳐 보기'}
+        >
           세계사
-        </span>
+          <svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            {expanded ? <path d="M3 7.5 6 4.5l3 3" /> : <path d="M3 4.5 6 7.5l3-3" />}
+          </svg>
+        </button>
         {periods.map((p) => {
           const x0 = toScreen(p.start);
           const x1 = toScreen(p.end);
@@ -164,29 +224,13 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
             </button>
           );
         })}
-        {placements.full.map((p) => {
-          const ev = byId.get(p.id)!;
-          const [s, e] = spans.get(p.id)!;
-          const x0 = toScreen(s);
-          const barW = Math.max(toScreen(e) - x0, 0);
-          const style = { ['--region' as string]: REGION_COLORS[ev.region] };
-          const cls = `tl-world-item tl-world-event ${ev.importance} ${p.id === pickedId ? 'picked' : ''}`;
-          const laneTop = LANES_TOP + p.lane * WORLD_LANE_H;
-          return (
-            <div key={p.id}>
-              {barW > 8 && <span className="tl-world-bar" style={{ ...style, left: x0, top: laneTop + 7, width: barW }} />}
-              <button
-                className={cls}
-                style={{ ...style, left: x0 - 4, top: laneTop, height: WORLD_LANE_H }}
-                onClick={() => toggle(p.id)}
-                aria-pressed={p.id === pickedId}
-              >
-                <span className="tl-world-dot" />
-                <span className="tl-world-name">{ev.title}</span>
-              </button>
-            </div>
-          );
-        })}
+        {!expanded && placements.full.map((p) => renderEvent(p, LANES_TOP))}
+        {expanded && (
+          <div className="tl-band-scroll tl-world-scroll" style={{ top: LANES_TOP, height: Math.max(height - LANES_TOP, 0) }}>
+            <div style={{ height: placements.lanes * WORLD_LANE_H + 8 }} />
+            {placements.full.map((p) => renderEvent(p, 2))}
+          </div>
+        )}
         {placements.marks.map((m) => {
           if (m.kind === 'dot') {
             const ev = byId.get(m.id)!;
@@ -233,7 +277,7 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
         return (
           <HiddenList
             entries={entries}
-            style={{ left: Math.min(Math.max(x, 8), width - listW - 8), top: top + height + 4, width: listW, maxHeight: '55%' }}
+            style={{ left: Math.min(Math.max(x, 8), width - listW - 8), top: popTop, width: listW, maxHeight: '55%' }}
             onPick={(id) => {
               setListIds(null);
               setPickedId(id);
@@ -248,7 +292,7 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
           className="tl-world-pop"
           role="dialog"
           aria-label={picked.title}
-          style={{ left: popLeft, top: top + height + 4, width: popWidth, ['--region' as string]: REGION_COLORS[picked.region] }}
+          style={{ left: popLeft, top: popTop, width: popWidth, ['--region' as string]: REGION_COLORS[picked.region] }}
         >
           <button className="tl-world-pop-close" onClick={() => setPickedId(null)} aria-label="닫기">
             ×

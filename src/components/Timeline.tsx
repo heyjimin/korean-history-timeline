@@ -5,7 +5,7 @@ import 'd3-transition';
 import type { Era, HistoryEvent, WorldEvent } from '../data/schema.ts';
 import { TimeScale, buildSegments, eventSpan, ticks, yearToT } from '../lib/timeScale.ts';
 import { estimateLabelWidth, layoutLanes, type Placement } from '../lib/layout.ts';
-import { bandBoxes, bandOf, type BandId } from '../lib/bands.ts';
+import { BANDS, bandBoxes, bandOf, type BandId } from '../lib/bands.ts';
 import { passesFilter, type EventFilter } from '../lib/search.ts';
 import { WORLD_BAND_H, readWorldSetting, saveWorldSetting } from '../lib/world.ts';
 import WorldBand from './WorldBand.tsx';
@@ -65,7 +65,12 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   const [worldOn, setWorldOn] = useState(true);
   useEffect(() => setWorldOn(readWorldSetting()), []);
   const showWorld = worldOn && world.length > 0;
-  const bandsTop = TOP + (showWorld ? WORLD_H : 0);
+  // 세계사 띠 펼쳐보기: 분야 띠를 펼칠 때처럼 세계사 사건 이름을 모두 보여 주고, 분야 띠는 점 한 줄로 접는다
+  const [worldExpandedState, setWorldExpanded] = useState(false);
+  const worldExpanded = showWorld && worldExpandedState;
+  const shownBandCount = filter.bands.length > 0 ? BANDS.filter((b) => filter.bands.includes(b.id)).length : BANDS.length;
+  const worldH = worldExpanded ? Math.max(WORLD_H, size.h - TOP - COLLAPSED_BAND_H * shownBandCount) : WORLD_H;
+  const bandsTop = TOP + (showWorld ? worldH : 0);
   const prevViewRef = useRef<{ scale: TimeScale; w: number } | null>(null);
 
   /**
@@ -293,6 +298,10 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
     const top = bandsTop - 6;
     const height = Math.max(size.h - bandsTop, 0);
     const normal = bandBoxes(top, height, JSON.parse(demandKey), LANE_H + 6, shownBands);
+    if (worldExpanded) {
+      // 세계사 띠를 펼쳤을 때: 분야 띠는 모두 점 한 줄로 접는다
+      return normal.map((b, i) => ({ ...b, top: top + i * COLLAPSED_BAND_H, height: COLLAPSED_BAND_H }));
+    }
     if (!expanded) return normal;
     const collapsedTotal = COLLAPSED_BAND_H * (normal.length - 1);
     let y = top;
@@ -302,13 +311,14 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       y += h;
       return box;
     });
-  }, [demandKey, size.w, size.h, shownBands, expanded, bandsTop]);
+  }, [demandKey, size.w, size.h, shownBands, expanded, bandsTop, worldExpanded]);
 
   const placements = useMemo(() => {
     const out: (Placement & { band: BandId })[] = [];
     for (const box of boxes) {
-      const lanes =
-        expanded === null
+      const lanes = worldExpanded
+        ? 0
+        : expanded === null
           ? Math.max(1, Math.floor((box.height - BAND_DOT_H - 4) / LANE_H))
           : box.id === expanded
             ? 500 // 사실상 제한 없음: 모든 사건이 이름과 함께 놓인다
@@ -316,7 +326,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       for (const p of layoutLanes(items.filter((i) => i.band === box.id), lanes)) out.push({ ...p, band: box.id });
     }
     return out;
-  }, [items, boxes, expanded]);
+  }, [items, boxes, expanded, worldExpanded]);
   const expandedLanes = useMemo(
     () => placements.reduce((m, p) => (p.band === expanded && p.mode === 'full' ? Math.max(m, p.lane + 1) : m), 0),
     [placements, expanded],
@@ -549,7 +559,12 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
               tx={tx}
               width={size.w}
               top={TOP - 6}
-              height={WORLD_H}
+              height={worldH}
+              expanded={worldExpanded}
+              onToggleExpand={() => {
+                setExpandedBand(null);
+                setWorldExpanded(!worldExpanded);
+              }}
               detailMinPxPerYear={DETAIL_MIN_PX_PER_YEAR}
               onSelectKorean={(id) => (onSelectFocus ?? onSelect)(id)}
             />
@@ -608,7 +623,10 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
                 key={b.id}
                 className={`tl-band-label ${b.id === expanded ? 'expanded' : ''}`}
                 style={{ top: b.top }}
-                onClick={() => setExpandedBand(b.id === expanded ? null : b.id)}
+                onClick={() => {
+                  setWorldExpanded(false);
+                  setExpandedBand(b.id === expanded ? null : b.id);
+                }}
                 aria-pressed={b.id === expanded}
                 title={b.id === expanded ? '원래대로 접기' : `${b.label} 사건 이름을 모두 펼쳐 보기`}
               >

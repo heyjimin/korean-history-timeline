@@ -297,12 +297,19 @@ a { color: var(--accent); }
   border-bottom: 1px dashed var(--band-line);
   background: color-mix(in srgb, var(--fg) 2.5%, transparent);
 }
-/* 시기 막대 줄 왼쪽 끝에 놓는다. 아래 사건 줄은 비워 두어 점·이름을 가리지 않는다 */
-.tl-world-label {
-  position: absolute; left: 0; z-index: 2; box-sizing: border-box; padding: 0 6px; font-size: 0.64rem; font-weight: 700;
+/* 시기 막대 줄 왼쪽 끝에 놓는다. 아래 사건 줄은 비워 두어 점·이름을 가리지 않는다.
+   분야 띠 이름처럼 누르면 세계사 사건 이름을 모두 펼친다 */
+.tl-world-item.tl-world-label {
+  left: 0; z-index: 2; box-sizing: border-box; padding: 0 6px; font-size: 0.64rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 2px;
   color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-left: 0;
-  border-radius: 0 6px 6px 0; letter-spacing: 0.02em; line-height: 12px; white-space: nowrap; pointer-events: none;
+  border-radius: 0 6px 6px 0; letter-spacing: 0.02em; line-height: 12px; white-space: nowrap;
 }
+.tl-world-item.tl-world-label:hover { color: var(--accent); border-color: var(--accent); }
+.tl-world-item.tl-world-label.expanded { color: #fff; background: var(--accent); border-color: var(--accent); }
+.tl-world-item.tl-world-label:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* 펼친 세계사 띠: 이름 줄이 많으면 띠 안에서 위아래로 넘겨 본다 */
+.tl-band-scroll.tl-world-scroll { pointer-events: auto; }
 .tl-world-item { pointer-events: auto; position: absolute; font: inherit; cursor: pointer; }
 .tl-world-period {
   border: 0; padding: 0 6px; border-radius: 3px; overflow: hidden; white-space: nowrap; text-align: left;
@@ -363,6 +370,7 @@ a { color: var(--accent); }
   /* 세계사 띠도 손가락으로 누르기 쉽게 누르는 범위만 넓힌다 */
   .tl-world-event::after { content: ''; position: absolute; inset: -4px 0; }
   .tl-world-event.dot-only::after { inset: -9px; }
+  .tl-world-label::after { content: ''; position: absolute; inset: -6px 0 -8px; }
   /* "+N" 묶음도 누르는 범위만 넓힌다 */
   .tl-hidden-badge::after { content: ''; position: absolute; inset: -8px -4px; }
   .tl-hidden-list { font-size: 0.88rem; }

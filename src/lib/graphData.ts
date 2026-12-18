@@ -23,23 +23,31 @@ export interface EgoGraph {
   truncated: number;
 }
 
+/**
+ * 모든 관계를 선 목록으로 모은다. 없는 사건을 가리키는 관계는 버리고,
+ * 양쪽에 적힌 related(방향 없음)는 하나로 친다.
+ */
+export function collectEdges(events: HistoryEvent[]): GraphEdge[] {
+  const ids = new Set(events.map((e) => e.id));
+  const edges: GraphEdge[] = [];
+  const seen = new Set<string>();
+  for (const e of events) {
+    for (const r of e.relations) {
+      if (!ids.has(r.target) || r.target === e.id) continue;
+      const key = r.type === 'related' ? `related:${[e.id, r.target].sort().join('|')}` : `${r.type}:${e.id}>${r.target}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      edges.push({ source: e.id, target: r.target, type: r.type });
+    }
+  }
+  return edges;
+}
+
 export function buildEgoGraph(events: HistoryEvent[], centerId: string, depth: number, maxNodes = 40): EgoGraph {
   const ids = new Set(events.map((e) => e.id));
   if (!ids.has(centerId)) return { nodes: [], edges: [], truncated: 0 };
 
-  // 모든 관계를 한 번 모아 둔다 (없는 사건을 가리키는 관계는 버린다)
-  const allEdges: GraphEdge[] = [];
-  const seen = new Set<string>();
-  for (const e of events) {
-    for (const r of e.relations) {
-      if (!ids.has(r.target)) continue;
-      // related는 방향이 없으므로 양쪽에서 적어도 하나로 친다
-      const key = r.type === 'related' ? `related:${[e.id, r.target].sort().join('|')}` : `${r.type}:${e.id}>${r.target}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      allEdges.push({ source: e.id, target: r.target, type: r.type });
-    }
-  }
+  const allEdges = collectEdges(events);
   const neighbors = new Map<string, string[]>();
   for (const ed of allEdges) {
     (neighbors.get(ed.source) ?? neighbors.set(ed.source, []).get(ed.source)!).push(ed.target);

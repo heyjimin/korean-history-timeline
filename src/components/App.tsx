@@ -274,6 +274,15 @@ export default function App({ initial, base, initialId, initialPersonId = null }
             </svg>
             <span>인물</span>
           </a>
+          <a className="header-link" href={`${base}/graph/`} title="모든 사건의 연결 관계 그래프">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <circle cx="4" cy="4" r="2" />
+              <circle cx="12.2" cy="6" r="2" />
+              <circle cx="6" cy="12.4" r="2" />
+              <path d="M5.9 4.5l4.4 1M4.5 6l1 4.4M10.8 7.5l-3.4 3.4" />
+            </svg>
+            <span>연결 관계</span>
+          </a>
           <a className="header-link" href={`${base}/about/`} title="사이트 소개와 출처">
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
               <circle cx="8" cy="8" r="6" />

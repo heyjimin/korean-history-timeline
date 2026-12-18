@@ -1,0 +1,43 @@
+/* 연결 관계 페이지(/graph/): 위쪽 메뉴 아래를 그래프가 꽉 채운다 */
+.rel-body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+.rel-body .t-header { flex: none; }
+.rel-main { position: relative; flex: 1 1 auto; min-height: 0; }
+/* 화면 읽기 도구용 제목 (그래프 자리를 아끼려고 화면에는 감춘다) */
+.rel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.rel-stage { position: absolute; inset: 0; }
+.rel-stage > .graph-wrap { position: absolute; inset: 0; min-height: 0; }
+.rel-loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.9rem; }
+
+/* 다른 정적 페이지와 같게: 760px보다 넓으면 화면 모드 버튼에 글자도 보인다 */
+@media (min-width: 761px) { .rel-body .theme-toggle span { display: inline; } }
+
+/* 고른 사건 카드: 넓은 화면은 오른쪽 아래, 휴대폰은 아래쪽에 붙인다 */
+.rel-card {
+  position: absolute; right: 12px; bottom: 12px; z-index: 20; width: min(340px, calc(100% - 24px)); max-height: calc(100% - 80px);
+  overflow-y: auto; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+}
+.rel-card h2 { font-size: 1.05rem; margin: 0 28px 6px 0; line-height: 1.35; }
+.rel-meta { font-size: 0.75rem; margin: 0 28px 2px 0; }
+.rel-summary { font-size: 0.85rem; line-height: 1.55; margin: 0 0 10px; }
+.rel-close {
+  position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px;
+  border: 0; background: none; color: var(--muted); cursor: pointer;
+}
+.rel-close:hover { color: var(--accent); background: var(--accent-soft); }
+.rel-near { font-size: 0.75rem; margin-bottom: 10px; }
+.rel-near ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.rel-near li { display: flex; align-items: center; }
+.rel-near button {
+  font: inherit; font-size: 0.78rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); cursor: pointer;
+}
+.rel-near button:hover { border-color: var(--accent); color: var(--accent); }
+.rel-more { font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.rel-more:hover { text-decoration: underline; }
+
+@media (max-width: 767px) {
+  .rel-card { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 48%; padding: 10px 12px; }
+  .rel-near button { padding: 6px 10px; }
+  /* 카드가 열리면 아래쪽 범례는 카드에 가리므로 숨긴다 */
+  .has-pick .graph-legend { display: none; }
+}

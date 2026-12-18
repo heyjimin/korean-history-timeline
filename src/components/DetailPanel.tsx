@@ -128,14 +128,18 @@ export default function DetailPanel({
           <summary>사용법</summary>
           <ul className="muted hint-list">
             <li>가로는 시간, 세로는 분야(정치·제도, 전쟁·외교, 경제·사회, 문화)입니다</li>
-            <li>휠(또는 두 손가락)로 확대·축소, 끌어서 이동, 맨 위 미니맵을 눌러 원하는 시대로 이동</li>
+            {/* 마우스로 쓸 때와 손가락으로 쓸 때 설명이 다르다 (app.css의 .hint-mouse, .hint-touch) */}
+            <li className="hint-mouse">휠(또는 두 손가락)로 확대·축소, 끌어서 이동, 맨 위 미니맵을 눌러 원하는 시대로 이동</li>
+            <li className="hint-touch">두 손가락을 벌리거나 오므려 확대·축소, 한 손가락으로 끌어서 이동, 맨 위 미니맵을 눌러 원하는 시대로 이동</li>
             <li>시대 띠를 누르면 그 시대로 확대</li>
-            <li>사건을 더블클릭하면 연결 관계 그래프로 바로 이동</li>
+            <li className="hint-mouse">사건을 더블클릭하면 연결 관계 그래프로 바로 이동</li>
+            <li className="hint-touch">사건을 고른 뒤 위쪽 ‘관계’ 탭을 누르면 연결 관계 그래프가 보입니다</li>
             <li>축소하면 핵심 사건({coreCount}건)만, 확대하면 상세 사건까지 보입니다</li>
             <li>지도에는 타임라인에 보이는 기간의 사건만 나타납니다</li>
-            <li>
+            <li className="hint-mouse">
               <kbd>/</kbd> 검색, <kbd>Esc</kbd> 선택 해제
             </li>
+            <li className="hint-touch">이 칸은 손잡이를 위로 끌어 올리면 넓어집니다</li>
           </ul>
         </details>
       </aside>

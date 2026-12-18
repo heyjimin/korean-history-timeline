@@ -379,6 +379,11 @@ html, body { overscroll-behavior: none; }
 .tag-core { border-color: var(--accent); color: var(--accent); }
 .panel-empty h2 { border: 0; padding: 0; margin-top: 8px; font-size: 1.1rem; }
 .hint-list { font-size: 0.85rem; }
+.hint-touch { display: none; }
+@media (pointer: coarse) {
+  .hint-touch { display: list-item; }
+  .hint-mouse { display: none; }
+}
 .panel-kicker { margin: 4px 0 0; font-size: 0.78rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
 .panel-empty .panel-hero { font-size: 1.3rem; line-height: 1.4; margin: 4px 0 8px; }
 .panel-subhead { font-size: 0.85rem !important; color: var(--fg) !important; margin: 20px 0 8px !important; }

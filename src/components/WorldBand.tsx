@@ -12,6 +12,8 @@ import {
   worldPoints,
 } from '../lib/world.ts';
 import { formatDate } from '../data/format.ts';
+import { hiddenMarks } from '../lib/hidden.ts';
+import HiddenList from './HiddenList.tsx';
 
 interface Props {
   world: WorldEvent[];
@@ -42,6 +44,8 @@ const LABEL_W = 46;
  */
 export default function WorldBand({ world, koreanById, scale, k, tx, width, top, height, detailMinPxPerYear, onSelectKorean }: Props) {
   const [pickedId, setPickedId] = useState<string | null>(null);
+  // "+N" 묶음을 눌러 연 목록 (이름이 가려진 사건들)
+  const [listIds, setListIds] = useState<string[] | null>(null);
   const popRef = useRef<HTMLDivElement>(null);
   const toScreen = (t: number) => scale.x(t) * k + tx;
 
@@ -70,23 +74,36 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
       });
     // 화면 밖 사건도 배치에는 넣어야 화면 가장자리 이름표가 서로 겹치지 않는다
     const xById = new Map(items.map((i) => [i.id, i.x]));
-    return layoutWorldRow(items).filter((p) => {
-      const x = xById.get(p.id)!;
+    const onScreen = (id: string) => {
+      const x = xById.get(id)!;
       return x > -300 && x < width + 300;
-    });
+    };
+    const placed = layoutWorldRow(items);
+    const full = new Set(placed.filter((p) => p.mode === 'full').map((p) => p.id));
+    // 이름 줄에 못 들어간 사건(점으로 남은 핵심 사건, 빠진 상세 사건)은 점 줄에 모으고 몰린 곳은 "+N"으로 묶는다
+    const hidden = items.filter((i) => !full.has(i.id) && onScreen(i.id)).map((i) => ({ id: i.id, x: i.x, core: i.core }));
+    return {
+      full: placed.filter((p): p is Extract<typeof p, { mode: 'full' }> => p.mode === 'full' && onScreen(p.id)),
+      marks: hiddenMarks(hidden, new Set(pickedId ? [pickedId] : [])),
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [points, spans, scale, k, tx, width, pickedId, detailMinPxPerYear]);
 
   // 팝업 밖을 누르거나 Esc를 누르면 닫는다
+  const anyOpen = pickedId !== null || listIds !== null;
   useEffect(() => {
-    if (!pickedId) return;
+    if (!anyOpen) return;
     const onDown = (e: PointerEvent) => {
       const target = e.target as Element | null;
-      if (popRef.current?.contains(target) || target?.closest?.('.tl-world-item')) return;
+      if (popRef.current?.contains(target) || target?.closest?.('.tl-world-item, .tl-hidden-list')) return;
       setPickedId(null);
+      setListIds(null);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPickedId(null);
+      if (e.key === 'Escape') {
+        setPickedId(null);
+        setListIds(null);
+      }
     };
     document.addEventListener('pointerdown', onDown);
     window.addEventListener('keydown', onKey);
@@ -94,9 +111,12 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
       document.removeEventListener('pointerdown', onDown);
       window.removeEventListener('keydown', onKey);
     };
-  }, [pickedId]);
+  }, [anyOpen]);
 
-  const toggle = (id: string) => setPickedId((cur) => (cur === id ? null : id));
+  const toggle = (id: string) => {
+    setListIds(null);
+    setPickedId((cur) => (cur === id ? null : id));
+  };
   const picked = pickedId ? byId.get(pickedId) : undefined;
 
   // 팝업 위치: 고른 항목의 시작점 근처, 화면 밖으로 나가지 않게
@@ -144,25 +164,13 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
             </button>
           );
         })}
-        {placements.map((p) => {
+        {placements.full.map((p) => {
           const ev = byId.get(p.id)!;
           const [s, e] = spans.get(p.id)!;
           const x0 = toScreen(s);
           const barW = Math.max(toScreen(e) - x0, 0);
           const style = { ['--region' as string]: REGION_COLORS[ev.region] };
           const cls = `tl-world-item tl-world-event ${ev.importance} ${p.id === pickedId ? 'picked' : ''}`;
-          if (p.mode === 'dot') {
-            return (
-              <button
-                key={p.id}
-                className={`${cls} dot-only`}
-                style={{ ...style, left: x0 - 4, top: DOT_ROW_TOP + 2 }}
-                onClick={() => toggle(p.id)}
-                aria-label={ev.title}
-                title={ev.title}
-              />
-            );
-          }
           const laneTop = LANES_TOP + p.lane * WORLD_LANE_H;
           return (
             <div key={p.id}>
@@ -179,7 +187,61 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
             </div>
           );
         })}
+        {placements.marks.map((m) => {
+          if (m.kind === 'dot') {
+            const ev = byId.get(m.id)!;
+            return (
+              <button
+                key={m.id}
+                className={`tl-world-item tl-world-event ${ev.importance} ${m.id === pickedId ? 'picked' : ''} dot-only`}
+                style={{ ['--region' as string]: REGION_COLORS[ev.region], left: m.x - 4, top: DOT_ROW_TOP + 2 }}
+                onClick={() => toggle(m.id)}
+                aria-label={ev.title}
+                title={ev.title}
+              />
+            );
+          }
+          const open = listIds?.[0] === m.ids[0] && listIds.length === m.ids.length;
+          return (
+            <button
+              key={`c-${m.ids[0]}`}
+              className={`tl-world-item tl-hidden-badge world ${open ? 'open' : ''}`}
+              style={{ left: m.x - 6, top: DOT_ROW_TOP - 1 }}
+              onClick={() => {
+                setPickedId(null);
+                setListIds(open ? null : m.ids);
+              }}
+              aria-expanded={open}
+              aria-label={`이름이 가려진 세계사 사건 ${m.ids.length}개 목록 보기`}
+              title={m.ids.map((id) => byId.get(id)!.title).join(', ')}
+            >
+              +{m.ids.length}
+            </button>
+          );
+        })}
       </div>
+      {listIds && (() => {
+        const entries = listIds
+          .filter((id) => byId.has(id))
+          .sort((a, b) => spans.get(a)![0] - spans.get(b)![0])
+          .map((id) => {
+            const ev = byId.get(id)!;
+            return { id, title: ev.title, when: formatDate(ev.date), core: ev.importance === 'core', color: REGION_COLORS[ev.region] };
+          });
+        const listW = Math.min(280, width - 16);
+        const x = toScreen(spans.get(listIds[0]!)![0]) - 16;
+        return (
+          <HiddenList
+            entries={entries}
+            style={{ left: Math.min(Math.max(x, 8), width - listW - 8), top: top + height + 4, width: listW, maxHeight: '55%' }}
+            onPick={(id) => {
+              setListIds(null);
+              setPickedId(id);
+            }}
+            onClose={() => setListIds(null)}
+          />
+        );
+      })()}
       {picked && (
         <div
           ref={popRef}

@@ -221,6 +221,64 @@ a { color: var(--accent); }
 .tl-event.dot-only { width: 10px; height: 10px; padding: 0; border-radius: 50%; background: var(--accent); }
 .tl-event.dot-only.dim { opacity: 0.4; }
 
+/* ── 이름이 숨은 사건: 말풍선과 "+N" 묶음 ─────────────── */
+.tl-event.detail.dot-only { background: var(--bg); border: 2px solid var(--muted); }
+.tl-event.related.dot-only { background: var(--related); border-color: var(--related); }
+.tl-event.dot-only.peeked { box-shadow: 0 0 0 4px var(--accent-soft); }
+.tl-hidden-badge {
+  position: absolute; z-index: 2; height: 16px; min-width: 22px; padding: 0 5px; box-sizing: border-box;
+  border: 1px solid var(--accent); border-radius: 999px; background: var(--bg); color: var(--accent);
+  font: inherit; font-size: 0.66rem; font-weight: 800; line-height: 14px; cursor: pointer; white-space: nowrap;
+  transition: opacity 0.15s, top 0.3s ease;
+}
+.tl-hidden-badge:hover, .tl-hidden-badge.open { background: var(--accent); color: #fff; }
+.tl-hidden-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tl-hidden-badge.related { border-color: var(--related); color: var(--related); }
+.tl-hidden-badge.dim { opacity: 0.45; }
+.tl-world-item.tl-hidden-badge.world {
+  height: 14px; min-width: 20px; padding: 0 4px; line-height: 12px; font-size: 0.62rem; font-weight: 800;
+  border-color: var(--muted); color: var(--fg); background: var(--bg);
+}
+.tl-hidden-badge.world:hover, .tl-hidden-badge.world.open { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.tl-peek {
+  position: absolute; z-index: 5; display: flex; pointer-events: none;
+}
+.tl-peek button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; max-width: 100%; text-align: left;
+  padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14); font: inherit; font-size: 0.82rem; cursor: pointer;
+}
+.tl-peek.pinned button { pointer-events: auto; border-color: var(--accent); }
+.tl-peek strong { font-weight: 700; }
+.tl-peek-when { font-size: 0.72rem; color: var(--muted); }
+.tl-peek-more { font-size: 0.72rem; color: var(--accent); font-weight: 700; margin-top: 2px; }
+.tl-hidden-list {
+  position: absolute; z-index: 5; display: flex; flex-direction: column; box-sizing: border-box; cursor: auto;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); font-size: 0.82rem; touch-action: pan-y; overflow: hidden;
+}
+.tl-hidden-list-head {
+  display: flex; align-items: center; justify-content: space-between; flex: none;
+  padding: 2px 2px 2px 12px; font-size: 0.72rem; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line);
+}
+.tl-hidden-list-close {
+  width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer;
+}
+.tl-hidden-list-close:hover { color: var(--fg); background: var(--accent-soft); }
+.tl-hidden-list ul { list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; overscroll-behavior: contain; }
+.tl-hidden-list li button {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 4px 12px; border: 0; background: none;
+  color: var(--fg); font: inherit; text-align: left; cursor: pointer;
+}
+.tl-hidden-list li button:hover, .tl-hidden-list li button:focus-visible { background: var(--accent-soft); outline: none; }
+.tl-hidden-list li button.core .tl-hidden-list-title { font-weight: 700; }
+.tl-hidden-list-mark { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--accent); }
+.tl-hidden-list li button.detail .tl-hidden-list-mark { background: var(--bg); border: 2px solid var(--muted); width: 6px; height: 6px; }
+.tl-hidden-list-mark.world { border-radius: 1px; transform: rotate(45deg); background: var(--mark) !important; border: 0 !important; width: 7px !important; height: 7px !important; }
+.tl-hidden-list li button.detail .tl-hidden-list-mark.world { background: var(--bg) !important; border: 1.5px solid var(--mark) !important; }
+.tl-hidden-list-title { flex: 1; min-width: 0; }
+.tl-hidden-list-when { flex: none; font-size: 0.72rem; color: var(--muted); }
+
 /* 사건 이름(z-index 1)이나 띠 이름(3) 위에 그려야 버튼 위로 글자가 겹치지 않는다 */
 .tl-controls {
   position: absolute; right: 12px; bottom: 12px; z-index: 4; display: flex; gap: 4px;
@@ -305,6 +363,10 @@ a { color: var(--accent); }
   /* 세계사 띠도 손가락으로 누르기 쉽게 누르는 범위만 넓힌다 */
   .tl-world-event::after { content: ''; position: absolute; inset: -4px 0; }
   .tl-world-event.dot-only::after { inset: -9px; }
+  /* "+N" 묶음도 누르는 범위만 넓힌다 */
+  .tl-hidden-badge::after { content: ''; position: absolute; inset: -8px -4px; }
+  .tl-hidden-list { font-size: 0.88rem; }
+  .tl-hidden-list li button { min-height: 42px; }
   .tl-world-pop { font-size: 0.88rem; }
 }
 

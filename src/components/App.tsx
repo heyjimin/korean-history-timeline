@@ -16,6 +16,7 @@ import '../styles/app.css';
 import { SITE } from '../site.ts';
 import Logo from './Logo.tsx';
 import ThemeToggle from './ThemeToggle.tsx';
+import HeaderMenu from './HeaderMenu.tsx';
 import BottomSheet, { type SheetState } from './BottomSheet.tsx';
 
 export interface AppData {
@@ -243,27 +244,29 @@ export default function App({ initial, base, initialId, initialPersonId = null }
           onPickPerson={(pid) => selectPerson(pid)}
         />
         {FILTER_ENABLED && <FilterMenu filter={filter} onChange={setFilter} />}
-        <a className="header-link" href={`${base}/table/`} title="연표를 표로 보기 (인쇄용)">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-            <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
-            <path d="M2 6h12M2 9.5h12M6 6v7.5" />
-          </svg>
-          <span>표</span>
-        </a>
-        <a className="header-link" href={`${base}/people/`} title="인물 목록">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-            <circle cx="8" cy="5.5" r="2.6" />
-            <path d="M3 14c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3" />
-          </svg>
-          <span>인물</span>
-        </a>
-        <a className="header-link" href={`${base}/about/`} title="사이트 소개와 출처">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-            <circle cx="8" cy="8" r="6" />
-            <path d="M8 7.2v4M8 4.9v.1" />
-          </svg>
-          <span>소개</span>
-        </a>
+        <HeaderMenu>
+          <a className="header-link" href={`${base}/table/`} title="연표를 표로 보기 (인쇄용)">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
+              <path d="M2 6h12M2 9.5h12M6 6v7.5" />
+            </svg>
+            <span>표</span>
+          </a>
+          <a className="header-link" href={`${base}/people/`} title="인물 목록">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <circle cx="8" cy="5.5" r="2.6" />
+              <path d="M3 14c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3" />
+            </svg>
+            <span>인물</span>
+          </a>
+          <a className="header-link" href={`${base}/about/`} title="사이트 소개와 출처">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <circle cx="8" cy="8" r="6" />
+              <path d="M8 7.2v4M8 4.9v.1" />
+            </svg>
+            <span>소개</span>
+          </a>
+        </HeaderMenu>
         <ThemeToggle />
       </header>
       <div className={`app-body view-${mobileView} lower-${lower} ${expanded ? 'lower-expanded' : ''} sheet-at-${sheet}`}>

@@ -110,26 +110,63 @@ function esc(s: string): string {
   return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 }
 
-/** MapLibre-Leaflet 연결 레이어에서 크기를 다시 맞출 때 쓰는 부분 */
+/** MapLibre-Leaflet 연결 레이어 가운데 여기서 다루는 부분 */
 interface GlLayer {
-  getMaplibreMap(): { resize(): void } | undefined;
-  _resizeContainer?(): void;
-  _update?(): void;
+  addTo(group: Leaflet.LayerGroup): unknown;
+  getMaplibreMap(): { once(type: string, fn: () => void): unknown } | null | undefined;
+  _map?: Leaflet.Map | null;
+  _glMap?: { remove(): void } | null;
+  _container?: HTMLElement;
+  _update(): void;
+  _throttledUpdate(): void;
+  _resize(): void;
+  onRemove(map: Leaflet.Map): this;
+  options: { updateInterval?: number };
 }
 
 /**
- * 지도 칸 크기가 바뀐 뒤 벡터 지도(MapLibre)의 그림판 크기를 맞춘다.
- * 연결 모듈은 감싼 칸의 크기만 바꾸고 MapLibre의 그림판은 그대로 두는 경우가 있어,
- * 오른쪽 패널을 접거나 너비를 바꾸면 지도 양옆이 비어 보였다.
+ * 연결 모듈이 떼어 낼 때나 떼어 낸 뒤 늦게 도는 콜백에서 오류를 내도
+ * 지도 전체가 멈추지 않게 감싼다.
+ * 지도 칸 크기가 바뀌었을 때 모듈이 스스로 맞추는 동작은 끈다. 그 동작이 그림판 크기를
+ * 제대로 못 맞춰 지도 양옆이 비었으므로, 대신 크기가 바뀌면 레이어를 새로 만든다(rebuild).
  */
-function fitGlLayer(gl: GlLayer | null) {
-  if (!gl) return;
+function hardenGlLayer(L: typeof Leaflet, gl: GlLayer): GlLayer {
+  const onRemove = gl.onRemove;
+  gl.onRemove = function (this: GlLayer, map: Leaflet.Map) {
+    try {
+      onRemove.call(this, map);
+    } catch (err) {
+      console.warn('벡터 지도 레이어를 떼어 내다 오류가 났습니다', err);
+      try {
+        this._container?.remove();
+      } catch {}
+      try {
+        this._glMap?.remove();
+      } catch {}
+      this._glMap = null;
+    }
+    return this;
+  };
+  const update = gl._update;
+  gl._update = function (this: GlLayer) {
+    if (!this._map || !this._glMap) return;
+    try {
+      update.call(this);
+    } catch (err) {
+      console.warn('벡터 지도 위치를 맞추다 오류가 났습니다', err);
+    }
+  };
+  gl._throttledUpdate = L.Util.throttle(gl._update, gl.options.updateInterval ?? 32, gl);
+  gl._resize = () => {};
+  return gl;
+}
+
+/** 레이어를 떼어 낸다. 실패해도 지도는 계속 쓸 수 있어야 한다 */
+function dropGlLayer(group: Leaflet.LayerGroup, gl: GlLayer) {
   try {
-    gl._resizeContainer?.();
-    gl.getMaplibreMap()?.resize();
-    gl._update?.();
-  } catch {
-    // 레이어가 아직 지도에 붙기 전이면 다음 크기 변경 때 맞춘다
+    group.removeLayer(gl as unknown as Leaflet.Layer);
+  } catch (err) {
+    console.warn('벡터 지도 레이어를 떼어 내지 못했습니다', err);
   }
 }
 
@@ -148,8 +185,8 @@ export default function MapView({ events, places, selectedId, relatedIds, person
   const [themeKey, setThemeKey] = useState(0);
   useEffect(() => onThemeChange(() => setThemeKey((k) => k + 1)), []);
   const tilesRef = useRef<Leaflet.LayerGroup | null>(null);
-  // 벡터 지도(MapLibre) 레이어. 지도 칸 크기가 바뀌면 직접 다시 맞춘다
-  const glRef = useRef<GlLayer | null>(null);
+  // 벡터 지도(MapLibre) 레이어와, 크기가 바뀌었을 때 같은 설정으로 다시 만드는 함수
+  const glRef = useRef<{ layer: GlLayer; rebuild: () => void } | null>(null);
   // 고른 지도 레이아웃은 이 브라우저에만 기억한다
   useEffect(() => {
     try {
@@ -187,12 +224,20 @@ export default function MapView({ events, places, selectedId, relatedIds, person
         // 벡터 지도(지명)를 이미지 타일 위, 사건 표시 아래에 그리는 칸
         map.createPane('vectorPane').style.zIndex = '250';
         const layer = L.layerGroup().addTo(map);
-        // 지도가 들어 있는 칸의 크기가 바뀌면 다시 맞춘다 (숨겨진 동안은 건드리지 않는다)
+        // 지도가 들어 있는 칸의 크기가 바뀌면 다시 맞춘다 (숨겨진 동안은 건드리지 않는다).
+        // 벡터 지도는 크기 변경이 멎은 뒤 새로 만든다 (패널을 끄는 동안 여러 번 만들지 않게)
+        let lastSize = '';
+        let rebuildTimer = 0;
         const ro = new ResizeObserver(() => {
           const visible = hasArea();
           if (visible) {
             map.invalidateSize();
-            fitGlLayer(glRef.current);
+            const size = `${el.clientWidth}x${el.clientHeight}`;
+            if (lastSize && size !== lastSize) {
+              window.clearTimeout(rebuildTimer);
+              rebuildTimer = window.setTimeout(() => glRef.current?.rebuild(), 200);
+            }
+            lastSize = size;
           }
           setHasSize(visible);
         });
@@ -202,6 +247,7 @@ export default function MapView({ events, places, selectedId, relatedIds, person
         setReady(true);
         cleanup = () => {
           ro.disconnect();
+          window.clearTimeout(rebuildTimer);
           map.remove();
         };
       });
@@ -230,6 +276,9 @@ export default function MapView({ events, places, selectedId, relatedIds, person
     if (!ready || !m || !tiles) return;
     let cancelled = false;
     const def: BasemapDef = BASEMAPS.find((b) => b.id === basemap) ?? BASEMAPS[0];
+    // 앞 레이아웃의 벡터 지도를 먼저 떼어 낸다 (실패해도 나머지는 계속)
+    if (glRef.current) dropGlLayer(tiles, glRef.current.layer);
+    glRef.current = null;
     tiles.clearLayers();
     // 출처 표기: 벡터 지도 레이어는 Leaflet 출처 칸에 스스로 이름을 올리지 않으므로 직접 넣는다
     const attribution = m.map.attributionControl;
@@ -241,9 +290,39 @@ export default function MapView({ events, places, selectedId, relatedIds, person
         if (cancelled) return;
         const style = koreanizeStyle(raw, def.vector);
         const options = { style, attributionControl: false, pane: 'vectorPane' };
-        const gl = bridge.maplibreGL(options as unknown as Parameters<typeof bridge.maplibreGL>[0]);
-        gl.addTo(tiles);
-        glRef.current = gl as unknown as GlLayer;
+        const create = () => {
+          const gl = hardenGlLayer(
+            m.L,
+            bridge.maplibreGL(options as unknown as Parameters<typeof bridge.maplibreGL>[0]) as unknown as GlLayer,
+          );
+          gl.addTo(tiles);
+          return gl;
+        };
+        const entry = {
+          layer: create(),
+          // 새 크기로 새 레이어를 만들어 얹고, 다 그려지면 예전 레이어를 뗀다 (그동안 빈 화면이 보이지 않게)
+          rebuild: () => {
+            if (cancelled || glRef.current !== entry) return;
+            const old = entry.layer;
+            let next: GlLayer;
+            try {
+              next = create();
+            } catch (err) {
+              console.warn('벡터 지도를 다시 만들지 못했습니다', err);
+              return;
+            }
+            entry.layer = next;
+            let dropped = false;
+            const drop = () => {
+              if (dropped) return;
+              dropped = true;
+              dropGlLayer(tiles, old);
+            };
+            next.getMaplibreMap()?.once('load', drop);
+            window.setTimeout(drop, 3000);
+          },
+        };
+        glRef.current = entry;
       })
       .catch((err) => {
         // 벡터 지도를 못 불러오면 OpenStreetMap 기본 지도라도 보여 준다
@@ -253,7 +332,6 @@ export default function MapView({ events, places, selectedId, relatedIds, person
       });
     return () => {
       cancelled = true;
-      glRef.current = null;
       attribution.removeAttribution(def.attribution);
     };
   }, [ready, basemap]);

@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { HistoryEvent, WorldEvent } from '../data/schema.ts';
 import { TimeScale, eventSpan } from '../lib/timeScale.ts';
-import { estimateLabelWidth, layoutLanes } from '../lib/layout.ts';
-import { REGION_COLORS, periodDisplaySpans, worldPoints } from '../lib/world.ts';
+import { REGION_COLORS, layoutWorldRow, periodDisplaySpans, worldLabelWidth, worldPoints } from '../lib/world.ts';
 import { formatDate } from '../data/format.ts';
 
 interface Props {
@@ -22,6 +21,8 @@ interface Props {
 
 /** 시기 막대 줄 높이 */
 const PERIOD_H = 14;
+/** 왼쪽 위 '세계사' 이름표 너비. 시기 막대 줄에 놓고, 그 아래로 지나가는 왕조 이름은 이만큼 비켜 쓴다 */
+const LABEL_W = 46;
 
 /**
  * 세계사 띠: 시간 눈금 바로 아래 한 줄.
@@ -37,7 +38,7 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
   const points = useMemo(() => worldPoints(world), [world]);
   const spans = useMemo(() => new Map(points.map((w) => [w.id, eventSpan(w.date)])), [points]);
 
-  // 사건 점: 한국사 띠와 같은 규칙으로 한 줄에 놓는다 (자리가 없으면 핵심은 점만, 상세는 숨김)
+  // 사건 점: 한 줄뿐이라 이름표가 다른 점이나 이름을 덮지 않게 놓는다 (layoutWorldRow 설명 참고)
   const placements = useMemo(() => {
     const items = points
       .filter((w) => {
@@ -45,18 +46,18 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
         const seg = scale.segmentAt(spans.get(w.id)![0]);
         return scale.pxPerYear(seg) * k >= detailMinPxPerYear;
       })
-      .map((w) => {
-        const [s, e] = spans.get(w.id)!;
-        return {
-          id: w.id,
-          core: w.importance === 'core' || w.id === pickedId,
-          x0: toScreen(s),
-          x1: toScreen(e),
-          labelWidth: estimateLabelWidth(w.title) * 0.9,
-        };
-      })
-      .filter((i) => i.x1 > -300 && i.x0 < width + 300);
-    return layoutLanes(items, 1);
+      .map((w) => ({
+        id: w.id,
+        core: w.importance === 'core' || w.id === pickedId,
+        x: toScreen(spans.get(w.id)![0]),
+        labelWidth: worldLabelWidth(w.title),
+      }));
+    // 화면 밖 사건도 배치에는 넣어야 화면 가장자리 이름표가 그 점을 덮지 않는다
+    const xById = new Map(items.map((i) => [i.id, i.x]));
+    return layoutWorldRow(items).filter((p) => {
+      const x = xById.get(p.id)!;
+      return x > -300 && x < width + 300;
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [points, spans, scale, k, tx, width, pickedId, detailMinPxPerYear]);
 
@@ -95,7 +96,9 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
   return (
     <>
       <div className="tl-world" style={{ top, height }}>
-        <span className="tl-world-label" aria-hidden="true">세계사</span>
+        <span className="tl-world-label" style={{ top: 2, width: LABEL_W, height: PERIOD_H }} aria-hidden="true">
+          세계사
+        </span>
         {periods.map((p) => {
           const x0 = toScreen(p.start);
           const x1 = toScreen(p.end);
@@ -103,16 +106,25 @@ export default function WorldBand({ world, koreanById, scale, k, tx, width, top,
           const left = Math.max(x0, 0);
           const w = Math.min(x1, width) - left;
           const ev = byId.get(p.id)!;
+          // '세계사' 이름표 밑을 지나는 막대는 이름을 이름표 오른쪽부터 쓴다
+          const nameShift = Math.max(LABEL_W - left, 0);
           return (
             <button
               key={p.id}
               className={`tl-world-item tl-world-period ${p.id === pickedId ? 'picked' : ''}`}
-              style={{ left, width: Math.max(w, 2), top: 2, height: PERIOD_H, ['--region' as string]: REGION_COLORS[ev.region] }}
+              style={{
+                left,
+                width: Math.max(w, 2),
+                top: 2,
+                height: PERIOD_H,
+                paddingLeft: 6 + nameShift,
+                ['--region' as string]: REGION_COLORS[ev.region],
+              }}
               onClick={() => toggle(p.id)}
               aria-pressed={p.id === pickedId}
               aria-label={`${ev.title} (${formatDate(ev.date)})`}
             >
-              {w > 26 && <span>{ev.title}</span>}
+              {w - nameShift > 26 && <span>{ev.title}</span>}
             </button>
           );
         })}

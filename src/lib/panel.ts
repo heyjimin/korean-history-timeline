@@ -28,3 +28,39 @@ export function setPanelPref(open: boolean) {
   } catch {}
   applyPanel(open);
 }
+
+/** 패널 너비: 끌어서 바꾸고, 이 브라우저에 기억한다 (CSS 변수 --panel-w) */
+export const PANEL_WIDTH_KEY = 'kht:panelWidth';
+export const PANEL_DEFAULT_WIDTH = 400;
+export const PANEL_MIN_WIDTH = 300;
+/** 너무 넓으면 타임라인이 좁아지므로 화면 너비의 60%, 그리고 800px까지 (CSS의 clamp와 같은 규칙) */
+export const PANEL_MAX_RATIO = 0.6;
+export const PANEL_MAX_WIDTH = 800;
+
+export function clampPanelWidth(w: number, viewportWidth: number): number {
+  const max = Math.max(PANEL_MIN_WIDTH, Math.min(PANEL_MAX_WIDTH, Math.floor(viewportWidth * PANEL_MAX_RATIO)));
+  if (!Number.isFinite(w)) return PANEL_DEFAULT_WIDTH;
+  return Math.round(Math.min(max, Math.max(PANEL_MIN_WIDTH, w)));
+}
+
+export function applyPanelWidth(w: number) {
+  document.documentElement.style.setProperty('--panel-w', `${w}px`);
+}
+
+/** 저장된 너비 (없거나 이상하면 null) */
+export function getPanelWidthPref(): number | null {
+  try {
+    const v = Number(localStorage.getItem(PANEL_WIDTH_KEY));
+    return v > 0 ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setPanelWidthPref(w: number) {
+  try {
+    if (w === PANEL_DEFAULT_WIDTH) localStorage.removeItem(PANEL_WIDTH_KEY);
+    else localStorage.setItem(PANEL_WIDTH_KEY, String(w));
+  } catch {}
+  applyPanelWidth(w);
+}

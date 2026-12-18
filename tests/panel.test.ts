@@ -17,3 +17,13 @@ test('사건·인물 페이지로 바로 들어오면 접어 두었어도 펼친
   assert.equal(startCollapsed('collapsed', '/event/imjin-war'), false);
   assert.equal(startCollapsed('collapsed', '/korean-history-timeline/person/yi-sun-sin/'), false);
 });
+
+test('패널 너비는 300px 이상, 화면의 60%와 800px 이하로 맞춘다', async () => {
+  const { clampPanelWidth } = await import('../src/lib/panel.ts');
+  assert.equal(clampPanelWidth(450, 1440), 450);
+  assert.equal(clampPanelWidth(100, 1440), 300);
+  assert.equal(clampPanelWidth(2000, 1440), 800);
+  assert.equal(clampPanelWidth(700, 1000), 600);
+  assert.equal(clampPanelWidth(700, 400), 300);
+  assert.equal(clampPanelWidth(Number.NaN, 1440), 400);
+});

@@ -46,6 +46,13 @@ const initial = {
 <html lang="ko">
   <head>
     <HeadCommon title={title} description={description} ogImagePath={event ? `/og/${event.id}.png` : '/og/site.png'} />
+    <script is:inline>
+      // 넓은 화면에서 오른쪽 패널을 접어 두었으면 그리기 전에 접는다 (src/lib/panel.ts의 startCollapsed와 같은 규칙)
+      try {
+        if (localStorage.getItem('kht:panel') === 'collapsed' && !/\/(event|person)\/[^/]+\/?$/.test(location.pathname))
+          document.documentElement.dataset.panel = 'collapsed';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <App client:load initial={initial} base={base} initialId={initialId} initialPersonId={initialPersonId} />

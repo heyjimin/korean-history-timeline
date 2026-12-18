@@ -300,6 +300,10 @@ a { color: var(--accent); }
   .tl-band-label { padding: 3px 10px 3px 8px; }
   .tl-controls { gap: 6px; }
   .tl-controls button { min-width: 44px; height: 44px; font-size: 1rem; }
+  /* 세계사 띠도 손가락으로 누르기 쉽게 누르는 범위만 넓힌다 */
+  .tl-world-event::after { content: ''; position: absolute; inset: -4px 0; }
+  .tl-world-event.dot-only::after { inset: -9px; }
+  .tl-world-pop { font-size: 0.88rem; }
 }
 
 /* ── 타임라인 + 지도 (가운데 영역) ─────────────── */

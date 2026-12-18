@@ -141,44 +141,55 @@ export default function MapView({ events, places, selectedId, relatedIds, person
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
 
-  // Leaflet은 window가 필요하므로 브라우저에서만 불러온다
+  // Leaflet은 window가 필요하므로 브라우저에서만 불러온다.
+  // 휴대폰에서는 지도 탭을 열기 전까지 지도 칸이 숨겨져 크기가 0이다. 이때 지도를 만들면
+  // 벡터 지도(MapLibre)가 작은 크기로 굳어 일부만 그려지므로, 칸이 처음 보일 때 만든다.
   useEffect(() => {
+    const el = elRef.current;
+    if (!el) return;
     let disposed = false;
+    let started = false;
     let cleanup = () => {};
-    import('leaflet').then((mod) => {
-      const L = (mod.default ?? mod) as typeof Leaflet;
-      if (disposed || !elRef.current) return;
-      const map = L.map(elRef.current, { zoomSnap: 0.5, worldCopyJump: false, minZoom: 3 });
-      if (elRef.current.clientWidth > 0) map.fitBounds(HOME_BOUNDS);
-      else map.setView([36.5, 132], 5);
-      tilesRef.current = L.layerGroup().addTo(map);
-      // 벡터 지도(지명)를 이미지 타일 위, 사건 표시 아래에 그리는 칸
-      map.createPane('vectorPane').style.zIndex = '250';
-      const layer = L.layerGroup().addTo(map);
-      // 지도가 들어 있는 칸의 크기가 바뀌면 다시 맞춘다
-      const el = elRef.current;
-      let fitted = el.clientWidth > 0;
-      const ro = new ResizeObserver(() => {
-        const visible = el.clientWidth > 0 && el.clientHeight > 0;
-        if (visible) {
-          map.invalidateSize();
-          if (!fitted) {
-            map.fitBounds(HOME_BOUNDS);
-            fitted = true;
-          }
-        }
-        setHasSize(visible);
+    const hasArea = () => el.clientWidth > 0 && el.clientHeight > 0;
+    const start = () => {
+      started = true;
+      import('leaflet').then((mod) => {
+        const L = (mod.default ?? mod) as typeof Leaflet;
+        if (disposed) return;
+        const map = L.map(el, { zoomSnap: 0.5, worldCopyJump: false, minZoom: 3 });
+        map.fitBounds(HOME_BOUNDS);
+        tilesRef.current = L.layerGroup().addTo(map);
+        // 벡터 지도(지명)를 이미지 타일 위, 사건 표시 아래에 그리는 칸
+        map.createPane('vectorPane').style.zIndex = '250';
+        const layer = L.layerGroup().addTo(map);
+        // 지도가 들어 있는 칸의 크기가 바뀌면 다시 맞춘다 (숨겨진 동안은 건드리지 않는다)
+        const ro = new ResizeObserver(() => {
+          const visible = hasArea();
+          if (visible) map.invalidateSize();
+          setHasSize(visible);
+        });
+        ro.observe(el);
+        mapRef.current = { L, map, layer };
+        setHasSize(hasArea());
+        setReady(true);
+        cleanup = () => {
+          ro.disconnect();
+          map.remove();
+        };
       });
-      ro.observe(el);
-      mapRef.current = { L, map, layer };
-      setReady(true);
-      cleanup = () => {
-        ro.disconnect();
-        map.remove();
-      };
+    };
+    // 칸이 보일 때까지 기다린다
+    const waitRo = new ResizeObserver(() => {
+      if (!started && hasArea()) {
+        waitRo.disconnect();
+        start();
+      }
     });
+    if (hasArea()) start();
+    else waitRo.observe(el);
     return () => {
       disposed = true;
+      waitRo.disconnect();
       cleanup();
       mapRef.current = null;
     };

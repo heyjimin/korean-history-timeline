@@ -238,10 +238,11 @@ a { color: var(--accent); }
   border-bottom: 1px dashed var(--band-line);
   background: color-mix(in srgb, var(--fg) 2.5%, transparent);
 }
+/* 시기 막대 줄 왼쪽 끝에 놓는다. 아래 사건 줄은 비워 두어 점·이름을 가리지 않는다 */
 .tl-world-label {
-  position: absolute; left: 0; bottom: 0; z-index: 2; padding: 0 6px; font-size: 0.64rem; font-weight: 700;
-  color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-left: 0; border-bottom: 0;
-  border-radius: 0 6px 0 0; letter-spacing: 0.02em; line-height: 16px;
+  position: absolute; left: 0; z-index: 2; box-sizing: border-box; padding: 0 6px; font-size: 0.64rem; font-weight: 700;
+  color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-left: 0;
+  border-radius: 0 6px 6px 0; letter-spacing: 0.02em; line-height: 12px; white-space: nowrap; pointer-events: none;
 }
 .tl-world-item { pointer-events: auto; position: absolute; font: inherit; cursor: pointer; }
 .tl-world-period {

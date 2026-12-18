@@ -39,19 +39,13 @@ body {
 }
 a { color: var(--accent); }
 
-.t-header, .t-footer { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-.t-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--fg); text-decoration: none; }
-.t-header { border-bottom: 1px solid var(--line); max-width: none; padding: 10px max(16px, calc((100% - 1100px) / 2 + 16px)); }
-.site-nav { display: flex; gap: 6px; }
+.t-footer { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
 .site-nav-link {
   display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 8px;
   border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 0.85rem; text-decoration: none;
 }
 .site-nav-link:hover { border-color: var(--accent); color: var(--accent); }
 .site-nav-link[aria-current='page'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-/* 좁은 화면: 메뉴는 아이콘만. 메뉴가 여섯 개라 360px 폭에도 한 줄에 들어가게 조금 좁히고, 그래도 넘치면 다음 줄로 */
-.t-header { flex-wrap: wrap; gap: 8px; }
-@media (max-width: 520px) { .site-nav-link span { display: none; } .site-nav-link { padding: 0 8px; } .site-nav { gap: 4px; } }
 .t-footer { display: block; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); }
 .t-toc a[hidden] { display: none; }
 .t-main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 48px; }
@@ -110,7 +104,7 @@ tr.core .c-title a { font-weight: 800; }
 }
 
 @media print {
-  .t-controls, .t-toc, .site-nav, .t-footer { display: none; }
+  .t-controls, .t-toc, .t-footer { display: none; }
   body { background: #fff; color: #000; font-size: 10pt; }
   a { color: #000; }
   .t-era { break-inside: auto; }
@@ -149,6 +143,4 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 5px; border: 1px solid var(--
 .pc-summary { font-size: 0.84rem; line-height: 1.5; margin-top: 2px; }
 .pc-events { font-size: 0.75rem; color: var(--muted); margin-top: auto; padding-top: 6px; }
 @media print { .person-card { break-inside: avoid; } }
-/* 다른 메뉴 링크와 같은 글씨 크기 (font: inherit만 쓰면 본문 크기로 커진다) */
-.theme-toggle { font-family: inherit; font-size: 0.85rem; cursor: pointer; }
-@media (max-width: 760px) { .theme-toggle span { display: none; } }
+

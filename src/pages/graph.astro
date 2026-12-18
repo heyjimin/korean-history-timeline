@@ -3,8 +3,7 @@
 // 가로는 연도, 세로는 분야. 사건을 누르면 그 사건과 바로 이어진 사건이 강조된다.
 import { loadDataset } from '../data/load.ts';
 import HeadCommon from '../components/HeadCommon.astro';
-import Logo from '../components/Logo.tsx';
-import SiteNav from '../components/SiteNav.astro';
+import SiteHeader from '../components/SiteHeader.tsx';
 import RelationsPage from '../components/RelationsPage.tsx';
 import { SITE } from '../site.ts';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
@@ -26,10 +25,7 @@ const linked = new Set(dataset.events.flatMap((e) => (e.relations.length > 0 ? [
     />
   </head>
   <body class="rel-body">
-    <header class="t-header">
-      <a class="t-brand" href={`${base}/`}><Logo size={24} /> {SITE.name}</a>
-      <SiteNav current="graph" />
-    </header>
+    <SiteHeader client:load base={base} current="graph" />
     <main class="rel-main">
       <h1 class="rel-title">사건 연결 관계</h1>
       <RelationsPage client:load base={base} />

@@ -6,7 +6,7 @@ import { buildEgoGraph, roleLayout } from '../lib/graphData.ts';
 import { buildFullGraph, neighborIds, timeAxisLayout, type AxisLayout } from '../lib/fullGraph.ts';
 import { bandOf } from '../lib/bands.ts';
 import { estimateLabelWidth } from '../lib/layout.ts';
-import { TimeScale, buildSegments, eventSpan, yearToT } from '../lib/timeScale.ts';
+import { TimeScale, buildSegments, eventSpan, ticks, yearToT } from '../lib/timeScale.ts';
 import { onThemeChange } from '../lib/theme.ts';
 
 interface Props {
@@ -18,6 +18,8 @@ interface Props {
   visible: boolean;
   /** 처음 보일 모양. 연결 관계 페이지는 '전체'로 연다 */
   initialMode?: Mode;
+  /** 사건을 아직 고르지 않았을 때 어디서 고르는지 알려 주는 글 (페이지마다 다르다) */
+  pickHint?: string;
 }
 
 const EDGE_LABEL: Record<RelationType, string> = {
@@ -179,6 +181,10 @@ function stylesheet(): StylesheetJson {
 const FULL_PX_PER_UNIT = 2;
 /** 시대 이름 줄의 높이 (첫 띠 위) */
 const ERA_ROW = 34;
+/** 전체 그래프 위쪽에 고정한 시대·연도 띠의 높이 (px) */
+const AXIS_STRIP = 44;
+/** 왼쪽에 고정한 분야 이름이 차지하는 폭 (px) */
+const BAND_LABEL_W = 64;
 
 export type Mode = 'ego' | 'full';
 
@@ -194,7 +200,7 @@ function edgeBend(a: { x: number; y: number }, b: { x: number; y: number }): num
   return dy > 0 ? size : -size;
 }
 
-export default function GraphView({ events, eras, selectedId, onSelect, visible, initialMode = 'ego' }: Props) {
+export default function GraphView({ events, eras, selectedId, onSelect, visible, initialMode = 'ego', pickHint = '타임라인이나 지도에서 사건을 고르면 그 사건과 연결된 사건들이 여기 나타납니다.' }: Props) {
   const elRef = useRef<HTMLDivElement>(null);
   const cyRef = useRef<Core | null>(null);
   const [ready, setReady] = useState(false);
@@ -372,11 +378,6 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible,
         position: { x: (left + right) / 2, y: b.top + b.height / 2 },
         classes: `full band${i % 2 === 0 ? ' plain' : ''}`,
       });
-      elements.push({
-        data: { id: `bandlabel:${b.id}`, label: b.label },
-        position: { x: left - 8, y: b.top + Math.min(b.height / 2, 18) },
-        classes: 'full bandlabel',
-      });
     });
     for (const era of eras) {
       const x = scale.x(yearToT(era.start));
@@ -384,11 +385,6 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible,
         data: { id: `eraline:${era.id}`, h: totalH + ERA_ROW, color: era.color },
         position: { x, y: (totalH - ERA_ROW) / 2 },
         classes: 'full eraline',
-      });
-      elements.push({
-        data: { id: `era:${era.id}`, label: era.name, color: era.color },
-        position: { x, y: -ERA_ROW / 2 - 4 },
-        classes: 'full era',
       });
     }
     for (const id of full.nodeIds) {
@@ -430,7 +426,7 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible,
       const top = -ERA_ROW - 12;
       const modelH = totalH - top + 12;
       const narrow = isNarrow();
-      const z = Math.min(1, Math.max(narrow ? 0.62 : 0.7, cy.height() / modelH));
+      const z = Math.min(1, Math.max(narrow ? 0.62 : 0.7, (cy.height() - AXIS_STRIP) / modelH));
       cy.zoom(z);
       if (sel && sel.nonempty()) {
         cy.center(sel);
@@ -438,10 +434,14 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible,
       } else {
         // 왼쪽(가장 이른 시기)부터 오른쪽으로 읽어 나가도록 띠 이름이 보이는 왼쪽 끝에 맞춘다
         const pad = 10;
-        const fitsV = modelH * z <= cy.height();
+        const fitsV = modelH * z <= cy.height() - AXIS_STRIP;
+        // 폰처럼 좁은 화면에서는 사건이 거의 없는 선사 시대 대신 두 번째 시대(고조선)부터 보여 준다.
+        // 위쪽 시대 줄에서 언제든 선사 시대로 돌아갈 수 있다
+        const firstEra = [...eras].sort((a, b) => a.start - b.start)[1];
+        const startX = narrow && firstEra ? Math.max(left, scale.x(yearToT(firstEra.start)) - 30) : left;
         cy.pan({
-          x: pad - (left - 80) * z,
-          y: fitsV ? (cy.height() - modelH * z) / 2 - top * z : pad - top * z,
+          x: pad + BAND_LABEL_W - startX * z,
+          y: AXIS_STRIP + (fitsV ? (cy.height() - AXIS_STRIP - modelH * z) / 2 - top * z : pad - top * z),
         });
       }
     } else if (sel && sel.nonempty()) {
@@ -489,6 +489,52 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible,
     });
   }, [mode, ready, full, selectedId, showIsolated, axis, sizeKey, visible]);
 
+  // 전체 그래프의 화면 위치: 위쪽 시대·연도 띠와 왼쪽 분야 이름을 그래프와 함께 움직인다
+  const [vp, setVp] = useState<{ zoom: number; x: number; y: number; w: number } | null>(null);
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (!ready || !cy) return;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      if (cy.destroyed()) return;
+      const p = cy.pan();
+      setVp({ zoom: cy.zoom(), x: p.x, y: p.y, w: cy.width() });
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    cy.on('viewport resize', on);
+    read();
+    return () => {
+      cancelAnimationFrame(raf);
+      cy.off('viewport resize', on);
+    };
+  }, [ready]);
+  const axisTicks = useMemo(() => {
+    if (mode !== 'full' || !scale || !vp || vp.w === 0) return [];
+    return ticks(scale, vp.zoom, -vp.x / vp.zoom, (vp.w - vp.x) / vp.zoom, 80);
+  }, [mode, scale, vp]);
+  const eraMarks = useMemo(() => {
+    if (mode !== 'full' || !scale || !vp) return [];
+    const xs = eras.map((era) => scale.x(yearToT(era.start)) * vp.zoom + vp.x);
+    return eras
+      .map((era, i) => {
+        const x = xs[i]!;
+        const next = xs[i + 1] ?? Infinity;
+        // 시대가 화면 왼쪽으로 지나가도 끝날 때까지 이름을 왼쪽에 붙여 둔다
+        return { era, left: Math.min(Math.max(x, BAND_LABEL_W), next - 70), visible: next > BAND_LABEL_W + 20 && x < vp.w };
+      })
+      .filter((m) => m.visible);
+  }, [mode, scale, vp, eras]);
+  const jumpToEra = (era: Era) => {
+    const cy = cyRef.current;
+    if (!cy || !scale || cy.destroyed()) return;
+    const z = cy.zoom();
+    cy.stop();
+    cy.animate({ pan: { x: BAND_LABEL_W + 8 - scale.x(yearToT(era.start)) * z, y: cy.pan().y } }, { duration: 350 });
+  };
+
   // 마우스를 올리면 사건 이름과 날짜를 보여준다
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
   useEffect(() => {
@@ -526,10 +572,50 @@ export default function GraphView({ events, eras, selectedId, onSelect, visible,
       />
       {mode === 'ego' && !selectedId && (
         <div className="graph-empty muted">
-          사건을 고르면 그 사건과 연결된 사건들이 그래프로 나타납니다.
-          <br />
-          모든 사건의 연결은 ‘전체’에서 볼 수 있습니다.
+          <p>{pickHint}</p>
+          <button type="button" className="graph-empty-action" onClick={() => setMode('full')}>
+            전체 그래프에서 고르기
+          </button>
         </div>
+      )}
+      {mode === 'full' && axis && vp && (
+        <>
+          <div className="graph-axis">
+            <div className="graph-axis-eras">
+              {eraMarks.map(({ era, left }) => (
+                <button
+                  key={era.id}
+                  type="button"
+                  style={{ left, color: era.color }}
+                  onClick={() => jumpToEra(era)}
+                  title={`${era.name} 시작으로 가기`}
+                >
+                  {era.name}
+                </button>
+              ))}
+            </div>
+            <div className="graph-axis-years" aria-hidden="true">
+              {axisTicks.map((t) => {
+                const x = scale!.x(t.t) * vp.zoom + vp.x;
+                return x < BAND_LABEL_W ? null : (
+                  <span key={t.t} style={{ left: x }}>
+                    {t.label}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+          <div className="graph-bands" aria-hidden="true">
+            {axis.bands.map((b) => {
+              const top = (b.top + Math.min(b.height / 2, 18)) * vp.zoom + vp.y;
+              return top < AXIS_STRIP + 4 ? null : (
+                <span key={b.id} style={{ top }}>
+                  {b.label}
+                </span>
+              );
+            })}
+          </div>
+        </>
       )}
       {mode === 'ego' && selectedId && graph && graph.nodes.length <= 1 && (
         <div className="graph-empty muted">이 사건에는 아직 연결된 사건이 없습니다.</div>

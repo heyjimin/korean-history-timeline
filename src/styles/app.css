@@ -425,6 +425,11 @@ kbd { font: inherit; font-size: 0.75rem; padding: 0 5px; border: 1px solid var(-
   .brand { font-size: 0.95rem; white-space: nowrap; }
   .search-kbd { display: none; }
   .search input { font-size: 16px; /* iOS 확대 방지 */ }
+  /* 검색 결과는 좁은 검색칸 대신 머리줄 너비 전체에 펼친다 */
+  .app-header { position: relative; }
+  .search { position: static; }
+  .search-results { left: 8px; right: 8px; top: calc(100% + 2px); }
+  .search-results li { padding: 9px 8px; }
   .filter-button { padding: 0 10px; }
   .filter-panel { position: fixed; left: 12px; right: 12px; top: 56px; width: auto; }
   /* 좁은 화면: 위쪽은 타임라인·지도·관계, 상세 패널은 아래에서 끌어 올리는 시트 */

@@ -69,6 +69,29 @@ export default function SearchBox({ events, places, eras, people, onPick, onPick
 
   const showList = open && query.trim().length > 0;
 
+  // 휴대폰 키보드가 올라오면 화면 아래쪽이 가려진다. 목록이 키보드 뒤로 숨지 않도록
+  // 실제로 보이는 높이(visualViewport)에 맞춰 목록 높이를 줄인다.
+  const listRef = useRef<HTMLUListElement>(null);
+  const [listMax, setListMax] = useState<number | null>(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!showList || !vv) return;
+    const fit = () => {
+      const ul = listRef.current;
+      if (!ul) return;
+      const top = ul.getBoundingClientRect().top;
+      // offsetTop: 화면이 확대·이동된 만큼 보이는 영역의 위쪽이 내려가 있다
+      setListMax(Math.max(Math.floor(vv.offsetTop + vv.height - top - 8), 120));
+    };
+    fit();
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+    return () => {
+      vv.removeEventListener('resize', fit);
+      vv.removeEventListener('scroll', fit);
+    };
+  }, [showList]);
+
   return (
     <div className="search" ref={boxRef}>
       <svg className="search-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
@@ -112,7 +135,13 @@ export default function SearchBox({ events, places, eras, people, onPick, onPick
       />
       <kbd className="search-kbd" aria-hidden="true">/</kbd>
       {showList && (
-        <ul className="search-results" id="search-results" role="listbox">
+        <ul
+          ref={listRef}
+          className="search-results"
+          id="search-results"
+          role="listbox"
+          style={listMax ? { maxHeight: `min(${listMax}px, 60vh, 440px)` } : undefined}
+        >
           {hits.length === 0 && <li className="search-empty">"{query}"에 맞는 사건이 없습니다.</li>}
           {hits.map((h, i) => {
             const common = {

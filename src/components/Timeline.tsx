@@ -9,6 +9,9 @@ import { bandBoxes, bandOf, type BandId } from '../lib/bands.ts';
 import { passesFilter, type EventFilter } from '../lib/search.ts';
 import { WORLD_BAND_H, readWorldSetting, saveWorldSetting } from '../lib/world.ts';
 import WorldBand from './WorldBand.tsx';
+import HiddenList from './HiddenList.tsx';
+import { hiddenMarks, popoverPlacement, type HiddenMark } from '../lib/hidden.ts';
+import { formatDate } from '../data/format.ts';
 
 interface Props {
   events: HistoryEvent[];
@@ -116,7 +119,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
       // 가로 스크롤(트랙패드 좌우 밀기)은 확대가 아니라 이동으로 처리한다
       .filter((e: Event) => {
         const target = e.target as Element | null;
-        if (target?.closest?.('.tl-mini, .tl-band-labels, .tl-world-pop')) return false;
+        if (target?.closest?.('.tl-mini, .tl-band-labels, .tl-world-pop, .tl-peek, .tl-hidden-list')) return false;
         if (e.type === 'wheel' && !(e as WheelEvent).ctrlKey) {
           const box = target?.closest?.('.tl-band-scroll');
           if (box && box.scrollHeight > box.clientHeight && Math.abs((e as WheelEvent).deltaY) > Math.abs((e as WheelEvent).deltaX)) return false;
@@ -320,38 +323,142 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   );
   const boxById = new Map(boxes.map((b) => [b.id, b]));
 
+  // 이름을 못 단 사건(점으로 남은 핵심 사건, 자리가 없어 빠진 상세 사건)은 띠 맨 아래 점 줄에 모은다.
+  // 가까이 몰려 있으면 "+N" 묶음 하나로 보여 주고, 누르면 목록을 연다. 펼친 띠에는 숨은 사건이 없다.
+  const marks = useMemo(() => {
+    const full = new Set(placements.filter((p) => p.mode === 'full').map((p) => p.id));
+    const keep = new Set(selectedId ? [selectedId] : []);
+    const out: { band: BandId; mark: HiddenMark }[] = [];
+    for (const box of boxes) {
+      if (box.id === expanded) continue;
+      const hidden = items
+        .filter((i) => i.band === box.id && !full.has(i.id))
+        .map((i) => ({ id: i.id, x: scale.x(spans.get(i.id)![0]) * k + tx, core: i.core }));
+      for (const mark of hiddenMarks(hidden, keep)) out.push({ band: box.id, mark });
+    }
+    return out;
+  }, [placements, items, boxes, expanded, selectedId, scale, spans, k, tx]);
+
+  // 점만 있는 사건의 이름 말풍선 (손가락: 한 번 누르면 이름, 한 번 더 누르면 상세 / 마우스: 올리면 이름)
+  const [peek, setPeek] = useState<{ id: string; pinned: boolean } | null>(null);
+  // "+N" 묶음 목록
+  const [list, setList] = useState<{ band: BandId; ids: string[] } | null>(null);
+  const pointerTypeRef = useRef('mouse');
+  const pinnedOpen = (peek?.pinned ?? false) || list !== null;
+  useEffect(() => {
+    if (!pinnedOpen) return;
+    const onDown = (e: PointerEvent) => {
+      const target = e.target as Element | null;
+      if (target?.closest?.('.tl-peek, .tl-hidden-list, .tl-event.dot-only, .tl-hidden-badge')) return;
+      setPeek(null);
+      setList(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPeek(null);
+        setList(null);
+      }
+    };
+    document.addEventListener('pointerdown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [pinnedOpen]);
+  const openDetail = (id: string) => {
+    setPeek(null);
+    setList(null);
+    onSelect(id);
+  };
+
   const byId = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
   const tickList = size.w > 0 ? ticks(scale, k, -tx / k, (size.w - tx) / k) : [];
   const hasSelection = dimOthers;
   const now = new Date().getFullYear();
 
+  const eventClass = (id: string) =>
+    [
+      'tl-event',
+      byId.get(id)!.importance === 'core' ? 'core' : 'detail',
+      id === selectedId ? 'selected' : '',
+      relatedIds.has(id) ? 'related' : '',
+      hasSelection && id !== selectedId && !relatedIds.has(id) ? 'dim' : '',
+    ].join(' ');
+
+  /** 이름 없이 점 줄에 놓인 사건 (숨은 사건 하나) */
+  function renderDot(band: BandId, m: Extract<HiddenMark, { kind: 'dot' }>) {
+    const box = boxById.get(band)!;
+    const e = byId.get(m.id)!;
+    return (
+      <button
+        key={m.id}
+        className={`${eventClass(m.id)} dot-only ${peek?.id === m.id ? 'peeked' : ''}`}
+        style={{ left: m.x - 5, top: box.top + box.height - BAND_DOT_H }}
+        onPointerDown={(ev) => (pointerTypeRef.current = ev.pointerType)}
+        onPointerEnter={(ev) => {
+          if (ev.pointerType === 'mouse') setPeek((cur) => (cur?.pinned ? cur : { id: m.id, pinned: false }));
+        }}
+        onPointerLeave={(ev) => {
+          if (ev.pointerType === 'mouse') setPeek((cur) => (cur && !cur.pinned && cur.id === m.id ? null : cur));
+        }}
+        onClick={(ev) => {
+          // 마우스·키보드는 바로 상세를 연다 (이름은 마우스를 올리면 이미 보인다)
+          const touch = ev.detail > 0 && pointerTypeRef.current !== 'mouse';
+          if (!touch || (peek?.id === m.id && peek.pinned)) openDetail(m.id);
+          else {
+            setList(null);
+            setPeek({ id: m.id, pinned: true });
+          }
+        }}
+        onDoubleClick={() => onOpenRelations?.(m.id)}
+        aria-label={e.title}
+      />
+    );
+  }
+
+  /** "+N" 묶음 */
+  function renderCluster(band: BandId, m: Extract<HiddenMark, { kind: 'cluster' }>) {
+    const box = boxById.get(band)!;
+    const open = list?.ids[0] === m.ids[0] && list.ids.length === m.ids.length;
+    const lit = m.ids.some((id) => id === selectedId || relatedIds.has(id));
+    const cls = ['tl-hidden-badge', open ? 'open' : '', lit ? 'related' : '', hasSelection && !lit ? 'dim' : ''].join(' ');
+    return (
+      <button
+        key={`c-${m.ids[0]}`}
+        className={cls}
+        style={{ left: m.x - 6, top: box.top + box.height - BAND_DOT_H - 3 }}
+        onClick={() => {
+          setPeek(null);
+          setList(open ? null : { band, ids: m.ids });
+        }}
+        aria-expanded={open}
+        aria-label={`이름이 가려진 사건 ${m.ids.length}개 목록 보기`}
+        title={m.ids.map((id) => byId.get(id)!.title).join(', ')}
+      >
+        +{m.ids.length}
+      </button>
+    );
+  }
+
+  /** 말풍선과 목록을 띄울 위치 (점 줄 위아래 중 넓은 쪽) */
+  const popoverStyle = (band: BandId, x: number, width: number) => {
+    const box = boxById.get(band)!;
+    const left = Math.min(Math.max(x - 16, 8), Math.max(size.w - width - 8, 8));
+    return { left, width: Math.min(width, size.w - 16), ...popoverPlacement(box.top + box.height - BAND_DOT_H, 10, MINI_H, size.h) };
+  };
+
+  // 말풍선은 그 사건이 아직 점으로만 있을 때만 띄운다 (확대해서 이름이 생기면 저절로 사라진다)
+  const peekMark = peek ? marks.find((m) => m.mark.kind === 'dot' && m.mark.id === peek.id) : undefined;
+  const listBox = list ? boxById.get(list.band) : undefined;
+
   /** 사건 하나를 그린다. top: 줄 0의 위치 (펼친 띠는 스크롤 상자 기준) */
-  function renderEvent(p: Placement & { band: BandId }, laneTop: number) {
+  function renderEvent(p: Extract<Placement, { mode: 'full' }> & { band: BandId }, laneTop: number) {
     const e = byId.get(p.id)!;
-    const box = boxById.get(p.band)!;
     const [s, en] = spans.get(p.id)!;
     const x0 = toScreen(s);
     const barW = Math.max(toScreen(en) - x0, 0);
-    const cls = [
-      'tl-event',
-      e.importance === 'core' ? 'core' : 'detail',
-      p.id === selectedId ? 'selected' : '',
-      relatedIds.has(p.id) ? 'related' : '',
-      hasSelection && p.id !== selectedId && !relatedIds.has(p.id) ? 'dim' : '',
-    ].join(' ');
-    if (p.mode === 'dot') {
-      return (
-        <button
-          key={p.id}
-          className={`${cls} dot-only`}
-          style={{ left: x0 - 5, top: box.top + box.height - BAND_DOT_H }}
-          onClick={() => onSelect(p.id)}
-          onDoubleClick={() => onOpenRelations?.(p.id)}
-          title={`${e.title} (더블클릭: 연결 관계 보기)`}
-          aria-label={e.title}
-        />
-      );
-    }
+    const cls = eventClass(p.id);
     // 기간 사건이 왼쪽 화면 밖에서 시작하면 이름을 왼쪽 끝에 붙여 둔다
     const clipped = x0 < 4 && x0 + barW > 80;
     const top = laneTop + p.lane * LANE_H;
@@ -452,16 +559,48 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
               <div key={b.id} className={`tl-band ${i % 2 ? 'alt' : ''}`} style={{ top: b.top, height: b.height }} />
             ))}
           </div>
-          {placements.filter((p) => p.band !== expanded).map((p) => renderEvent(p, boxById.get(p.band)!.top + 4))}
+          {placements
+            .filter((p): p is Extract<Placement, { mode: 'full' }> & { band: BandId } => p.band !== expanded && p.mode === 'full')
+            .map((p) => renderEvent(p, boxById.get(p.band)!.top + 4))}
+          {marks.map(({ band, mark }) => (mark.kind === 'dot' ? renderDot(band, mark) : renderCluster(band, mark)))}
           {expanded && boxById.get(expanded) && (
             <div
               className="tl-band-scroll"
               style={{ top: boxById.get(expanded)!.top, height: boxById.get(expanded)!.height }}
             >
               <div style={{ height: expandedLanes * LANE_H + 12 }} />
-              {placements.filter((p) => p.band === expanded).map((p) => renderEvent(p, 4))}
+              {placements
+                .filter((p): p is Extract<Placement, { mode: 'full' }> & { band: BandId } => p.band === expanded && p.mode === 'full')
+                .map((p) => renderEvent(p, 4))}
             </div>
           )}
+          {peekMark && peekMark.mark.kind === 'dot' && (() => {
+            const e = byId.get(peekMark.mark.id)!;
+            return (
+              <div
+                className={`tl-peek ${peek!.pinned ? 'pinned' : ''}`}
+                style={popoverStyle(peekMark.band, peekMark.mark.x, 240)}
+                role="tooltip"
+              >
+                <button onClick={() => openDetail(e.id)} tabIndex={peek!.pinned ? 0 : -1}>
+                  <strong>{e.title}</strong>
+                  <span className="tl-peek-when">{formatDate(e.date)}</span>
+                  {peek!.pinned && <span className="tl-peek-more">눌러서 자세히 보기 ›</span>}
+                </button>
+              </div>
+            );
+          })()}
+          {list && listBox && (() => {
+            const entries = list.ids
+              .filter((id) => byId.has(id))
+              .sort((a, b) => spans.get(a)![0] - spans.get(b)![0])
+              .map((id) => {
+                const e = byId.get(id)!;
+                return { id, title: e.title, when: formatDate(e.date), core: e.importance === 'core' };
+              });
+            const x = scale.x(spans.get(list.ids[0]!)![0]) * k + tx;
+            return <HiddenList entries={entries} style={popoverStyle(list.band, x, 280)} onPick={openDetail} onClose={() => setList(null)} />;
+          })()}
           {/* 띠 이름은 사건 위에 보이도록 마지막에 그린다 */}
           <div className="tl-band-labels">
             {boxes.map((b) => (

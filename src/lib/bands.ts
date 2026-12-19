@@ -90,8 +90,10 @@ export function bandBoxesWithExpanded(
   const rest = bands.filter((b) => !expanded.includes(b.id)).map((b) => b.id);
   const want = (id: BandId) => need[id] ?? 0;
   let reserve = rest.reduce((s, id) => s + Math.min(Math.max(want(id), opts.collapsedH), opts.keepH), 0);
-  if (height - reserve < exp.length * opts.minExpandedH) reserve = rest.length * opts.collapsedH;
   const expWant = Object.fromEntries(exp.map((id) => [id, Math.max(want(id), opts.minExpandedH)])) as Partial<Record<BandId, number>>;
+  const expTotal = exp.reduce((s, id) => s + expWant[id]!, 0);
+  // 펼친 띠가 다 들어가지 않으면 펼치지 않은 띠는 점 한 줄로 줄인다 (남는 높이는 아래에서 다시 나눠 준다)
+  if (height - reserve < expTotal) reserve = rest.length * opts.collapsedH;
   const heights = new Map<BandId, number>();
   for (const b of bandBoxes(0, Math.max(height - reserve, 0), expWant, Math.min(opts.minExpandedH, opts.minHeight), exp)) {
     heights.set(b.id, rest.length > 0 ? Math.min(b.height, expWant[b.id]!) : b.height);
@@ -107,4 +109,29 @@ export function bandBoxesWithExpanded(
     y += h;
     return box;
   });
+}
+
+/**
+ * 펼친 띠의 줄 간격을 화면에 맞춘다. 다 들어가면 원래 간격 그대로,
+ * 모자라면 펼치지 않은 띠에 두 줄 정도(restKeep)를 남긴 채 좁히고,
+ * 그래도 너무 좁아지면 펼치지 않은 띠를 점 한 줄(restMin)로 줄여 다시 맞춘다. 가장 좁은 값 아래로는 줄이지 않는다.
+ */
+export function fitLineSpacing(o: {
+  avail: number;
+  restKeep: number;
+  restMin: number;
+  koreanLines: number;
+  worldLines: number;
+  korean: [min: number, full: number];
+  world: [min: number, full: number];
+}): { korean: number; world: number } {
+  const lines = o.koreanLines * o.korean[1] + o.worldLines * o.world[1];
+  if (lines === 0) return { korean: o.korean[1], world: o.world[1] };
+  let f = (o.avail - o.restKeep) / lines;
+  if (f * o.korean[1] < 22) f = (o.avail - o.restMin) / lines;
+  f = Math.min(1, f);
+  return {
+    korean: Math.max(o.korean[0], Math.floor(o.korean[1] * f)),
+    world: Math.max(o.world[0], Math.floor(o.world[1] * f)),
+  };
 }

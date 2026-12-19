@@ -5,9 +5,16 @@ import 'd3-transition';
 import type { Era, HistoryEvent, WorldEvent } from '../data/schema.ts';
 import { TimeScale, buildSegments, eventSpan, ticks, yearToT } from '../lib/timeScale.ts';
 import { bandLabelWidth, estimateLabelWidth, layoutLanes, type Placement } from '../lib/layout.ts';
-import { BANDS, bandBoxes, bandBoxesWithExpanded, bandOf, type BandId } from '../lib/bands.ts';
+import { BANDS, bandBoxes, bandBoxesWithExpanded, fitLineSpacing, bandOf, type BandId } from '../lib/bands.ts';
 import { passesFilter, type EventFilter } from '../lib/search.ts';
-import { WORLD_BAND_H, readWorldSetting, saveWorldSetting, worldExpandedHeight } from '../lib/world.ts';
+import {
+  WORLD_BAND_H,
+  WORLD_EXPANDED_LANES_TOP,
+  WORLD_LANE_H,
+  readWorldSetting,
+  saveWorldSetting,
+  worldExpandedHeight,
+} from '../lib/world.ts';
 import WorldBand from './WorldBand.tsx';
 import HiddenList from './HiddenList.tsx';
 import { hiddenMarks, popoverPlacement, type HiddenMark } from '../lib/hidden.ts';
@@ -45,6 +52,9 @@ const BAND_DOT_H = 12;
 const LANE_H = 30;
 /** 다른 띠를 펼쳤을 때 접힌 띠의 높이 (이름과 점 한 줄) */
 const COLLAPSED_BAND_H = 24;
+/** 펼친 띠의 줄 간격을 좁힐 때 가장 좁은 값 (이보다 좁으면 글자가 겹친다) */
+const MIN_LANE_H = 18;
+const MIN_WORLD_LANE_H = 14;
 /** 좁은 화면에서 확대·축소 버튼 줄을 띠 아래에 따로 둔다 (사건 이름을 가리지 않도록) */
 const CONTROLS_ROW_H = 46;
 const CONTROLS_ROW_MAX_W = 700;
@@ -312,35 +322,55 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
     [expandedBands, shownBands],
   );
   // 세계사 띠 높이. 분야 띠도 펼쳐 두었으면 둘 다 들어가지 않을 때 필요한 높이 비율대로 나눈다
+  // 펼친 띠의 줄 간격. 펼친 띠가 모두 들어가지 않으면 줄 간격을 좁혀 한 화면에 맞춘다 (띠 안 스크롤을 피한다).
+  // 가장 좁혀도 모자랄 때만 펼친 띠 안에서 스크롤한다
+  const spacing = useMemo(() => {
+    const full = { korean: LANE_H, world: WORLD_LANE_H };
+    if (!worldExpanded && expandedList.length === 0) return full;
+    const need = JSON.parse(demandKey) as Partial<Record<BandId, number>>;
+    const lanesOf = (id: BandId) => Math.max(2, Math.round(((need[id] ?? 0) - BAND_DOT_H - 8) / LANE_H));
+    const shown = BANDS.filter((b) => shownBands.length === 0 || shownBands.includes(b.id));
+    const rest = shown.filter((b) => !expandedList.includes(b.id));
+    const koreanLines = expandedList.reduce((sum, id) => sum + lanesOf(id), 0) * LANE_H;
+    const worldLines = (worldExpanded ? worldLanes : 0) * WORLD_LANE_H;
+    const lines = koreanLines + worldLines;
+    if (lines === 0) return full;
+    const fixed =
+      (showWorld ? (worldExpanded ? WORLD_EXPANDED_LANES_TOP + 10 : WORLD_H) : 0) + expandedList.length * (BAND_DOT_H + 8);
+    const avail = size.h - controlsRow - TOP;
+    const restKeep = rest.reduce((sum, b) => sum + Math.min(Math.max(need[b.id] ?? 0, COLLAPSED_BAND_H), LANE_H * 2 + BAND_DOT_H + 8), 0);
+    return fitLineSpacing({
+      avail: avail - fixed,
+      restKeep,
+      restMin: rest.length * COLLAPSED_BAND_H,
+      koreanLines: koreanLines / LANE_H,
+      worldLines: worldLines / WORLD_LANE_H,
+      korean: [MIN_LANE_H, LANE_H],
+      world: [MIN_WORLD_LANE_H, WORLD_LANE_H],
+    });
+  }, [worldExpanded, expandedList, demandKey, shownBands, worldLanes, showWorld, size.h, controlsRow]);
+  // 띠마다 필요한 높이: 펼친 띠는 좁힌 줄 간격으로 다시 잰다
+  const needKey = useMemo(() => {
+    const need = JSON.parse(demandKey) as Partial<Record<BandId, number>>;
+    if (spacing.korean === LANE_H) return demandKey;
+    for (const id of expandedList) {
+      const lanes = Math.round(((need[id] ?? 0) - BAND_DOT_H - 8) / LANE_H);
+      need[id] = lanes * spacing.korean + BAND_DOT_H + 8;
+    }
+    return JSON.stringify(need);
+  }, [demandKey, expandedList, spacing.korean]);
   const worldH = useMemo(() => {
     if (!worldExpanded) return WORLD_H;
-    const want = worldExpandedHeight(worldLanes);
-    const need = JSON.parse(demandKey) as Partial<Record<BandId, number>>;
-    const minExpanded = LANE_H * 2;
+    const want = worldExpandedHeight(worldLanes, spacing.world);
+    const need = JSON.parse(needKey) as Partial<Record<BandId, number>>;
+    const minExpanded = spacing.korean * 2;
     const koreanWant = expandedList.reduce((s, id) => s + Math.max(need[id] ?? 0, minExpanded), 0);
     const avail = size.h - controlsRow - TOP - COLLAPSED_BAND_H * (shownBandCount - expandedList.length);
     if (want + koreanWant <= avail) return want;
     const share = koreanWant > 0 ? (avail * want) / (want + koreanWant) : avail;
     return Math.max(WORLD_H, Math.min(want, share, avail - minExpanded * expandedList.length));
-  }, [worldExpanded, worldLanes, demandKey, expandedList, size.h, controlsRow, shownBandCount]);
+  }, [worldExpanded, worldLanes, needKey, expandedList, size.h, controlsRow, shownBandCount, spacing]);
   const bandsTop = TOP + (showWorld ? worldH : 0);
-  // 펼친 띠가 있으면 타임라인 칸에 필요한 높이: 펼친 띠는 이름 줄을 모두, 나머지 띠는 두 줄 정도.
-  // 넓은 화면에서는 이 높이만큼 타임라인 칸을 늘려(모자라면 타임라인 영역이 위아래로 넘어간다) 띠 안에 스크롤이 생기지 않게 한다
-  const wantH = useMemo(() => {
-    if (!worldExpanded && expandedList.length === 0) return null;
-    const need = JSON.parse(demandKey) as Partial<Record<BandId, number>>;
-    const shown = BANDS.filter((b) => shownBands.length === 0 || shownBands.includes(b.id));
-    const korean = shown.reduce(
-      (s, b) =>
-        s +
-        (expandedList.includes(b.id)
-          ? Math.max(need[b.id] ?? 0, LANE_H * 2)
-          : Math.min(Math.max(need[b.id] ?? 0, COLLAPSED_BAND_H), LANE_H * 2 + BAND_DOT_H + 8)),
-      0,
-    );
-    const world = showWorld ? (worldExpanded ? worldExpandedHeight(worldLanes) : WORLD_H) : 0;
-    return Math.ceil(TOP + world + korean + controlsRow);
-  }, [worldExpanded, expandedList, demandKey, shownBands, showWorld, worldLanes, controlsRow]);
   const isExpanded = (id: BandId) => expandedList.includes(id);
   const toggleBand = (id: BandId) =>
     setExpandedBands((cur) => (cur.includes(id) ? cur.filter((b) => b !== id) : [...cur, id]));
@@ -374,13 +404,13 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
         return box;
       });
     }
-    return bandBoxesWithExpanded(top, height, JSON.parse(demandKey), expandedList, shownBands, {
+    return bandBoxesWithExpanded(top, height, JSON.parse(needKey), expandedList, shownBands, {
       minHeight: LANE_H + 6,
       collapsedH: COLLAPSED_BAND_H,
       keepH: LANE_H * 2 + BAND_DOT_H + 8,
-      minExpandedH: LANE_H * 2,
+      minExpandedH: spacing.korean * 2,
     });
-  }, [demandKey, size.w, size.h, shownBands, expandedList, bandsTop, controlsRow, pinnedBands]);
+  }, [demandKey, needKey, size.w, size.h, shownBands, expandedList, bandsTop, controlsRow, pinnedBands, spacing.korean]);
 
   const placements = useMemo(() => {
     const out: (Placement & { band: BandId })[] = [];
@@ -534,7 +564,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   const listBox = list ? boxById.get(list.band) : undefined;
 
   /** 사건 하나를 그린다. top: 줄 0의 위치 (펼친 띠는 스크롤 상자 기준) */
-  function renderEvent(p: Extract<Placement, { mode: 'full' }> & { band: BandId }, laneTop: number) {
+  function renderEvent(p: Extract<Placement, { mode: 'full' }> & { band: BandId }, laneTop: number, laneH = LANE_H) {
     const e = byId.get(p.id)!;
     const [s, en] = spans.get(p.id)!;
     const x0 = toScreen(s);
@@ -542,13 +572,15 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
     const cls = eventClass(p.id);
     // 기간 사건이 왼쪽 화면 밖에서 시작하면 이름을 왼쪽 끝에 붙여 둔다
     const clipped = x0 < 4 && x0 + barW > 80;
-    const top = laneTop + p.lane * LANE_H;
+    const top = laneTop + p.lane * laneH;
+    // 줄 간격을 좁힌 펼친 띠에서는 사건 단추도 그 간격만큼만 높게 한다
+    const btnH = Math.min(24, laneH);
     return (
       <div key={p.id}>
-        {barW > 8 && <span className={`tl-bar ${cls}`} style={{ left: x0, top: top + 9, width: barW }} />}
+        {barW > 8 && <span className={`tl-bar ${cls}`} style={{ left: x0, top: top + btnH / 2 - 3, width: barW }} />}
         <button
           className={`${cls} ${clipped ? 'clipped' : ''}`}
-          style={{ left: clipped ? 4 : x0 - 5, top }}
+          style={{ left: clipped ? 4 : x0 - 5, top, ...(btnH < 24 ? { height: btnH } : {}) }}
           onClick={() => onSelect(p.id)}
           onDoubleClick={() => onOpenRelations?.(p.id)}
           aria-pressed={p.id === selectedId}
@@ -563,8 +595,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
 
   return (
     <div
-      className={`timeline ${wantH ? 'fit' : ''}`}
-      style={wantH ? ({ ['--tl-want' as string]: `${wantH}px` } as React.CSSProperties) : undefined}
+      className="timeline"
       ref={ref}
       aria-label="한국사 타임라인. 휠이나 두 손가락으로 확대하고 끌어서 이동합니다.">
       {size.w > 0 && (
@@ -636,6 +667,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
               top={TOP - 6}
               height={worldH}
               expanded={worldExpanded}
+              expandedLaneH={spacing.world}
               onExpandedLanes={setWorldLanes}
               onToggleExpand={() => setWorldExpanded(!worldExpanded)}
               detailMinPxPerYear={DETAIL_MIN_PX_PER_YEAR}
@@ -656,10 +688,10 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
             if (!box) return null;
             return (
               <div key={`scroll-${id}`} className="tl-band-scroll" style={{ top: box.top, height: box.height }}>
-                <div style={{ height: (expandedLanes.get(id) ?? 0) * LANE_H + 12 }} />
+                <div style={{ height: (expandedLanes.get(id) ?? 0) * spacing.korean + 12 }} />
                 {placements
                   .filter((p): p is Extract<Placement, { mode: 'full' }> & { band: BandId } => p.band === id && p.mode === 'full')
-                  .map((p) => renderEvent(p, 4))}
+                  .map((p) => renderEvent(p, 4, spacing.korean))}
               </div>
             );
           })}

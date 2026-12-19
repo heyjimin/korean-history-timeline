@@ -199,7 +199,7 @@ export default function WorldBand({
             onToggleExpand();
           }}
           aria-pressed={expanded}
-          title={expanded ? '원래대로 접기' : '세계사 사건 이름을 모두 펼쳐 보기'}
+          title={expanded ? '접기' : '세계사 사건 이름을 모두 펼쳐 보기'}
         >
           세계사
           <svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

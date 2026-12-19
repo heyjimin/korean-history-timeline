@@ -75,6 +75,7 @@ export function bandBoxes(
  * - 펼친 띠는 이름을 모두 놓는 데 필요한 높이(need)까지 받는다. 그보다 크게 잡지 않아 아래에 빈칸이 남지 않는다.
  * - 펼치지 않은 띠는 먼저 몇 줄(keepH)을 지키고, 펼친 띠가 쓰고 남은 높이를 평소처럼 나눠 쓴다.
  * - 자리가 모자라면 펼치지 않은 띠는 점 한 줄(collapsedH)로 줄고, 펼친 띠는 그 안에서 스크롤한다.
+ * - 모든 띠를 펼쳤고 자리가 남으면 남는 높이는 어느 띠에도 주지 않는다 (띠들이 끝난 아래에 둔다).
  */
 export function bandBoxesWithExpanded(
   top: number,
@@ -96,7 +97,8 @@ export function bandBoxesWithExpanded(
   if (height - reserve < expTotal) reserve = rest.length * opts.collapsedH;
   const heights = new Map<BandId, number>();
   for (const b of bandBoxes(0, Math.max(height - reserve, 0), expWant, Math.min(opts.minExpandedH, opts.minHeight), exp)) {
-    heights.set(b.id, rest.length > 0 ? Math.min(b.height, expWant[b.id]!) : b.height);
+    // 모든 띠를 펼쳤어도 필요한 높이보다 크게 잡지 않는다 (남는 높이는 띠 아래 끝에 그대로 둔다)
+    heights.set(b.id, Math.min(b.height, expWant[b.id]!));
   }
   if (rest.length > 0) {
     const used = [...heights.values()].reduce((s, h) => s + h, 0);

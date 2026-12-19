@@ -421,10 +421,15 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
           ? 500 // 사실상 제한 없음: 모든 사건이 이름과 함께 놓인다
           : // 높이에 맞는 줄 수. 다른 띠를 펼쳐 이 띠가 점 한 줄로 줄었으면 이름 없이 점만 둔다
             Math.max(expandedList.length > 0 || worldExpanded ? 0 : 1, Math.floor((box.height - BAND_DOT_H - 4) / LANE_H));
-      for (const p of layoutLanes(items.filter((i) => i.band === box.id), lanes, labelReserve[box.id])) out.push({ ...p, band: box.id });
+      // 펼친 띠는 화면에 보이는 사건만 줄에 놓는다. 띠 높이(필요한 줄 수)도 보이는 사건으로 재므로,
+      // 화면 밖 사건이 줄을 차지해 띠 안이 넘치거나 빈 줄이 생기지 않는다
+      const inBand = items.filter(
+        (i) => i.band === box.id && (!expandedList.includes(box.id) || (i.x1 > 0 && i.x0 < size.w)),
+      );
+      for (const p of layoutLanes(inBand, lanes, labelReserve[box.id])) out.push({ ...p, band: box.id });
     }
     return out;
-  }, [items, boxes, expandedList, worldExpanded, labelReserve]);
+  }, [items, boxes, expandedList, worldExpanded, labelReserve, size.w]);
   const expandedLanes = useMemo(() => {
     const out = new Map<BandId, number>();
     for (const p of placements) if (p.mode === 'full' && expandedList.includes(p.band)) out.set(p.band, Math.max(out.get(p.band) ?? 0, p.lane + 1));

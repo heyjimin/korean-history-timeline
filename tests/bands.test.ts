@@ -102,3 +102,19 @@ test('띠 펼치기: 펼친 띠가 다 들어가지 않으면 나머지 띠를 �
   assert.equal(h.politics, 500);
   assert.ok(Math.abs(sumH(boxes) - 600) < 1e-6);
 });
+
+test('띠 펼치기: 모든 띠를 펼쳐도 필요한 높이까지만 받고 남는 높이는 띠 아래 끝에 둔다', () => {
+  const need = { politics: 150, war: 120, society: 90, culture: 60 };
+  const boxes = bandBoxesWithExpanded(0, 800, need, ['politics', 'war', 'society', 'culture'], [], EXP_OPTS);
+  assert.deepEqual(
+    boxes.map((b) => b.height),
+    [150, 120, 90, 60],
+  );
+  for (let i = 1; i < boxes.length; i++) assert.equal(boxes[i]!.top, boxes[i - 1]!.top + boxes[i - 1]!.height);
+});
+
+test('띠 펼치기: 분야 필터로 한 띠만 보일 때 펼쳐도 필요한 높이까지만 받는다', () => {
+  const boxes = bandBoxesWithExpanded(0, 800, { culture: 100 }, ['culture'], ['culture'], EXP_OPTS);
+  assert.equal(boxes.length, 1);
+  assert.equal(boxes[0]!.height, 100);
+});

@@ -54,6 +54,9 @@ const initial = {
         // 끌어서 바꾼 패널 너비 (src/lib/panel.ts의 PANEL_WIDTH_KEY, 범위는 CSS의 clamp가 맞춘다)
         var w = Number(localStorage.getItem('kht:panelWidth'));
         if (w > 0) document.documentElement.style.setProperty('--panel-w', w + 'px');
+        // 끌어서 바꾼 지도·사건 상세 경계 (src/lib/panel.ts의 SPLIT_KEY, 0.2~0.8)
+        var sp = Number(localStorage.getItem('kht:split'));
+        if (sp >= 0.2 && sp <= 0.8) document.documentElement.style.setProperty('--split', String(sp));
       } catch (e) {}
     </script>
   </head>

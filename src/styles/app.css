@@ -375,6 +375,12 @@ a { color: var(--accent); }
 .lower-tabs .expand:hover { color: var(--accent); }
 .lower-expanded .stage > .timeline { flex: 0 0 230px; min-height: 230px; }
 .lower-expanded .map-wrap, .lower-expanded .graph-wrap { flex: 1 1 auto; }
+/* 띠를 펼쳤을 때(넓은 화면): 타임라인 칸을 펼친 띠가 다 들어갈 만큼 늘리고 아래 칸을 줄인다.
+   아래 칸이 최소 높이까지 줄어도 모자라면 가운데 영역 전체가 위아래로 넘어간다 (띠 안에는 스크롤이 생기지 않는다) */
+@media (min-width: 768px) {
+  .stage { overflow-y: auto; }
+  .app-body:not(.lower-expanded) .stage > .timeline.fit { flex: 1 0 max(var(--tl-want), 50%); }
+}
 
 /* ── 관계 그래프 ─────────────────────────── */
 .graph-wrap { position: relative; flex: 1 1 50%; min-height: 220px; }

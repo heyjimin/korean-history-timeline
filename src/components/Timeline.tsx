@@ -324,6 +324,23 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
     return Math.max(WORLD_H, Math.min(want, share, avail - minExpanded * expandedList.length));
   }, [worldExpanded, worldLanes, demandKey, expandedList, size.h, controlsRow, shownBandCount]);
   const bandsTop = TOP + (showWorld ? worldH : 0);
+  // 펼친 띠가 있으면 타임라인 칸에 필요한 높이: 펼친 띠는 이름 줄을 모두, 나머지 띠는 두 줄 정도.
+  // 넓은 화면에서는 이 높이만큼 타임라인 칸을 늘려(아래 지도 칸이 줄어든다) 띠 안에 스크롤이 생기지 않게 한다
+  const wantH = useMemo(() => {
+    if (!worldExpanded && expandedList.length === 0) return null;
+    const need = JSON.parse(demandKey) as Partial<Record<BandId, number>>;
+    const shown = BANDS.filter((b) => shownBands.length === 0 || shownBands.includes(b.id));
+    const korean = shown.reduce(
+      (s, b) =>
+        s +
+        (expandedList.includes(b.id)
+          ? Math.max(need[b.id] ?? 0, LANE_H * 2)
+          : Math.min(Math.max(need[b.id] ?? 0, COLLAPSED_BAND_H), LANE_H * 2 + BAND_DOT_H + 8)),
+      0,
+    );
+    const world = showWorld ? (worldExpanded ? worldExpandedHeight(worldLanes) : WORLD_H) : 0;
+    return Math.ceil(TOP + world + korean + controlsRow);
+  }, [worldExpanded, expandedList, demandKey, shownBands, showWorld, worldLanes, controlsRow]);
   const isExpanded = (id: BandId) => expandedList.includes(id);
   const toggleBand = (id: BandId) =>
     setExpandedBands((cur) => (cur.includes(id) ? cur.filter((b) => b !== id) : [...cur, id]));
@@ -545,7 +562,11 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   }
 
   return (
-    <div className="timeline" ref={ref} aria-label="한국사 타임라인. 휠이나 두 손가락으로 확대하고 끌어서 이동합니다.">
+    <div
+      className={`timeline ${wantH ? 'fit' : ''}`}
+      style={wantH ? ({ ['--tl-want' as string]: `${wantH}px` } as React.CSSProperties) : undefined}
+      ref={ref}
+      aria-label="한국사 타임라인. 휠이나 두 손가락으로 확대하고 끌어서 이동합니다.">
       {size.w > 0 && (
         <>
           <div

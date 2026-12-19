@@ -79,9 +79,6 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   // 펼친 세계사 띠는 이름 줄 수에 맞춘 높이만 쓰고(아래에 빈칸을 남기지 않는다), 나머지는 분야 띠에 돌려준다.
   // 이름 줄이 너무 많으면 분야 띠를 점 한 줄씩만 남기고 세계사 띠 안에서 스크롤한다
   const [worldLanes, setWorldLanes] = useState(0);
-  const worldMaxH = Math.max(WORLD_H, size.h - controlsRow - TOP - COLLAPSED_BAND_H * shownBandCount);
-  const worldH = worldExpanded ? Math.min(worldExpandedHeight(worldLanes), worldMaxH) : WORLD_H;
-  const bandsTop = TOP + (showWorld ? worldH : 0);
   const prevViewRef = useRef<{ scale: TimeScale; w: number } | null>(null);
 
   /**
@@ -314,6 +311,19 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
     () => expandedBands.filter((id) => shownBands.length === 0 || shownBands.includes(id)),
     [expandedBands, shownBands],
   );
+  // 세계사 띠 높이. 분야 띠도 펼쳐 두었으면 둘 다 들어가지 않을 때 필요한 높이 비율대로 나눈다
+  const worldH = useMemo(() => {
+    if (!worldExpanded) return WORLD_H;
+    const want = worldExpandedHeight(worldLanes);
+    const need = JSON.parse(demandKey) as Partial<Record<BandId, number>>;
+    const minExpanded = LANE_H * 2;
+    const koreanWant = expandedList.reduce((s, id) => s + Math.max(need[id] ?? 0, minExpanded), 0);
+    const avail = size.h - controlsRow - TOP - COLLAPSED_BAND_H * (shownBandCount - expandedList.length);
+    if (want + koreanWant <= avail) return want;
+    const share = koreanWant > 0 ? (avail * want) / (want + koreanWant) : avail;
+    return Math.max(WORLD_H, Math.min(want, share, avail - minExpanded * expandedList.length));
+  }, [worldExpanded, worldLanes, demandKey, expandedList, size.h, controlsRow, shownBandCount]);
+  const bandsTop = TOP + (showWorld ? worldH : 0);
   const isExpanded = (id: BandId) => expandedList.includes(id);
   const toggleBand = (id: BandId) =>
     setExpandedBands((cur) => (cur.includes(id) ? cur.filter((b) => b !== id) : [...cur, id]));

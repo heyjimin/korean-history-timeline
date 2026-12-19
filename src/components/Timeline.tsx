@@ -53,8 +53,8 @@ const LANE_H = 30;
 /** 다른 띠를 펼쳤을 때 접힌 띠의 높이 (이름과 점 한 줄) */
 const COLLAPSED_BAND_H = 24;
 /** 펼친 띠의 줄 간격을 좁힐 때 가장 좁은 값 (이보다 좁으면 글자가 겹친다) */
-const MIN_LANE_H = 18;
-const MIN_WORLD_LANE_H = 14;
+const MIN_LANE_H = 16;
+const MIN_WORLD_LANE_H = 13;
 /** 좁은 화면에서 확대·축소 버튼 줄을 띠 아래에 따로 둔다 (사건 이름을 가리지 않도록) */
 const CONTROLS_ROW_H = 46;
 const CONTROLS_ROW_MAX_W = 700;

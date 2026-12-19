@@ -617,6 +617,11 @@
         {
           "type": "related",
           "target": "jinheung-hangang"
+        },
+        {
+          "type": "followed_by",
+          "target": "marriage-alliance-493",
+          "note": "혼인으로 동맹을 굳혔다"
         }
       ],
       "sources": [
@@ -659,7 +664,12 @@
           "role": "main"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "muryeong-damro"
+        }
+      ],
       "sources": [
         {
           "name": "위키백과: 한국사 연표",
@@ -672,6 +682,81 @@
       ],
       "people": [
         "jangsu"
+      ]
+    },
+    {
+      "id": "marriage-alliance-493",
+      "title": "백제·신라의 결혼 동맹",
+      "era": "three-kingdoms",
+      "date": {
+        "start": {
+          "year": 493
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "외교"
+      ],
+      "summary": "백제 동성왕이 신라에 혼인을 청하자 소지 마립간이 이벌찬 비지의 딸을 보냈다. 고구려 장수왕의 남진에 맞서 나·제 동맹을 더욱 굳게 한 일이다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "jinheung-hangang",
+          "note": "신라가 한강 유역을 차지하면서 동맹이 깨졌다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 비지",
+          "url": "https://encykorea.aks.ac.kr/Article/E0025237"
+        }
+      ]
+    },
+    {
+      "id": "muryeong-damro",
+      "title": "백제 무령왕 즉위와 22담로",
+      "era": "three-kingdoms",
+      "date": {
+        "start": {
+          "year": 501,
+          "month": 12
+        }
+      },
+      "importance": "core",
+      "categories": [
+        "정치",
+        "제도"
+      ],
+      "summary": "동성왕이 피살된 뒤 무령왕이 즉위해 웅진 천도 뒤 흔들리던 백제를 다시 안정시켰다. 지방의 22담로에 왕족을 보내 다스리고 중국 남조 양과 교류했으며, 공주의 무령왕릉은 백제 문화를 보여 주는 대표 유적이다.",
+      "tags": [
+        "수능빈출"
+      ],
+      "locations": [
+        {
+          "place": "ungjin",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "sabi-move"
+        }
+      ],
+      "people": [
+        "muryeong"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 무령왕",
+          "url": "https://encykorea.aks.ac.kr/Article/E0019017"
+        },
+        {
+          "name": "우리역사넷: 고등학교 국사 (6차) 백제의 중흥",
+          "url": "https://contents.history.go.kr/front/ta/view.do?levelId=ta_h61_0040_0020_0010"
+        }
       ]
     },
     {
@@ -919,6 +1004,46 @@
       ]
     },
     {
+      "id": "guksa-545",
+      "title": "신라, 『국사』 편찬",
+      "era": "three-kingdoms",
+      "date": {
+        "start": {
+          "year": 545,
+          "month": 7
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "문화"
+      ],
+      "summary": "진흥왕이 이사부의 건의를 받아들여 거칠부 등에게 나라의 역사를 정리하게 했다. 왕권이 강해지고 국가 체제가 갖추어진 신라의 자신감을 보여 주지만, 책은 전하지 않는다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "gyeongju",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "jinheung-hangang",
+          "note": "진흥왕의 전성기"
+        }
+      ],
+      "people": [
+        "jinheung",
+        "isabu"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 국사",
+          "url": "https://encykorea.aks.ac.kr/Article/E0006348"
+        }
+      ]
+    },
+    {
       "id": "jinheung-hangang",
       "title": "신라의 한강 유역 차지",
       "era": "three-kingdoms",
@@ -1043,6 +1168,42 @@
       ]
     },
     {
+      "id": "sesok-ogye",
+      "title": "원광의 세속 5계",
+      "era": "three-kingdoms",
+      "date": {
+        "start": {
+          "year": 600
+        },
+        "approximate": true
+      },
+      "importance": "detail",
+      "categories": [
+        "문화",
+        "사회"
+      ],
+      "summary": "수에서 돌아온 승려 원광이 화랑 귀산과 추항에게 지켜야 할 다섯 가지 계율을 주었다. 충성과 효도, 믿음, 용기를 강조해 화랑도의 행동 규범이 되었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "gyeongju",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "hwarang"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 세속오계",
+          "url": "https://encykorea.aks.ac.kr/Article/E0029812"
+        }
+      ]
+    },
+    {
       "id": "salsu-battle",
       "title": "살수 대첩",
       "era": "three-kingdoms",
@@ -1084,6 +1245,45 @@
       ],
       "people": [
         "eulji-mundeok"
+      ]
+    },
+    {
+      "id": "goguryeo-cheolli-jangseong",
+      "title": "고구려, 천리장성 축조",
+      "era": "three-kingdoms",
+      "date": {
+        "start": {
+          "year": 631
+        },
+        "end": {
+          "year": 647
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁"
+      ],
+      "summary": "당의 침입에 대비해 고구려가 부여성에서 발해만에 이르는 긴 성을 16년에 걸쳐 쌓았다. 공사를 감독하던 연개소문은 이를 발판으로 권력을 잡았다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "yeon-gaesomun-coup"
+        },
+        {
+          "type": "followed_by",
+          "target": "ansi-battle"
+        }
+      ],
+      "people": [
+        "yeon-gaesomun"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 천리장성",
+          "url": "https://encykorea.aks.ac.kr/Article/E0055847"
+        }
       ]
     },
     {
@@ -1192,6 +1392,11 @@
         {
           "type": "led_to",
           "target": "goguryeo-fall"
+        },
+        {
+          "type": "followed_by",
+          "target": "muyeol-accession",
+          "note": "동맹을 맺은 김춘추가 왕위에 올랐다"
         }
       ],
       "sources": [
@@ -1206,6 +1411,46 @@
       ],
       "people": [
         "kim-chunchu"
+      ]
+    },
+    {
+      "id": "muyeol-accession",
+      "title": "태종 무열왕 즉위",
+      "era": "three-kingdoms",
+      "date": {
+        "start": {
+          "year": 654
+        }
+      },
+      "importance": "core",
+      "categories": [
+        "정치"
+      ],
+      "summary": "진덕 여왕이 세상을 떠나자 김춘추가 왕위에 올랐다. 진골 출신 첫 왕으로 이후 그 직계 자손이 왕위를 이은 신라 중대가 시작되었고, 김유신과 함께 백제를 멸망시켰다.",
+      "tags": [
+        "수능빈출"
+      ],
+      "locations": [
+        {
+          "place": "gyeongju",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "baekje-fall"
+        }
+      ],
+      "people": [
+        "kim-chunchu",
+        "kim-yusin"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 태종무열왕",
+          "url": "https://encykorea.aks.ac.kr/Article/E0059042"
+        }
       ]
     },
     {
@@ -1335,6 +1580,45 @@
       "people": []
     },
     {
+      "id": "baekgang-battle",
+      "title": "백강 전투",
+      "era": "three-kingdoms",
+      "date": {
+        "start": {
+          "year": 663
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁",
+        "외교"
+      ],
+      "summary": "백제 부흥군을 도우러 온 왜의 수군이 백강 어귀에서 나·당 연합군에게 크게 졌다. 이 패배로 백제 부흥 운동은 사실상 끝났다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "baekgang",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "part_of",
+          "target": "baekje-restoration"
+        },
+        {
+          "type": "followed_by",
+          "target": "goguryeo-fall"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 백강구전투",
+          "url": "https://encykorea.aks.ac.kr/Article/E0021968"
+        }
+      ]
+    },
+    {
       "id": "goguryeo-fall",
       "title": "고구려 멸망",
       "era": "three-kingdoms",
@@ -1371,6 +1655,10 @@
           "type": "led_to",
           "target": "balhae-founding",
           "note": "고구려 유민이 발해 건국에 참여"
+        },
+        {
+          "type": "followed_by",
+          "target": "tang-protectorates"
         }
       ],
       "sources": [
@@ -1387,6 +1675,41 @@
         "yeon-gaesomun",
         "kim-yusin",
         "munmu"
+      ]
+    },
+    {
+      "id": "tang-protectorates",
+      "title": "당, 안동 도호부 설치",
+      "era": "three-kingdoms",
+      "date": {
+        "start": {
+          "year": 668
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "외교",
+        "정치"
+      ],
+      "summary": "고구려를 멸망시킨 당이 평양에 안동 도호부를 두었다. 앞서 백제 땅에 웅진 도독부를, 신라에 계림 도독부를 두어 한반도 전체를 지배하려 했고, 이는 나·당 전쟁의 원인이 되었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "pyongyang",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "led_to",
+          "target": "naedang-war"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 안동도호부",
+          "url": "https://encykorea.aks.ac.kr/Article/E0034607"
+        }
       ]
     },
     {

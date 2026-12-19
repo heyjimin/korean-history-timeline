@@ -2,6 +2,265 @@
   "era": "joseon",
   "events": [
     {
+      "id": "joseon-gyeonggukjeon",
+      "title": "정도전, 『조선경국전』",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1394,
+          "month": 5
+        },
+        "calendar": "lunar"
+      },
+      "importance": "detail",
+      "categories": [
+        "제도"
+      ],
+      "summary": "정도전이 『주례』를 본받아 조선 통치의 기본 틀을 정리해 태조에게 올렸다. 재상 중심의 정치를 내세웠고, 뒤에 『경국대전』으로 이어지는 법전 편찬의 출발점이 되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "gyeongguk-daejeon",
+          "note": "법전 편찬의 출발점"
+        }
+      ],
+      "people": [
+        "jeong-dojeon"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 조선경국전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0051911"
+        }
+      ]
+    },
+    {
+      "id": "prince-strife-2",
+      "title": "제2차 왕자의 난",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1400
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "박포의 부추김을 받은 이방간이 군사를 일으켰다가 이방원에게 패했다. 이방원은 곧 세자가 되었다가 그해 정종의 양위를 받아 태종으로 즉위했다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "gaeseong",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "yukjo-jikgye",
+          "note": "태종의 왕권 강화"
+        }
+      ],
+      "people": [
+        "taejong"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 제2차 왕자의 난",
+          "url": "https://encykorea.aks.ac.kr/Article/E0051375"
+        }
+      ]
+    },
+    {
+      "id": "sampo-opening",
+      "title": "3포 개항",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1426
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "외교",
+        "경제"
+      ],
+      "summary": "쓰시마 정벌 뒤 일본의 요청으로 부산포·제포에 이어 염포를 열어 3포에서 제한된 무역을 허락했다. 이 교류의 규모는 1443년 계해약조로 정해졌다.",
+      "tags": [
+        "수능빈출"
+      ],
+      "locations": [
+        {
+          "place": "sampo",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "gyehae-treaty"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 삼포",
+          "url": "https://encykorea.aks.ac.kr/Article/E0026914"
+        }
+      ]
+    },
+    {
+      "id": "seongjong-compilations",
+      "title": "성종 대의 편찬 사업",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1474
+        },
+        "end": {
+          "year": 1485
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "문화",
+        "제도"
+      ],
+      "summary": "성종 때 국가 의례를 정리한 『국조오례의』(1474), 지리지 『동국여지승람』(1481), 고조선부터 고려까지의 역사서 『동국통감』(1484~1485)이 편찬되었다. 『경국대전』 완성과 함께 조선 문물 정비가 마무리되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "gyeongguk-daejeon",
+          "note": "성종 대 문물 정비"
+        }
+      ],
+      "people": [
+        "seongjong-joseon"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 국조오례의",
+          "url": "https://encykorea.aks.ac.kr/Article/E0006512"
+        },
+        {
+          "name": "한국민족문화대백과사전: 동국여지승람",
+          "url": "https://encykorea.aks.ac.kr/Article/E0033401"
+        }
+      ]
+    },
+    {
+      "id": "hongmungwan",
+      "title": "홍문관 설치",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1478,
+          "month": 3
+        },
+        "calendar": "lunar"
+      },
+      "importance": "detail",
+      "categories": [
+        "제도"
+      ],
+      "summary": "성종이 집현전의 기능을 이어받는 홍문관을 두어 경연과 왕의 자문을 맡겼다. 사헌부·사간원과 함께 3사로 불리며 사림이 정치에 참여하는 통로가 되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "jiphyeonjeon",
+          "note": "집현전의 기능을 이어받았다"
+        }
+      ],
+      "people": [
+        "seongjong-joseon"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 홍문관",
+          "url": "https://encykorea.aks.ac.kr/Article/E0064081"
+        }
+      ]
+    },
+    {
+      "id": "bibyeonsa",
+      "title": "비변사 설치",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1510
+        }
+      },
+      "importance": "core",
+      "categories": [
+        "제도",
+        "전쟁"
+      ],
+      "summary": "삼포왜란을 계기로 국방 문제를 의논하는 임시 기구로 비변사를 두었고, 을묘왜변 뒤 1555년 상설 기구가 되었다. 임진왜란 이후 국정 전반을 다루는 최고 기구가 되면서 의정부는 힘을 잃었고, 1865년 흥선 대원군이 폐지했다.",
+      "tags": [
+        "수능빈출"
+      ],
+      "locations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "eulmyo-waebyeon",
+          "note": "1555년 상설 기구가 되었다"
+        },
+        {
+          "type": "related",
+          "target": "imjin-war",
+          "note": "전쟁 중 최고 기구로 커졌다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 비변사",
+          "url": "https://encykorea.aks.ac.kr/Article/E0025147"
+        }
+      ]
+    },
+    {
+      "id": "imsin-treaty",
+      "title": "임신약조",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1512
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "외교"
+      ],
+      "summary": "삼포왜란으로 끊겼던 일본과의 교역을 쓰시마 도주의 요청으로 다시 허락했다. 제포 한 곳만 열고 세견선과 세사미두를 계해약조 때의 절반으로 줄였다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "sampo",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "gyehae-treaty",
+          "note": "계해약조보다 교역 규모를 줄였다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 임신약조",
+          "url": "https://encykorea.aks.ac.kr/Article/E0047522"
+        }
+      ]
+    },
+    {
       "era": "joseon",
       "tags": [],
       "locations": [
@@ -1243,6 +1502,10 @@
         {
           "type": "followed_by",
           "target": "hopae"
+        },
+        {
+          "type": "followed_by",
+          "target": "prince-strife-2"
         }
       ],
       "sources": [
@@ -1322,6 +1585,10 @@
         {
           "type": "followed_by",
           "target": "gyehae-treaty"
+        },
+        {
+          "type": "followed_by",
+          "target": "sampo-opening"
         }
       ],
       "sources": [
@@ -1365,6 +1632,10 @@
         {
           "type": "related",
           "target": "hunminjeongeum"
+        },
+        {
+          "type": "followed_by",
+          "target": "hongmungwan"
         }
       ],
       "sources": [
@@ -1794,6 +2065,14 @@
         {
           "type": "followed_by",
           "target": "eulmyo-waebyeon"
+        },
+        {
+          "type": "led_to",
+          "target": "bibyeonsa"
+        },
+        {
+          "type": "followed_by",
+          "target": "imsin-treaty"
         }
       ],
       "sources": [
@@ -2290,6 +2569,11 @@
         {
           "type": "part_of",
           "target": "byeongja-horan"
+        },
+        {
+          "type": "followed_by",
+          "target": "sohyeon-return",
+          "note": "소현 세자가 청에 볼모로 갔다"
         }
       ],
       "sources": [
@@ -2305,6 +2589,48 @@
       "people": [
         "injo",
         "hyojong"
+      ]
+    },
+    {
+      "id": "sohyeon-return",
+      "title": "소현 세자의 귀국과 죽음",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1645,
+          "month": 2,
+          "day": 18
+        },
+        "calendar": "lunar"
+      },
+      "importance": "detail",
+      "categories": [
+        "정치",
+        "외교"
+      ],
+      "summary": "병자호란 뒤 청에 볼모로 가 있던 소현 세자가 8년 만에 돌아왔으나 두 달 만에 갑자기 세상을 떠났다. 봉림 대군이 세자가 되어 효종으로 즉위했고 북벌을 추진했다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "hanyang",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "bukbeol"
+        }
+      ],
+      "people": [
+        "injo",
+        "hyojong"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 소현세자",
+          "url": "https://encykorea.aks.ac.kr/Article/E0030360"
+        }
       ]
     },
     {
@@ -2541,6 +2867,55 @@
       ]
     },
     {
+      "id": "an-yongbok",
+      "title": "안용복의 울릉도·독도 활동",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1693,
+          "month": 3
+        },
+        "end": {
+          "year": 1696
+        },
+        "calendar": "lunar"
+      },
+      "importance": "detail",
+      "categories": [
+        "외교"
+      ],
+      "summary": "동래의 어부 안용복이 울릉도에서 일본 어민과 맞서다 일본에 끌려가 울릉도가 조선 땅이라고 주장했고, 1696년 다시 건너가 이를 따졌다. 그 결과 1698년 에도 막부는 울릉도와 독도가 조선 땅임을 인정하고 일본인의 출어를 금지했다.",
+      "tags": [
+        "수능빈출"
+      ],
+      "locations": [
+        {
+          "place": "ulleungdo",
+          "role": "main"
+        },
+        {
+          "place": "dokdo",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "imperial-decree-41",
+          "note": "독도 영유권의 역사적 근거"
+        }
+      ],
+      "people": [
+        "an-yongbok"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 안용복",
+          "url": "https://encykorea.aks.ac.kr/Article/E0034915"
+        }
+      ]
+    },
+    {
       "id": "baekdusan-jeonggyebi",
       "title": "백두산정계비 건립",
       "era": "joseon",
@@ -2660,6 +3035,42 @@
       ],
       "people": [
         "yeongjo"
+      ]
+    },
+    {
+      "id": "sokdaejeon",
+      "title": "영조, 『속대전』 편찬",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1746
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "제도"
+      ],
+      "summary": "영조가 『경국대전』 이후 바뀐 법령을 정리해 『속대전』을 펴냈다. 형벌을 줄이는 등 탕평 정치 아래 통치 체제를 다시 정비했다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "part_of",
+          "target": "yeongjo-tangpyeong"
+        },
+        {
+          "type": "followed_by",
+          "target": "daejeon-tongpyeon"
+        }
+      ],
+      "people": [
+        "yeongjo"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 속대전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0030393"
+        }
       ]
     },
     {
@@ -2792,6 +3203,76 @@
       ]
     },
     {
+      "id": "catholicism-1784",
+      "title": "이승훈의 세례와 천주교 신앙 공동체",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1784
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "문화",
+        "사회"
+      ],
+      "summary": "이승훈이 베이징에서 세례를 받고 돌아와 김범우의 집에서 신앙 모임을 열었다. 서학으로 들어온 천주교가 신앙으로 퍼지기 시작했지만 제사 거부 문제로 곧 박해를 받았다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "hanyang",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "sinyu-bakhae"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 이승훈",
+          "url": "https://encykorea.aks.ac.kr/Article/E0044963"
+        }
+      ]
+    },
+    {
+      "id": "daejeon-tongpyeon",
+      "title": "정조, 『대전통편』 편찬",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1785,
+          "month": 9,
+          "day": 6
+        },
+        "calendar": "lunar"
+      },
+      "importance": "detail",
+      "categories": [
+        "제도"
+      ],
+      "summary": "정조가 『경국대전』과 『속대전』, 그 뒤의 법령을 하나로 묶어 『대전통편』을 펴냈다. 조선 후기 법전 체제를 정리한 책으로 이듬해부터 시행되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "jeongjo-reforms"
+        }
+      ],
+      "people": [
+        "jeongjo"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 대전통편",
+          "url": "https://encykorea.aks.ac.kr/Article/E0014748"
+        }
+      ]
+    },
+    {
       "id": "sinhae-tonggong",
       "title": "신해통공",
       "era": "joseon",
@@ -2825,6 +3306,53 @@
       ],
       "people": [
         "jeongjo"
+      ]
+    },
+    {
+      "id": "jangyongyeong",
+      "title": "장용영 설치",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1793
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "제도",
+        "전쟁"
+      ],
+      "summary": "정조가 1785년 만든 장용위를 국왕 친위 부대인 장용영으로 키웠다. 한양과 수원 화성에 부대를 두어 군사력을 국왕 아래 모았고, 정조가 죽은 뒤 폐지되었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "hanyang",
+          "role": "main"
+        },
+        {
+          "place": "hwaseong",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "jeongjo-reforms",
+          "note": "왕권 강화"
+        },
+        {
+          "type": "related",
+          "target": "hwaseong"
+        }
+      ],
+      "people": [
+        "jeongjo"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 장용영",
+          "url": "https://encykorea.aks.ac.kr/Article/E0048705"
+        }
       ]
     },
     {
@@ -2958,6 +3486,38 @@
       ],
       "people": [
         "jeong-yakyong"
+      ]
+    },
+    {
+      "id": "public-slaves-freed",
+      "title": "공노비 해방",
+      "era": "joseon",
+      "date": {
+        "start": {
+          "year": 1801
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "사회"
+      ],
+      "summary": "순조 때 내수사와 각 관청에 속한 노비 6만 6천여 명을 양인으로 풀어 주었다. 신분 질서가 흔들리던 조선 후기 사회 변화를 보여 주며, 노비제는 1894년 갑오개혁으로 법적으로 폐지되었다.",
+      "tags": [
+        "수능빈출"
+      ],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "gabo-reforms",
+          "note": "갑오개혁으로 신분제가 법적으로 폐지되었다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 공노비",
+          "url": "https://encykorea.aks.ac.kr/Article/E0004253"
+        }
       ]
     },
     {

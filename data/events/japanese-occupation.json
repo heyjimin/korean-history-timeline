@@ -188,6 +188,79 @@
       "people": []
     },
     {
+      "id": "sinheung-school",
+      "title": "경학사와 신흥 강습소 설립",
+      "era": "japanese-occupation",
+      "date": {
+        "start": {
+          "year": 1911,
+          "month": 4
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁",
+        "사회"
+      ],
+      "summary": "이회영·이상룡·이시영 등이 서간도 삼원보에 자치 단체 경학사를 만들고 신흥 강습소를 세웠다. 신흥 강습소는 뒤에 신흥 무관 학교가 되어 독립군 간부를 길러 냈다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "samwonbo",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "cheongsanri-battle",
+          "note": "졸업생이 독립군의 주축이 되었다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 경학사",
+          "url": "https://encykorea.aks.ac.kr/Article/E0002989"
+        },
+        {
+          "name": "한국민족문화대백과사전: 신흥무관학교",
+          "url": "https://encykorea.aks.ac.kr/Article/E0033634"
+        }
+      ]
+    },
+    {
+      "id": "dongnip-uigunbu",
+      "title": "독립 의군부 결성",
+      "era": "japanese-occupation",
+      "date": {
+        "start": {
+          "year": 1912
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁",
+        "정치"
+      ],
+      "summary": "의병장 출신 임병찬이 고종의 밀지를 받아 전라도에서 비밀 결사를 만들었다. 국권 반환 요구서를 보내고 의병 전쟁을 준비했지만 1914년 발각되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "gwangbokhoe",
+          "note": "1910년대 국내 비밀 결사"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 대한독립의군부",
+          "url": "https://encykorea.aks.ac.kr/Article/E0014978"
+        }
+      ]
+    },
+    {
       "id": "gwangbokhoe",
       "title": "대한 광복회 결성",
       "era": "japanese-occupation",
@@ -694,7 +767,12 @@
           "role": "main"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "three-bu"
+        }
+      ],
       "sources": [
         {
           "name": "위키백과: 한국사 연표",
@@ -866,6 +944,45 @@
       "people": []
     },
     {
+      "id": "three-bu",
+      "title": "3부 성립 (참의부·정의부·신민부)",
+      "era": "japanese-occupation",
+      "date": {
+        "start": {
+          "year": 1924
+        },
+        "end": {
+          "year": 1925,
+          "month": 3,
+          "day": 10
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "정치",
+        "전쟁"
+      ],
+      "summary": "자유시 참변 뒤 만주의 독립군이 다시 모여 참의부(1924), 정의부(1924), 신민부(1925)를 세웠다. 동포 사회를 다스리는 자치 정부이자 독립군 조직이었고, 1928~1929년 혁신 의회와 국민부로 재편되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "mitsuya-agreement"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 정의부",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050766"
+        },
+        {
+          "name": "한국민족문화대백과사전: 국민부",
+          "url": "https://encykorea.aks.ac.kr/Article/E0006303"
+        }
+      ]
+    },
+    {
       "id": "peace-preservation-law",
       "title": "치안 유지법 시행",
       "era": "japanese-occupation",
@@ -894,6 +1011,43 @@
         }
       ],
       "people": []
+    },
+    {
+      "id": "mitsuya-agreement",
+      "title": "미쓰야 협정",
+      "era": "japanese-occupation",
+      "date": {
+        "start": {
+          "year": 1925
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "외교",
+        "전쟁"
+      ],
+      "summary": "조선 총독부와 만주 군벌 장쭤린 정부가 만주의 한국인 독립운동가를 붙잡아 넘기기로 약속했다. 만주 독립군의 활동이 크게 위축되어 3부 통합 운동의 배경이 되었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "shenyang",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "korea-china-joint-operations",
+          "note": "만주 사변 뒤에는 중국군과 연합했다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "독립기념관: 월간 독립기념관 2023년 9월호",
+          "url": "https://www.i815.or.kr/upload/kr/magazine/magazine/82/post-907.html"
+        }
+      ]
     },
     {
       "id": "june-10-movement",
@@ -983,6 +1137,48 @@
       ],
       "people": [
         "yi-sangjae"
+      ]
+    },
+    {
+      "id": "literacy-movements",
+      "title": "문자 보급 운동과 브나로드 운동",
+      "era": "japanese-occupation",
+      "date": {
+        "start": {
+          "year": 1929
+        },
+        "end": {
+          "year": 1934
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "사회",
+        "문화"
+      ],
+      "summary": "『조선일보』는 1929년부터 문자 보급 운동을, 『동아일보』는 1931년부터 브나로드 운동을 벌여 학생들이 농촌에서 한글과 셈을 가르쳤다. 일제의 탄압으로 1935년 무렵 중단되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "korean-newspapers-1920"
+        },
+        {
+          "type": "related",
+          "target": "hangeul-unified-spelling"
+        }
+      ],
+      "sources": [
+        {
+          "name": "국가기록원: 기록으로 만나는 대한민국, 문맹퇴치운동",
+          "url": "https://theme.archives.go.kr/next/koreaOfRecord/illiteracy.do"
+        },
+        {
+          "name": "한국민족문화대백과사전: 브나로드운동",
+          "url": "https://encykorea.aks.ac.kr/Article/E0025066"
+        }
       ]
     },
     {
@@ -1271,6 +1467,87 @@
       "people": []
     },
     {
+      "id": "minjok-hyeongmyeongdang",
+      "title": "민족 혁명당 결성",
+      "era": "japanese-occupation",
+      "date": {
+        "start": {
+          "year": 1935,
+          "month": 7,
+          "day": 5
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "중국 난징에서 의열단·한국 독립당 등 다섯 단체가 모여 좌우를 아우르는 통합 정당을 만들었다. 김원봉이 주도했으며 뒤에 조선 의용대를 창설했다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "nanjing",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "korean-volunteer-corps"
+        }
+      ],
+      "people": [
+        "kim-wonbong"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 민족혁명당",
+          "url": "https://encykorea.aks.ac.kr/Article/E0020276"
+        }
+      ]
+    },
+    {
+      "id": "son-kijung-flag",
+      "title": "손기정 우승과 일장기 말소 사건",
+      "era": "japanese-occupation",
+      "date": {
+        "start": {
+          "year": 1936,
+          "month": 8,
+          "day": 9
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "사회",
+        "문화"
+      ],
+      "summary": "손기정이 베를린 올림픽 마라톤에서 우승하자 『동아일보』가 시상식 사진 속 가슴의 일장기를 지워 실었다. 이 일로 동아일보는 무기 정간을 당했다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "berlin",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "korean-newspapers-1920"
+        }
+      ],
+      "people": [
+        "son-kijung"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 일장기 말소사건",
+          "url": "https://encykorea.aks.ac.kr/Article/E0047311"
+        }
+      ]
+    },
+    {
       "id": "assimilation-policy",
       "title": "민족 말살 통치",
       "era": "japanese-occupation",
@@ -1310,6 +1587,44 @@
         }
       ],
       "people": []
+    },
+    {
+      "id": "bocheonbo-battle",
+      "title": "보천보 전투",
+      "era": "japanese-occupation",
+      "date": {
+        "start": {
+          "year": 1937,
+          "month": 6,
+          "day": 4
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁"
+      ],
+      "summary": "동북 항일 연군 소속 부대가 압록강을 건너 함경남도 갑산군 보천보의 경찰 주재소 등을 습격했다. 국내에 크게 보도되었고, 이를 이끈 김일성이 뒤의 북한 지도자와 같은 사람인지는 논란이 있다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "bocheonbo",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "korean-volunteer-army",
+          "note": "중국 관내·만주의 사회주의 계열 무장 투쟁"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 보천보전투",
+          "url": "https://encykorea.aks.ac.kr/Article/E0023553"
+        }
+      ]
     },
     {
       "id": "sino-japanese-war-2",
@@ -1470,6 +1785,55 @@
       "people": [
         "kim-gu",
         "ji-cheongcheon"
+      ]
+    },
+    {
+      "id": "founding-program-1941",
+      "title": "대한민국 건국 강령과 대일 선전 포고",
+      "era": "japanese-occupation",
+      "date": {
+        "start": {
+          "year": 1941,
+          "month": 11
+        },
+        "end": {
+          "year": 1941,
+          "month": 12,
+          "day": 10
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "정치",
+        "외교"
+      ],
+      "summary": "충칭의 대한민국 임시 정부가 조소앙의 삼균주의에 바탕한 건국 강령을 발표하고, 태평양 전쟁이 일어나자 일본에 선전 포고를 했다. 광복 뒤의 국가 모습과 연합국의 일원으로 싸우겠다는 뜻을 밝혔다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "chongqing",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "liberation-army"
+        },
+        {
+          "type": "related",
+          "target": "provisional-government"
+        }
+      ],
+      "people": [
+        "kim-gu"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 대한민국 임시정부",
+          "url": "https://encykorea.aks.ac.kr/Article/E0015017"
+        }
       ]
     },
     {
@@ -2086,6 +2450,53 @@
         {
           "name": "나무위키: 대학수학능력시험/한국사 영역/연표",
           "url": "https://namu.wiki/w/%EB%8C%80%ED%95%99%EC%88%98%ED%95%99%EB%8A%A5%EB%A0%A5%EC%8B%9C%ED%97%98/%ED%95%9C%EA%B5%AD%EC%82%AC%20%EC%98%81%EC%97%AD/%EC%97%B0%ED%91%9C"
+        }
+      ]
+    },
+    {
+      "id": "homeland-advance-plan",
+      "title": "한국광복군의 국내 진공 작전 준비",
+      "era": "japanese-occupation",
+      "date": {
+        "start": {
+          "year": 1945
+        },
+        "end": {
+          "year": 1945,
+          "month": 8,
+          "day": 15
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁"
+      ],
+      "summary": "한국광복군이 미국 전략정보국(OSS)과 함께 대원을 훈련시키며 국내로 들어가는 작전을 준비했다. 첫 훈련을 마친 직후 일본이 항복하면서 실행되지 못했다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "xian",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "liberation-army"
+        },
+        {
+          "type": "followed_by",
+          "target": "liberation"
+        }
+      ],
+      "people": [
+        "kim-gu"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 한국광복군",
+          "url": "https://encykorea.aks.ac.kr/Article/E0005134"
         }
       ]
     }

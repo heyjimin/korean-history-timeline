@@ -25,7 +25,12 @@
           "role": "main"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "gojoseon-king-title"
+        }
+      ],
       "sources": [
         {
           "name": "위키백과: 한국사 연표",
@@ -75,6 +80,112 @@
         }
       ],
       "people": []
+    },
+    {
+      "id": "gojoseon-king-title",
+      "title": "고조선, 왕 칭호 사용",
+      "era": "gojoseon",
+      "date": {
+        "start": {
+          "year": -323
+        },
+        "approximate": true
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "기원전 4세기 후반 무렵 고조선의 지배자가 스스로 왕이라 일컬으며 중국 연과 맞설 만큼 성장했다. 기원전 3세기에는 부왕·준왕이 왕위를 세습하고 상·대부·장군 같은 관직을 두었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "wanggeomseong",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "yeon-invasion"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 부왕",
+          "url": "https://encykorea.aks.ac.kr/Article/E0024480"
+        },
+        {
+          "name": "우리역사넷: 고등학교 국사 (7차) 고조선의 발전",
+          "url": "https://contents.history.go.kr/front/ta/view.do?levelId=ta_h71_0030_0020_0010_0050"
+        }
+      ]
+    },
+    {
+      "id": "beomgeum-8jo",
+      "title": "고조선의 8조법 (범금 8조)",
+      "era": "gojoseon",
+      "date": {
+        "start": {
+          "year": -200
+        },
+        "approximate": true
+      },
+      "importance": "detail",
+      "categories": [
+        "제도",
+        "사회"
+      ],
+      "summary": "『한서』 지리지에 전하는 고조선의 법으로, 살인·상해·도둑질을 벌하는 3개 조항만 남아 있다. 생명과 사유 재산을 중시하고 신분이 나뉜 사회였음을 보여 준다. 만들어진 시기는 분명하지 않아 고조선 후기 무렵에 둔다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "han-commanderies",
+          "note": "한 군현 설치 뒤 법 조항이 60여 개로 늘었다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 팔조법금",
+          "url": "https://encykorea.aks.ac.kr/Article/E0059778"
+        }
+      ]
+    },
+    {
+      "id": "buyeo-founding",
+      "title": "부여의 성장",
+      "era": "gojoseon",
+      "date": {
+        "start": {
+          "year": -200
+        },
+        "approximate": true
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "기원전 2세기 무렵부터 만주 쑹화강 유역의 넓은 평야에서 부여가 성장했다. 왕 아래 마가·우가·저가·구가가 사출도를 다스리는 연맹 왕국이었고, 494년 고구려에 병합되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "part_of",
+          "target": "various-states"
+        },
+        {
+          "type": "related",
+          "target": "goguryeo-founding",
+          "note": "고구려 건국 세력은 부여에서 나왔다고 전한다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 부여",
+          "url": "https://encykorea.aks.ac.kr/Article/E0024368"
+        }
+      ]
     },
     {
       "id": "wiman-joseon",

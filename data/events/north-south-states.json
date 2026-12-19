@@ -112,6 +112,10 @@
         {
           "type": "followed_by",
           "target": "balhae-dengzhou"
+        },
+        {
+          "type": "followed_by",
+          "target": "balhae-mu-accession"
         }
       ],
       "sources": [
@@ -126,6 +130,47 @@
       ],
       "people": [
         "dae-joyeong"
+      ]
+    },
+    {
+      "id": "balhae-mu-accession",
+      "title": "발해 무왕 즉위",
+      "era": "north-south-states",
+      "date": {
+        "start": {
+          "year": 719
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "대조영의 뒤를 이은 무왕이 영토를 크게 넓히고 이듬해부터 '인안'이라는 독자적인 연호를 썼다. 당·신라와 맞서며 일본과 교류했고, 732년에는 당의 등주를 공격했다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "dongmosan",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "balhae-dengzhou"
+        }
+      ],
+      "people": [
+        "balhae-mu"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 무왕",
+          "url": "https://encykorea.aks.ac.kr/Article/E0019179"
+        },
+        {
+          "name": "한국민족문화대백과사전: 인안",
+          "url": "https://encykorea.aks.ac.kr/Article/E0046960"
+        }
       ]
     },
     {
@@ -610,6 +655,10 @@
           "type": "led_to",
           "target": "goryeo-founding",
           "note": "궁예를 몰아내고 왕건이 즉위"
+        },
+        {
+          "type": "followed_by",
+          "target": "taebong"
         }
       ],
       "sources": [
@@ -624,6 +673,44 @@
       ],
       "people": [
         "gungye"
+      ]
+    },
+    {
+      "id": "taebong",
+      "title": "궁예, 국호를 태봉으로 바꿈",
+      "era": "north-south-states",
+      "date": {
+        "start": {
+          "year": 911
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "후고구려를 세운 궁예가 905년 도읍을 철원으로 옮기고 911년 국호를 태봉으로 바꾸었다. 광평성 등 관제를 정비했지만 미륵불을 자처하며 폭정을 펴다 918년 신하들에게 쫓겨났다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "cheorwon",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "goryeo-founding",
+          "note": "왕건이 궁예를 몰아내고 고려를 세웠다"
+        }
+      ],
+      "people": [
+        "gungye"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 태봉",
+          "url": "https://encykorea.aks.ac.kr/Article/E0058942"
+        }
       ]
     },
     {

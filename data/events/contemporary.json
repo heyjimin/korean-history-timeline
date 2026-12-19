@@ -230,6 +230,52 @@
       "people": []
     },
     {
+      "id": "north-land-reform",
+      "title": "북한의 토지 개혁",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 1946,
+          "month": 3,
+          "day": 5
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "경제",
+        "정치"
+      ],
+      "summary": "북조선 임시 인민 위원회가 지주의 땅을 대가 없이 거두어 농민에게 나누어 주었다. 몇 달 만에 마무리되며 북한 정권의 기반이 되었고, 유상 매수·유상 분배였던 남한의 농지 개혁과 대비된다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "pyongyang-city",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "land-reform",
+          "note": "남한의 농지 개혁과 대비"
+        },
+        {
+          "type": "followed_by",
+          "target": "dprk-founding"
+        }
+      ],
+      "people": [
+        "kim-ilsung"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 토지개혁",
+          "url": "https://encykorea.aks.ac.kr/Contents/Item/E0059210"
+        }
+      ]
+    },
+    {
       "id": "jeongeup-speech",
       "title": "이승만의 정읍 발언",
       "era": "contemporary",
@@ -414,7 +460,12 @@
           "role": "main"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "kim-gu-assassination"
+        }
+      ],
       "sources": [
         {
           "name": "위키백과: 한국사 연표",
@@ -728,6 +779,78 @@
       ]
     },
     {
+      "id": "kim-gu-assassination",
+      "title": "김구 피살",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 1949,
+          "month": 6,
+          "day": 26
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "남북 협상을 이끌며 통일 정부 수립을 주장하던 김구가 경교장에서 현역 육군 소위 안두희에게 피살되었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "seoul",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "south-north-negotiation"
+        }
+      ],
+      "people": [
+        "kim-gu"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 김구 암살사건",
+          "url": "https://encykorea.aks.ac.kr/Article/E0075782"
+        }
+      ]
+    },
+    {
+      "id": "acheson-line",
+      "title": "애치슨 선언",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 1950,
+          "month": 1,
+          "day": 12
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "외교"
+      ],
+      "summary": "미국 국무 장관 애치슨이 미국의 태평양 방위선을 알류샨 열도·일본·오키나와·필리핀으로 밝히면서 한국과 타이완을 빼놓았다. 북한의 남침 결정에 영향을 주었다는 평가가 있다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "korean-war"
+        }
+      ],
+      "sources": [
+        {
+          "name": "미국 국무부 역사실: FRUS 1950 Vol. VI, Document 135",
+          "url": "https://history.state.gov/historicaldocuments/frus1950v06/d135"
+        }
+      ]
+    },
+    {
       "id": "korean-war",
       "title": "6·25 전쟁",
       "era": "contemporary",
@@ -954,6 +1077,52 @@
         }
       ],
       "people": []
+    },
+    {
+      "id": "armistice-talks",
+      "title": "정전 회담 시작",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 1951,
+          "month": 7,
+          "day": 10
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "외교",
+        "전쟁"
+      ],
+      "summary": "전선이 38도선 부근에서 굳어지자 유엔군과 공산군이 개성에서 정전 회담을 시작했다. 군사 분계선과 포로 송환 문제로 2년 넘게 이어지는 동안에도 고지 쟁탈전이 계속되었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "gaeseong",
+          "role": "main"
+        },
+        {
+          "place": "panmunjom",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "part_of",
+          "target": "korean-war"
+        },
+        {
+          "type": "followed_by",
+          "target": "armistice"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 한국전쟁",
+          "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+        }
+      ]
     },
     {
       "id": "armistice",
@@ -1424,6 +1593,45 @@
       ]
     },
     {
+      "id": "jan-21-pueblo",
+      "title": "1·21 사태와 푸에블로호 사건",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 1968,
+          "month": 1,
+          "day": 21
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁",
+        "외교"
+      ],
+      "summary": "북한 무장 공비가 청와대를 습격하려다 저지되었고, 이틀 뒤 북한이 미국 정보함 푸에블로호를 붙잡았다. 남북 긴장이 높아지며 향토 예비군이 창설되었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "seoul",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "july-4-joint-statement",
+          "note": "긴장 뒤의 남북 대화"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 1·21사태",
+          "url": "https://encykorea.aks.ac.kr/Article/E0047307"
+        }
+      ]
+    },
+    {
       "id": "saemaeul-movement",
       "title": "새마을 운동 시작",
       "era": "contemporary",
@@ -1624,6 +1832,44 @@
       ],
       "people": [
         "park-chunghee"
+      ]
+    },
+    {
+      "id": "yh-incident",
+      "title": "YH 무역 사건",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 1979,
+          "month": 8,
+          "day": 9
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "사회",
+        "정치"
+      ],
+      "summary": "폐업에 맞서 신민당사에서 농성하던 YH 무역 여성 노동자들을 경찰이 강제 해산하는 과정에서 노동자 김경숙이 숨졌다. 이후 김영삼 신민당 총재 제명으로 이어지며 부·마 민주 항쟁의 배경이 되었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "seoul",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "led_to",
+          "target": "bu-ma-uprising"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: YH무역여공사건",
+          "url": "https://encykorea.aks.ac.kr/Article/E0038945"
+        }
       ]
     },
     {
@@ -2015,6 +2261,44 @@
       ]
     },
     {
+      "id": "geneva-agreed-framework",
+      "title": "북·미 제네바 기본 합의",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 1994,
+          "month": 10,
+          "day": 21
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "외교"
+      ],
+      "summary": "북한이 핵 개발을 동결하는 대신 미국이 경수로 건설과 중유 공급을 약속했다. 1차 북핵 위기를 일단 수습했으나 2002년 새 핵 의혹으로 무너졌다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "geneva",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "basic-agreement",
+          "note": "한반도 비핵화 논의"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 북미제네바 기본합의서",
+          "url": "https://encykorea.aks.ac.kr/Article/E0024666"
+        }
+      ]
+    },
+    {
       "id": "local-autonomy",
       "title": "지방 자치제 전면 실시",
       "era": "contemporary",
@@ -2117,6 +2401,45 @@
       "people": [
         "kim-youngsam",
         "kim-daejung"
+      ]
+    },
+    {
+      "id": "power-transfer-1997",
+      "title": "첫 선거에 의한 여야 정권 교체",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 1997,
+          "month": 12,
+          "day": 18
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "외환 위기 속에 치러진 제15대 대통령 선거에서 야당 후보 김대중이 당선되었다. 선거로 여당에서 야당으로 정권이 넘어간 첫 사례다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "imf-crisis"
+        },
+        {
+          "type": "followed_by",
+          "target": "june-15-declaration"
+        }
+      ],
+      "people": [
+        "kim-daejung"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 디제이피연합",
+          "url": "https://encykorea.aks.ac.kr/Article/E0078603"
+        }
       ]
     },
     {
@@ -2297,6 +2620,48 @@
       ]
     },
     {
+      "id": "korus-fta",
+      "title": "한·미 자유 무역 협정(FTA) 체결",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 2007,
+          "month": 6,
+          "day": 30
+        },
+        "end": {
+          "year": 2012,
+          "month": 3,
+          "day": 15
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "경제",
+        "외교"
+      ],
+      "summary": "한국과 미국이 관세를 없애고 시장을 여는 자유 무역 협정에 서명했고, 재협상을 거쳐 2012년 발효되었다. 찬반 논란 속에 개방형 통상 정책의 상징이 되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "oecd",
+          "note": "개방 경제로의 흐름"
+        }
+      ],
+      "people": [
+        "roh-moohyun"
+      ],
+      "sources": [
+        {
+          "name": "산업통상자원부 FTA 포털: 한·미 FTA 추진 경과",
+          "url": "https://fta.motir.go.kr/ftamain/kfta/lov5/us/1/2/"
+        }
+      ]
+    },
+    {
       "id": "oct-4-declaration",
       "title": "10·4 남북 정상 선언",
       "era": "contemporary",
@@ -2320,7 +2685,12 @@
           "role": "main"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "inter-korean-summits-2018"
+        }
+      ],
       "sources": [
         {
           "name": "위키백과: 한국사 연표",
@@ -2734,6 +3104,236 @@
         {
           "name": "나무위키: 대학수학능력시험/한국사 영역/연표",
           "url": "https://namu.wiki/w/%EB%8C%80%ED%95%99%EC%88%98%ED%95%99%EB%8A%A5%EB%A0%A5%EC%8B%9C%ED%97%98/%ED%95%9C%EA%B5%AD%EC%82%AC%20%EC%98%81%EC%97%AD/%EC%97%B0%ED%91%9C"
+        }
+      ]
+    },
+    {
+      "id": "cheonan-yeonpyeong",
+      "title": "천안함 피격과 연평도 포격",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 2010,
+          "month": 3,
+          "day": 26
+        },
+        "end": {
+          "year": 2010,
+          "month": 11,
+          "day": 23
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁"
+      ],
+      "summary": "3월 백령도 앞바다에서 해군 초계함 천안함이 침몰해 장병 46명이 숨졌고, 11월에는 북한이 연평도에 포격을 가했다. 남북 관계가 크게 얼어붙었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "baengnyeongdo",
+          "role": "main"
+        },
+        {
+          "place": "yeonpyeongdo",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "kaesong-complex",
+          "note": "남북 관계 경색"
+        }
+      ],
+      "sources": [
+        {
+          "name": "정책브리핑: 천안함 사건발생 시간대별 상황",
+          "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148692095"
+        }
+      ]
+    },
+    {
+      "id": "impeachment-2017",
+      "title": "촛불 집회와 대통령 탄핵",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 2016,
+          "month": 10,
+          "day": 29
+        },
+        "end": {
+          "year": 2017,
+          "month": 3,
+          "day": 10
+        },
+        "calendar": "solar"
+      },
+      "importance": "core",
+      "categories": [
+        "정치",
+        "사회"
+      ],
+      "summary": "국정 농단 의혹이 드러나자 2016년 10월부터 전국에서 대규모 촛불 집회가 열렸고, 12월 국회가 박근혜 대통령 탄핵 소추안을 가결했다. 2017년 3월 10일 헌법재판소가 재판관 전원 일치로 파면을 결정해 헌정 사상 첫 대통령 파면이 되었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "seoul",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "june-democratic-struggle",
+          "note": "시민의 민주주의 참여"
+        }
+      ],
+      "people": [
+        "park-geunhye"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 박근혜 대통령 탄핵사건",
+          "url": "https://encykorea.aks.ac.kr/Article/E0080714"
+        }
+      ]
+    },
+    {
+      "id": "inter-korean-summits-2018",
+      "title": "남북 정상 회담 (판문점 선언·평양 공동 선언)",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 2018,
+          "month": 4,
+          "day": 27
+        },
+        "end": {
+          "year": 2018,
+          "month": 9,
+          "day": 19
+        },
+        "calendar": "solar"
+      },
+      "importance": "core",
+      "categories": [
+        "외교",
+        "정치"
+      ],
+      "summary": "문재인 대통령과 김정은 국무 위원장이 4월 판문점에서 만나 한반도 비핵화와 평화 체제를 약속한 판문점 선언을 발표했다. 9월 평양 회담에서는 평양 공동 선언과 함께 군사 분야 합의서를 채택했다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "panmunjom",
+          "role": "main"
+        },
+        {
+          "place": "pyongyang-city",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "us-dprk-summit-2018"
+        }
+      ],
+      "people": [
+        "moon-jaein",
+        "kim-jongun"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 판문점 선언",
+          "url": "https://encykorea.aks.ac.kr/Article/E0080601"
+        },
+        {
+          "name": "한국민족문화대백과사전: 평양공동선언",
+          "url": "https://encykorea.aks.ac.kr/Article/E0078892"
+        }
+      ]
+    },
+    {
+      "id": "us-dprk-summit-2018",
+      "title": "첫 북·미 정상 회담",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 2018,
+          "month": 6,
+          "day": 12
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "외교"
+      ],
+      "summary": "트럼프 미국 대통령과 김정은 국무 위원장이 싱가포르에서 처음 만나 새로운 관계 수립과 한반도 비핵화 등 4개 항의 공동 성명을 발표했다. 2019년 하노이 회담이 결렬되며 후속 협상은 멈추었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "singapore",
+          "role": "main"
+        }
+      ],
+      "relations": [],
+      "people": [
+        "kim-jongun"
+      ],
+      "sources": [
+        {
+          "name": "정책브리핑: 북미 정상회담",
+          "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148851510"
+        }
+      ]
+    },
+    {
+      "id": "martial-law-2024",
+      "title": "12·3 비상계엄과 대통령 파면",
+      "era": "contemporary",
+      "date": {
+        "start": {
+          "year": 2024,
+          "month": 12,
+          "day": 3
+        },
+        "end": {
+          "year": 2025,
+          "month": 4,
+          "day": 4
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "2024년 12월 3일 밤 윤석열 대통령이 비상계엄을 선포했고, 국회가 이튿날 새벽 해제를 요구하는 결의안을 가결해 계엄이 풀렸다. 12월 14일 국회가 탄핵 소추안을 가결했고, 2025년 4월 4일 헌법재판소가 재판관 전원 일치로 파면을 결정했다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "seoul",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "impeachment-2017",
+          "note": "헌정 사상 두 번째 대통령 파면"
+        }
+      ],
+      "people": [
+        "yoon-sukyeol"
+      ],
+      "sources": [
+        {
+          "name": "국가법령정보센터: 헌재 2024헌나8",
+          "url": "https://www.law.go.kr/%ED%97%8C%EC%9E%AC%EA%B2%B0%EC%A0%95%EB%A1%80/(2024%ED%97%8C%EB%82%988)"
         }
       ]
     }

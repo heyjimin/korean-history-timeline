@@ -623,7 +623,12 @@
           "role": "main"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "bobingsa"
+        }
+      ],
       "sources": [
         {
           "name": "위키백과: 한국사 연표",
@@ -760,6 +765,86 @@
       "people": []
     },
     {
+      "id": "taegukgi",
+      "title": "태극기, 국기로 제정",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1883,
+          "month": 1,
+          "day": 27
+        },
+        "calendar": "lunar"
+      },
+      "importance": "detail",
+      "categories": [
+        "정치",
+        "문화"
+      ],
+      "summary": "1882년 수신사 박영효가 일본으로 가는 길에 태극 4괘 도안의 기를 처음 썼고, 이듬해 조선 정부가 이를 국기로 정해 널리 알렸다. 근대 국가로서의 상징을 갖추려는 노력이었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "gaehwa-policy"
+        }
+      ],
+      "people": [
+        "bak-yeonghyo"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 태극기",
+          "url": "https://encykorea.aks.ac.kr/Article/E0058892"
+        }
+      ]
+    },
+    {
+      "id": "bobingsa",
+      "title": "보빙사 파견",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1883,
+          "month": 6,
+          "day": 13
+        },
+        "calendar": "lunar"
+      },
+      "importance": "detail",
+      "categories": [
+        "외교"
+      ],
+      "summary": "조·미 수호 통상 조약 체결 뒤 민영익·홍영식·유길준 등이 미국에 간 첫 사절단이다. 미국의 근대 시설을 둘러보고 돌아와 우정총국 설치 등 개화 정책에 영향을 주었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "incheon",
+          "role": "main"
+        },
+        {
+          "place": "washington",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "gaehwa-policy"
+        }
+      ],
+      "people": [
+        "yu-giljun"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 보빙사",
+          "url": "https://encykorea.aks.ac.kr/Article/E0023371"
+        }
+      ]
+    },
+    {
       "id": "gapsin-coup",
       "title": "갑신정변",
       "era": "modern-era",
@@ -880,6 +965,87 @@
       ],
       "people": [
         "yu-giljun"
+      ]
+    },
+    {
+      "id": "paichai-ewha",
+      "title": "배재 학당·이화 학당 설립",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1885,
+          "month": 8,
+          "day": 3
+        },
+        "end": {
+          "year": 1886,
+          "month": 5,
+          "day": 31
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "문화",
+        "사회"
+      ],
+      "summary": "미국 선교사 아펜젤러가 배재 학당을, 스크랜턴 부인이 이화 학당을 세웠다. 선교사가 세운 근대 학교로 신학문을 가르쳤고, 이화 학당은 우리나라 근대 여성 교육의 출발이다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "seoul",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "yugyeong-gongwon",
+          "note": "근대 교육의 시작"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 배재학당",
+          "url": "https://encykorea.aks.ac.kr/Article/E0021918"
+        },
+        {
+          "name": "한국민족문화대백과사전: 이화학당",
+          "url": "https://encykorea.aks.ac.kr/Article/E0046618"
+        }
+      ]
+    },
+    {
+      "id": "korea-france-treaty",
+      "title": "조·프 수호 통상 조약",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1886,
+          "month": 5,
+          "day": 3
+        },
+        "calendar": "lunar"
+      },
+      "importance": "detail",
+      "categories": [
+        "외교"
+      ],
+      "summary": "병인양요 이후 대립하던 프랑스와 수교했다. 조약 문구에 '교회(敎誨)'를 넣어 선교사가 활동할 길이 열렸고, 이후 천주교 선교가 사실상 허용되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "byeongin-yangyo",
+          "note": "병인양요 이후 20년 만의 수교"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 조불수호조약",
+          "url": "https://encykorea.aks.ac.kr/Article/E0051837"
+        }
       ]
     },
     {
@@ -1288,6 +1454,42 @@
       ],
       "people": [
         "gojong"
+      ]
+    },
+    {
+      "id": "education-rescript",
+      "title": "교육 입국 조서 반포",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1895,
+          "month": 2,
+          "day": 2
+        },
+        "calendar": "lunar"
+      },
+      "importance": "detail",
+      "categories": [
+        "문화",
+        "제도"
+      ],
+      "summary": "고종이 교육을 나라를 세우는 근본으로 삼겠다는 조서를 내렸다. 이에 따라 한성 사범 학교와 소학교 관제가 마련되며 근대 교육 제도가 시작되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "part_of",
+          "target": "gabo-reforms"
+        }
+      ],
+      "people": [
+        "gojong"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 교육조서",
+          "url": "https://encykorea.aks.ac.kr/Article/E0005550"
+        }
       ]
     },
     {
@@ -1720,6 +1922,50 @@
       "people": []
     },
     {
+      "id": "imperial-decree-41",
+      "title": "대한 제국 칙령 제41호",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1900,
+          "month": 10,
+          "day": 25
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "정치",
+        "제도"
+      ],
+      "summary": "대한 제국이 울릉도를 울도군으로 승격하고 군수가 울릉 전도와 죽도·석도(독도)를 관할하게 했다. 일본의 독도 편입(1905)보다 앞서 독도를 우리 영토로 다스렸음을 보여 주는 근거다.",
+      "tags": [
+        "수능빈출"
+      ],
+      "locations": [
+        {
+          "place": "ulleungdo",
+          "role": "main"
+        },
+        {
+          "place": "dokdo",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "dokdo-annexation"
+        }
+      ],
+      "sources": [
+        {
+          "name": "정책브리핑: 대한제국 칙령 제41호",
+          "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148843944"
+        }
+      ]
+    },
+    {
       "id": "russo-japanese-war",
       "title": "러·일 전쟁",
       "era": "modern-era",
@@ -1795,7 +2041,13 @@
           "role": "main"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "led_to",
+          "target": "currency-reform",
+          "note": "고문 정치로 메가타가 재정 고문이 되었다"
+        }
+      ],
       "sources": [
         {
           "name": "위키백과: 한국사 연표",
@@ -1850,6 +2102,92 @@
         }
       ],
       "people": []
+    },
+    {
+      "id": "currency-reform",
+      "title": "화폐 정리 사업",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1905,
+          "month": 7,
+          "day": 1
+        },
+        "calendar": "solar"
+      },
+      "importance": "core",
+      "categories": [
+        "경제"
+      ],
+      "summary": "재정 고문 메가타의 주도로 백동화 등 대한 제국의 화폐를 일본 제일 은행권으로 바꾸게 했다. 질 나쁜 백동화는 제값을 받지 못해 한국 상인과 은행이 큰 타격을 입었고, 화폐 주도권이 일본으로 넘어갔다.",
+      "tags": [
+        "수능빈출"
+      ],
+      "locations": [
+        {
+          "place": "seoul",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "national-debt-redemption",
+          "note": "일본의 경제 침탈"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 화폐정리사업",
+          "url": "https://encykorea.aks.ac.kr/Article/E0064926"
+        }
+      ]
+    },
+    {
+      "id": "katsura-taft",
+      "title": "가쓰라·태프트 밀약과 열강의 일본 지지",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1905,
+          "month": 7,
+          "day": 29
+        },
+        "end": {
+          "year": 1905,
+          "month": 9,
+          "day": 5
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "외교"
+      ],
+      "summary": "미국은 가쓰라·태프트 밀약(7월)으로, 영국은 제2차 영·일 동맹(8월)으로, 러시아는 포츠머스 조약(9월)으로 일본의 한국 지배를 인정했다. 열강의 묵인 아래 일본은 곧 을사늑약을 강요했다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "tokyo",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "led_to",
+          "target": "eulsa-treaty"
+        },
+        {
+          "type": "related",
+          "target": "russo-japanese-war"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 가쓰라-태프트 협약",
+          "url": "https://encykorea.aks.ac.kr/Article/E0066158"
+        }
+      ]
     },
     {
       "id": "eulsa-treaty",
@@ -1907,6 +2245,51 @@
         "jang-jiyeon",
         "ito-hirobumi",
         "yi-wanyong"
+      ]
+    },
+    {
+      "id": "siilya-bangseong",
+      "title": "장지연, 「시일야방성대곡」",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1905,
+          "month": 11,
+          "day": 20
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "사회",
+        "문화"
+      ],
+      "summary": "을사늑약 체결 소식에 장지연이 『황성신문』에 '오늘 목 놓아 통곡하노라'라는 논설을 실어 조약의 부당함을 알렸다. 신문은 정간되었고 장지연은 투옥되었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "seoul",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "eulsa-treaty"
+        },
+        {
+          "type": "related",
+          "target": "hwangseong-sinmun"
+        }
+      ],
+      "people": [
+        "jang-jiyeon"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 시일야방성대곡",
+          "url": "https://encykorea.aks.ac.kr/Article/E0032443"
+        }
       ]
     },
     {
@@ -2203,7 +2586,12 @@
           "role": "main"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "namhan-daetobeol"
+        }
+      ],
       "sources": [
         {
           "name": "위키백과: 한국사 연표",
@@ -2215,6 +2603,77 @@
         }
       ],
       "people": []
+    },
+    {
+      "id": "daejonggyo",
+      "title": "나철, 대종교 창시",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1909,
+          "month": 1,
+          "day": 15
+        },
+        "calendar": "lunar"
+      },
+      "importance": "detail",
+      "categories": [
+        "문화"
+      ],
+      "summary": "나철이 단군을 섬기는 단군교를 다시 일으켜 세웠고 이듬해 대종교로 이름을 바꾸었다. 민족 의식을 높였고 만주의 무장 독립운동 단체 상당수가 대종교와 이어져 있었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "cheongsanri-battle",
+          "note": "대종교 계열의 북로 군정서가 활약했다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 대종교",
+          "url": "https://encykorea.aks.ac.kr/Article/E0014791"
+        }
+      ]
+    },
+    {
+      "id": "namhan-daetobeol",
+      "title": "남한 대토벌 작전",
+      "era": "modern-era",
+      "date": {
+        "start": {
+          "year": 1909,
+          "month": 9,
+          "day": 1
+        },
+        "end": {
+          "year": 1909,
+          "month": 10,
+          "day": 30
+        },
+        "calendar": "solar"
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁"
+      ],
+      "summary": "일본군이 호남 지역 의병을 뿌리 뽑으려 대규모 토벌 작전을 벌였다. 많은 의병장이 죽거나 붙잡혔고, 살아남은 의병은 만주와 연해주로 옮겨 가 독립군이 되었다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "jeongmi-uibyeong",
+          "note": "후기 의병 운동의 끝"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 남한 대토벌 작전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0066314"
+        }
+      ]
     },
     {
       "id": "gando-convention",

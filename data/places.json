@@ -1391,5 +1391,203 @@
     ],
     "precision": "region",
     "modernRegion": "경상북도 포항시"
+  },
+  {
+    "id": "cheorwon",
+    "name": "철원 (태봉 도성)",
+    "historicalNames": [
+      "철원"
+    ],
+    "coords": [
+      38.32,
+      127.21
+    ],
+    "precision": "approx",
+    "modernRegion": "강원특별자치도 철원군 (비무장지대 안 태봉 도성 터)"
+  },
+  {
+    "id": "baengnyeonsa",
+    "name": "강진 백련사 (만덕산)",
+    "historicalNames": [
+      "만덕사"
+    ],
+    "coords": [
+      34.6283,
+      126.7818
+    ],
+    "precision": "approx",
+    "modernRegion": "전라남도 강진군 도암면"
+  },
+  {
+    "id": "hwaju",
+    "name": "화주 (쌍성)",
+    "historicalNames": [
+      "화주",
+      "영흥"
+    ],
+    "coords": [
+      39.55,
+      127.27
+    ],
+    "precision": "approx",
+    "modernRegion": "함경남도 금야군 (옛 영흥)"
+  },
+  {
+    "id": "dadu",
+    "name": "연경 (원의 대도)",
+    "historicalNames": [
+      "대도",
+      "연경"
+    ],
+    "coords": [
+      39.9,
+      116.4
+    ],
+    "precision": "region",
+    "modernRegion": "중국 베이징"
+  },
+  {
+    "id": "hongsan",
+    "name": "홍산",
+    "historicalNames": [
+      "홍산현"
+    ],
+    "coords": [
+      36.21,
+      126.78
+    ],
+    "precision": "approx",
+    "modernRegion": "충청남도 부여군 홍산면"
+  },
+  {
+    "id": "washington",
+    "name": "워싱턴",
+    "historicalNames": [],
+    "coords": [
+      38.9,
+      -77.04
+    ],
+    "precision": "region",
+    "modernRegion": "미국 워싱턴 D.C."
+  },
+  {
+    "id": "samwonbo",
+    "name": "삼원보 (류허현)",
+    "historicalNames": [
+      "삼원포"
+    ],
+    "coords": [
+      42.28,
+      125.74
+    ],
+    "precision": "region",
+    "modernRegion": "중국 지린성 류허현"
+  },
+  {
+    "id": "shenyang",
+    "name": "펑톈 (선양)",
+    "historicalNames": [
+      "봉천"
+    ],
+    "coords": [
+      41.8,
+      123.43
+    ],
+    "precision": "region",
+    "modernRegion": "중국 랴오닝성 선양"
+  },
+  {
+    "id": "nanjing",
+    "name": "난징",
+    "historicalNames": [
+      "남경"
+    ],
+    "coords": [
+      32.06,
+      118.8
+    ],
+    "precision": "region",
+    "modernRegion": "중국 장쑤성 난징"
+  },
+  {
+    "id": "berlin",
+    "name": "베를린 (올림픽 경기장)",
+    "historicalNames": [],
+    "coords": [
+      52.5146,
+      13.2395
+    ],
+    "precision": "approx",
+    "modernRegion": "독일 베를린"
+  },
+  {
+    "id": "bocheonbo",
+    "name": "보천보",
+    "historicalNames": [
+      "보전리"
+    ],
+    "coords": [
+      41.15,
+      128.37
+    ],
+    "precision": "approx",
+    "modernRegion": "북한 양강도 보천군"
+  },
+  {
+    "id": "xian",
+    "name": "시안",
+    "historicalNames": [
+      "서안"
+    ],
+    "coords": [
+      34.34,
+      108.94
+    ],
+    "precision": "region",
+    "modernRegion": "중국 산시성 시안"
+  },
+  {
+    "id": "geneva",
+    "name": "제네바",
+    "historicalNames": [],
+    "coords": [
+      46.2,
+      6.14
+    ],
+    "precision": "region",
+    "modernRegion": "스위스 제네바"
+  },
+  {
+    "id": "baengnyeongdo",
+    "name": "백령도 앞바다",
+    "historicalNames": [],
+    "coords": [
+      37.93,
+      124.6
+    ],
+    "precision": "approx",
+    "modernRegion": "인천광역시 옹진군 백령도 남서쪽 해역"
+  },
+  {
+    "id": "yeonpyeongdo",
+    "name": "연평도",
+    "historicalNames": [],
+    "coords": [
+      37.666,
+      125.7
+    ],
+    "precision": "approx",
+    "modernRegion": "인천광역시 옹진군 연평면"
+  },
+  {
+    "id": "singapore",
+    "name": "싱가포르 (센토사섬)",
+    "historicalNames": [],
+    "coords": [
+      1.249,
+      103.826
+    ],
+    "precision": "approx",
+    "modernRegion": "싱가포르 센토사섬"
   }
 ]

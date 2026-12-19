@@ -233,7 +233,12 @@
           "role": "main"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "five-do-yanggye"
+        }
+      ],
       "sources": [
         {
           "name": "위키백과: 한국사 연표",
@@ -337,6 +342,40 @@
       ]
     },
     {
+      "id": "gangjo-coup",
+      "title": "강조의 정변",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1009
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "서북면 도순검사 강조가 군사를 이끌고 개경에 들어와 목종을 폐위하고 현종을 세웠다. 거란은 이를 구실로 이듬해 고려에 두 번째로 쳐들어왔다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "gaeseong",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "led_to",
+          "target": "khitan-2"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 강조의 정변",
+          "url": "https://encykorea.aks.ac.kr/Article/E0001385"
+        }
+      ]
+    },
+    {
       "id": "khitan-2",
       "title": "거란 2차 침입",
       "era": "goryeo",
@@ -382,6 +421,37 @@
         }
       ],
       "people": []
+    },
+    {
+      "id": "five-do-yanggye",
+      "title": "현종의 지방 제도 정비 (4도호부 8목)",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1018,
+          "month": 2
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "제도"
+      ],
+      "summary": "거란의 침입을 겪은 현종이 지방을 4도호부와 8목 중심으로 다시 나누었다. 일반 행정 구역인 5도와 군사 구역인 양계로 이루어진 고려의 지방 제도가 이 무렵부터 자리 잡아 갔다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "seongjong-reforms",
+          "note": "성종 때 12목 설치에 이은 지방 제도 정비"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 지방행정제도",
+          "url": "https://encykorea.aks.ac.kr/Article/E0054208"
+        }
+      ]
     },
     {
       "id": "gwiju-battle",
@@ -457,6 +527,37 @@
         }
       ],
       "people": []
+    },
+    {
+      "id": "gyeongjeong-jeonsigwa",
+      "title": "경정 전시과",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1076
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "경제",
+        "제도"
+      ],
+      "summary": "문종 때 전시과를 마지막으로 고쳐 현직 관리에게만 관등에 따라 토지를 나누어 주게 했다. 무반의 대우도 나아졌지만, 이후 토지가 모자라면서 전시과는 점차 무너졌다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "gwajeonbeop",
+          "note": "전시과가 무너진 뒤 과전법으로 바뀌었다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 전시과",
+          "url": "https://encykorea.aks.ac.kr/Article/E0049507"
+        }
+      ]
     },
     {
       "id": "byeolmuban",
@@ -820,6 +921,41 @@
       ]
     },
     {
+      "id": "baengnyeon-gyeolsa",
+      "title": "요세, 백련 결사",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1216
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "문화"
+      ],
+      "summary": "천태종 승려 요세가 강진 만덕산에서 백련 결사를 열고 참회와 염불을 강조했다. 지눌의 수선사 결사와 함께 무신 집권기 불교를 바로 세우려 한 신앙 운동이다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "baengnyeonsa",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "jeonghye-gyeolsa",
+          "note": "무신 집권기 불교 결사 운동"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 백련사결사",
+          "url": "https://encykorea.aks.ac.kr/Article/E0070731"
+        }
+      ]
+    },
+    {
       "id": "sangjeong-gogeum",
       "title": "『상정고금예문』 금속 활자 인쇄",
       "era": "goryeo",
@@ -1026,6 +1162,84 @@
       "people": []
     },
     {
+      "id": "ssangseong-1258",
+      "title": "쌍성총관부 설치",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1258
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "외교",
+        "정치"
+      ],
+      "summary": "조휘와 탁청이 지방관을 죽이고 몽골에 항복하자 몽골이 화주(영흥)에 쌍성총관부를 두어 철령 이북 땅을 직접 다스렸다. 1356년 공민왕이 무력으로 되찾았다.",
+      "tags": [
+        "수능빈출"
+      ],
+      "locations": [
+        {
+          "place": "hwaju",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "part_of",
+          "target": "mongol-invasions"
+        },
+        {
+          "type": "related",
+          "target": "gongmin-reforms",
+          "note": "1356년 공민왕이 수복했다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 쌍성총관부",
+          "url": "https://encykorea.aks.ac.kr/Article/E0034141"
+        }
+      ]
+    },
+    {
+      "id": "choe-regime-fall",
+      "title": "최씨 무신 정권의 몰락",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1258,
+          "month": 3
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "정치"
+      ],
+      "summary": "김준과 유경 등이 최씨 정권의 마지막 집권자 최의를 죽여 4대 60여 년에 걸친 최씨 정권이 끝났다. 이후 무신 정권은 1270년까지 이어졌고 고려는 몽골과 강화를 맺었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "ganghwa",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "gaegyeong-return",
+          "note": "무신 정권이 끝나고 개경으로 돌아왔다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 최의",
+          "url": "https://encykorea.aks.ac.kr/Article/E0057570"
+        }
+      ]
+    },
+    {
       "id": "gaegyeong-return",
       "title": "개경 환도",
       "era": "goryeo",
@@ -1202,6 +1416,71 @@
       ]
     },
     {
+      "id": "anhyang-neo-confucianism",
+      "title": "안향, 성리학 소개",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1290
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "문화"
+      ],
+      "summary": "원에 갔던 안향이 주자의 책을 베껴 와 고려에 성리학을 소개했다. 성리학은 이후 신진 사대부의 사상적 바탕이 되어 고려 말 개혁과 조선 건국으로 이어졌다.",
+      "tags": [],
+      "locations": [],
+      "relations": [
+        {
+          "type": "related",
+          "target": "mangwondang",
+          "note": "원과의 교류를 통한 성리학 수용"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 안향",
+          "url": "https://encykorea.aks.ac.kr/Article/E0035093"
+        }
+      ]
+    },
+    {
+      "id": "mangwondang",
+      "title": "충선왕, 만권당 설치",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1314
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "문화",
+        "외교"
+      ],
+      "summary": "왕위에서 물러난 충선왕이 원의 수도 연경에 만권당을 세웠다. 이제현 등 고려 학자와 원의 학자가 이곳에서 교류하며 성리학 수용이 활발해졌다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "dadu",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "part_of",
+          "target": "yuan-interference"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 만권당",
+          "url": "https://encykorea.aks.ac.kr/Article/E0017544"
+        }
+      ]
+    },
+    {
       "id": "gongmin-reforms",
       "title": "공민왕의 반원 개혁",
       "era": "goryeo",
@@ -1269,7 +1548,12 @@
           "role": "main"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "red-turbans-2"
+        }
+      ],
       "sources": [
         {
           "name": "위키백과: 한국사 연표",
@@ -1283,6 +1567,51 @@
       "people": [
         "gongmin",
         "choe-yeong"
+      ]
+    },
+    {
+      "id": "red-turbans-2",
+      "title": "홍건적의 2차 침입과 개경 함락",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1361,
+          "month": 11
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁"
+      ],
+      "summary": "홍건적 10여 만 명이 다시 쳐들어와 개경을 함락하자 공민왕은 복주(안동)까지 피란했다. 이듬해 정세운·최영·이성계 등이 개경을 되찾았지만 공민왕의 개혁은 큰 타격을 입었다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "gaeseong",
+          "role": "main"
+        },
+        {
+          "place": "gochang-andong",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "gongmin-reforms",
+          "note": "개혁 추진에 큰 타격"
+        }
+      ],
+      "people": [
+        "gongmin",
+        "choe-yeong",
+        "yi-seonggye"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 복주천도",
+          "url": "https://encykorea.aks.ac.kr/Article/E0071053"
+        }
       ]
     },
     {
@@ -1321,6 +1650,44 @@
       "people": [
         "gongmin",
         "sindon"
+      ]
+    },
+    {
+      "id": "hongsan-battle",
+      "title": "최영, 홍산 대첩",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1376,
+          "month": 7
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁"
+      ],
+      "summary": "최영이 지금의 부여 홍산에서 왜구를 크게 무찔렀다. 이 싸움으로 최영의 이름이 높아졌고, 이후 진포·황산에서도 왜구를 물리쳤다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "hongsan",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "followed_by",
+          "target": "jinpo-battle"
+        }
+      ],
+      "people": [
+        "choe-yeong"
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 홍산대첩",
+          "url": "https://encykorea.aks.ac.kr/Article/E0064128"
+        }
       ]
     },
     {
@@ -1495,6 +1862,43 @@
       "people": [
         "choe-yeong",
         "yi-seonggye"
+      ]
+    },
+    {
+      "id": "tsushima-1389",
+      "title": "박위, 쓰시마 정벌",
+      "era": "goryeo",
+      "date": {
+        "start": {
+          "year": 1389,
+          "month": 2
+        }
+      },
+      "importance": "detail",
+      "categories": [
+        "전쟁",
+        "외교"
+      ],
+      "summary": "박위가 전함 100여 척을 이끌고 왜구의 근거지인 쓰시마를 공격해 배 300여 척을 불태우고 붙잡혀 간 백성을 데려왔다. 조선 세종 때 이종무의 정벌로 이어지는 왜구 대책이다.",
+      "tags": [],
+      "locations": [
+        {
+          "place": "tsushima",
+          "role": "main"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "target": "tsushima-expedition",
+          "note": "1419년 조선의 쓰시마 정벌"
+        }
+      ],
+      "sources": [
+        {
+          "name": "한국민족문화대백과사전: 대마도 정벌",
+          "url": "https://encykorea.aks.ac.kr/Article/E0014343"
+        }
       ]
     },
     {
@@ -1681,6 +2085,10 @@
           "type": "related",
           "target": "gwajeonbeop",
           "note": "고려 말 토지 제도 개혁"
+        },
+        {
+          "type": "followed_by",
+          "target": "gyeongjeong-jeonsigwa"
         }
       ],
       "people": [],

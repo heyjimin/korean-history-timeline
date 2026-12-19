@@ -46,7 +46,7 @@ test('원본 스타일은 바꾸지 않는다', () => {
   assert.equal(JSON.stringify(style), before);
 });
 
-test('한국어 이름이 없는 작은 외국 지명은 감추고, 한글 이름과 큰 지명은 보여 준다', () => {
+test('한국어 이름이 없는 작은 외국 지명은 감추고, 큰 지명은 한자 대신 로마자로 보여 준다', () => {
   const parsed = expression.createExpression(KOREAN_NAME, { type: 'string' });
   assert.equal(parsed.result, 'success');
   const label = (properties: Record<string, string>) =>
@@ -56,6 +56,7 @@ test('한국어 이름이 없는 작은 외국 지명은 감추고, 한글 이�
   assert.equal(label({ name: '힣동', class: 'village' }), '힣동');
   assert.equal(label({ name: '遼陽市', class: 'town' }), '');
   assert.equal(label({ name: 'Toyama', class: 'village' }), '');
-  assert.equal(label({ name: '長春市', class: 'city' }), '長春市');
-  assert.equal(label({ name: '日本海', class: 'sea' }), '日本海');
+  assert.equal(label({ name: '長春市', 'name:latin': 'Changchun', class: 'city' }), 'Changchun');
+  assert.equal(label({ name: '福岡市', name_en: 'Fukuoka', class: 'city' }), 'Fukuoka');
+  assert.equal(label({ name: '日本海', class: 'sea' }), '');
 });

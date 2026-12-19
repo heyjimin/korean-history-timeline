@@ -22,6 +22,7 @@ import '../styles/header.css';
 import BottomSheet, { type SheetState } from './BottomSheet.tsx';
 import { setPanelPref } from '../lib/panel.ts';
 import PanelResizer from './PanelResizer.tsx';
+import SplitResizer from './SplitResizer.tsx';
 
 export interface AppData {
   events: HistoryEvent[];
@@ -82,10 +83,8 @@ export default function App({ initial, base, initialId, initialPersonId = null }
   // 타임라인에 보이는 기간 → 지도는 이 기간의 사건만 보여준다 (확대·이동 중에는 늦게 따라가도 된다)
   const [viewRange, setViewRange] = useState<[number, number] | null>(null);
   const deferredRange = useDeferredValue(viewRange);
-  // 아래 칸: 지도와 관계 그래프 중 하나
+  // 오른쪽 패널 위 칸(넓은 화면)·지도 보기(좁은 화면): 지도와 관계 그래프 중 하나
   const [lower, setLower] = useState<'map' | 'graph'>('map');
-  // 아래 칸을 크게 (타임라인을 줄인다)
-  const [expanded, setExpanded] = useState(false);
   // 좁은 화면에서는 타임라인·지도·관계 중 하나만 보여준다
   const [mobileView, setMobileView] = useState<'timeline' | 'map' | 'graph'>('timeline');
   const showMobile = (v: 'timeline' | 'map' | 'graph') => {
@@ -279,7 +278,13 @@ export default function App({ initial, base, initialId, initialPersonId = null }
           <span>{panelOpen ? '패널 접기' : '패널 펴기'}</span>
         </button>
       </header>
-      <div className={`app-body view-${mobileView} lower-${lower} ${expanded ? 'lower-expanded' : ''} sheet-at-${sheet}`}>
+      {/*
+        넓은 화면: 왼쪽은 타임라인이 높이를 다 쓰고, 오른쪽 패널(.side)은 위에 지도·연결 관계, 아래에 사건 상세.
+        고른 사건이 없으면 지도가 패널을 다 쓴다.
+        좁은 화면: .stage와 .side는 없는 것처럼(display: contents) 두고 타임라인·지도·관계 중 하나를 보여 주며,
+        사건 상세는 아래에서 끌어 올리는 시트로 보인다.
+      */}
+      <div className={`app-body view-${mobileView} lower-${lower} sheet-at-${sheet}`}>
         <div className="stage">
           <div className="view-tabs" role="tablist" aria-label="보기 전환">
             {(['timeline', 'map', 'graph'] as const).map((v) => (
@@ -307,7 +312,9 @@ export default function App({ initial, base, initialId, initialPersonId = null }
             world={data.world}
             onSelectFocus={(id) => select(id, { focus: true })}
           />
-          <div className="lower-tabs" role="tablist" aria-label="아래 칸 보기">
+        </div>
+        <div className="side">
+          <div className="lower-tabs" role="tablist" aria-label="오른쪽 위 칸 보기">
             {(['map', 'graph'] as const).map((v) => (
               <button
                 key={v}
@@ -326,60 +333,60 @@ export default function App({ initial, base, initialId, initialPersonId = null }
                 )}
               </button>
             ))}
-            <button className="expand" onClick={() => setExpanded((x) => !x)} aria-pressed={expanded}>
-              {expanded ? '타임라인 크게' : '아래 칸 크게'}
-            </button>
           </div>
-          <ErrorBoundary name="지도" className="map-wrap">
-            <MapView
-              events={mapEvents}
-              places={places}
-              selectedId={selectedId}
-              relatedIds={relatedIds}
-              personId={personId}
-              coreOnly={false}
-              range={deferredRange}
-              onSelect={(id) => select(id, { focus: true })}
-            />
-          </ErrorBoundary>
-          <ErrorBoundary name="관계 그래프" className="graph-wrap">
-            <GraphView
+          <div className="side-top">
+            <ErrorBoundary name="지도" className="map-wrap">
+              <MapView
+                events={mapEvents}
+                places={places}
+                selectedId={selectedId}
+                relatedIds={relatedIds}
+                personId={personId}
+                coreOnly={false}
+                range={deferredRange}
+                onSelect={(id) => select(id, { focus: true })}
+              />
+            </ErrorBoundary>
+            <ErrorBoundary name="관계 그래프" className="graph-wrap">
+              <GraphView
+                events={events}
+                eras={eras}
+                selectedId={selectedId}
+                onSelect={(id) => select(id, { focus: true })}
+                visible={lower === 'graph'}
+              />
+            </ErrorBoundary>
+          </div>
+          <SplitResizer />
+          <BottomSheet state={sheet} onChange={setSheet}>
+            <DetailPanel
+              event={selected}
+              person={person}
+              people={people}
+              onPerson={(pid) => selectPerson(pid)}
               events={events}
               eras={eras}
-              selectedId={selectedId}
-              onSelect={(id) => select(id, { focus: true })}
-              visible={lower === 'graph'}
+              places={places}
+              base={base}
+              onNavigate={(id) => select(id, { focus: true })}
+              onShowRelations={() => selectedId && openRelations(selectedId)}
+              onClose={() => select(null)}
             />
-          </ErrorBoundary>
+          </BottomSheet>
         </div>
         <PanelResizer />
-        <BottomSheet state={sheet} onChange={setSheet}>
-        <DetailPanel
-          event={selected}
-          person={person}
-          people={people}
-          onPerson={(pid) => selectPerson(pid)}
-          events={events}
-          eras={eras}
-          places={places}
-          base={base}
-          onNavigate={(id) => select(id, { focus: true })}
-          onShowRelations={() => selectedId && openRelations(selectedId)}
-          onClose={() => select(null)}
-        />
-        </BottomSheet>
         {/* 패널을 접었을 때 오른쪽 끝에 남는 띠: 누르면 다시 펼친다 */}
         <button
           type="button"
           className={`panel-rail ${selected || person ? 'has-pick' : ''}`}
           onClick={() => setPanelOpen(true)}
-          title="눌러서 이 내용을 오른쪽에 펼쳐 보기"
-          aria-label={selected ? `${selected.title} 자세히 보기` : person ? `${person.name} 자세히 보기` : '사건 정보 펼쳐 보기'}
+          title="눌러서 지도와 이 내용을 오른쪽에 펼쳐 보기"
+          aria-label={selected ? `${selected.title} 자세히 보기` : person ? `${person.name} 자세히 보기` : '지도 펼쳐 보기'}
         >
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M10 4 6 8l4 4" />
           </svg>
-          <span className="panel-rail-label">{selected ? selected.title : person ? person.name : '사건 정보'}</span>
+          <span className="panel-rail-label">{selected ? selected.title : person ? person.name : '지도'}</span>
         </button>
       </div>
       <footer className="app-footer">
@@ -401,7 +408,7 @@ function PanelIcon({ open }: { open: boolean }) {
   );
 }
 
-/** 아래 칸 탭 아이콘 (지도 / 연결 관계) */
+/** 오른쪽 위 칸 탭 아이콘 (지도 / 연결 관계) */
 function TabIcon({ kind }: { kind: 'map' | 'graph' }) {
   return (
     <svg className="tab-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

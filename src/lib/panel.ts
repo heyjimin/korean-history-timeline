@@ -64,3 +64,54 @@ export function setPanelWidthPref(w: number) {
   } catch {}
   applyPanelWidth(w);
 }
+
+/**
+ * 오른쪽 패널 위아래 나누기: 위는 지도(또는 연결 관계), 아래는 사건 상세.
+ * 경계를 끌어 위 칸이 차지하는 비율을 바꾸고, 이 브라우저에 기억한다 (CSS 변수 --split).
+ * 고른 사건이 없으면 나누지 않고 위 칸이 패널을 다 쓴다.
+ */
+export const SPLIT_KEY = 'kht:split';
+export const SPLIT_DEFAULT = 0.5;
+export const SPLIT_MIN = 0.2;
+export const SPLIT_MAX = 0.8;
+/** 비율과 상관없이 지도는 160px, 사건 상세는 140px보다 작아지지 않게 한다 */
+export const SPLIT_MIN_TOP_PX = 160;
+export const SPLIT_MIN_BOTTOM_PX = 140;
+
+/** 위 칸 비율을 허용 범위로 맞춘다. 패널 높이(px)를 주면 위·아래 칸 최소 높이도 지킨다 */
+export function clampSplit(frac: number, panelHeight?: number): number {
+  if (!Number.isFinite(frac)) return SPLIT_DEFAULT;
+  let lo = SPLIT_MIN;
+  let hi = SPLIT_MAX;
+  if (panelHeight && panelHeight > 0) {
+    lo = Math.max(lo, SPLIT_MIN_TOP_PX / panelHeight);
+    hi = Math.min(hi, 1 - SPLIT_MIN_BOTTOM_PX / panelHeight);
+    // 패널이 너무 낮아 둘 다 지킬 수 없으면 반으로 나눈다
+    if (lo > hi) return 0.5;
+  }
+  return Math.round(Math.min(hi, Math.max(lo, frac)) * 1000) / 1000;
+}
+
+export function applySplit(frac: number) {
+  document.documentElement.style.setProperty('--split', String(frac));
+}
+
+/** 저장된 비율 (없거나 이상하면 null) */
+export function getSplitPref(): number | null {
+  try {
+    const raw = localStorage.getItem(SPLIT_KEY);
+    if (raw === null) return null;
+    const v = Number(raw);
+    return v > 0 && v < 1 ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setSplitPref(frac: number) {
+  try {
+    if (frac === SPLIT_DEFAULT) localStorage.removeItem(SPLIT_KEY);
+    else localStorage.setItem(SPLIT_KEY, String(frac));
+  } catch {}
+  applySplit(frac);
+}

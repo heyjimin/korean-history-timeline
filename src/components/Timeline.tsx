@@ -325,7 +325,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   }, [worldExpanded, worldLanes, demandKey, expandedList, size.h, controlsRow, shownBandCount]);
   const bandsTop = TOP + (showWorld ? worldH : 0);
   // 펼친 띠가 있으면 타임라인 칸에 필요한 높이: 펼친 띠는 이름 줄을 모두, 나머지 띠는 두 줄 정도.
-  // 넓은 화면에서는 이 높이만큼 타임라인 칸을 늘려(아래 지도 칸이 줄어든다) 띠 안에 스크롤이 생기지 않게 한다
+  // 넓은 화면에서는 이 높이만큼 타임라인 칸을 늘려(모자라면 타임라인 영역이 위아래로 넘어간다) 띠 안에 스크롤이 생기지 않게 한다
   const wantH = useMemo(() => {
     if (!worldExpanded && expandedList.length === 0) return null;
     const need = JSON.parse(demandKey) as Partial<Record<BandId, number>>;

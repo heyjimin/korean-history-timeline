@@ -338,13 +338,35 @@ a { color: var(--accent); }
   .tl-world-pop { font-size: 0.88rem; }
 }
 
-/* ── 타임라인 + 지도 (가운데 영역) ─────────────── */
+/* ── 타임라인 (왼쪽 영역, 넓은 화면에서는 높이를 다 쓴다) ─────────────── */
 .stage { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
-.stage > .timeline { flex: 1 1 50%; }
+.stage > .timeline { flex: 1 1 auto; }
 .view-tabs { display: none; }
 
-/* ── 아래 칸 탭 (지도 / 연결 관계) ─────────────── */
-.lower-tabs { display: flex; gap: 2px; padding: 0 10px; border-top: 1px solid var(--line); background: var(--bg); flex: none; }
+/* ── 오른쪽 패널 (넓은 화면): 위는 지도·연결 관계, 아래는 사건 상세 ─────────────── */
+.side { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-left: 1px solid var(--line); background: var(--surface); }
+/* 위 칸 높이는 경계를 끌어 바꾼다 (--split: 패널 높이 중 위 칸 비율, src/lib/panel.ts의 clampSplit) */
+/* isolation: 지도 안의 버튼·범례(z-index 400~1000)가 경계 손잡이 위로 올라오지 않게 지도 칸 안에 가둔다 */
+.side-top { position: relative; isolation: isolate; display: flex; flex-direction: column; flex: 0 0 calc(var(--split, 0.5) * 100%); min-height: 160px; }
+.side-top > .map-wrap, .side-top > .graph-wrap { flex: 1 1 auto; min-height: 0; }
+.side .panel { flex: 1 1 0; min-height: 140px; border-left: 0; }
+/* 고른 사건·인물이 없으면 나누지 않고 지도가 패널을 다 쓴다 */
+.app:not(.has-selection) .side-top { flex: 1 1 auto; }
+.app:not(.has-selection) .side .panel, .app:not(.has-selection) .split-resizer { display: none; }
+/* 지도와 사건 상세 사이 경계: 위아래로 끈다 */
+.split-resizer {
+  position: relative; flex: none; height: 9px; margin: -4px 0; z-index: 600; cursor: row-resize; touch-action: none; outline: none;
+}
+.split-resizer::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--line); }
+.split-resizer::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 3px; height: 3px; background: transparent; transition: background 0.15s;
+}
+.split-resizer:hover::after, .split-resizer.dragging::after, .split-resizer:focus-visible::after { background: var(--accent); }
+/* 끄는 동안 글자가 선택되거나 지도가 커서를 바꾸지 않게 */
+:root.split-resizing, :root.split-resizing * { cursor: row-resize !important; user-select: none !important; }
+
+/* ── 오른쪽 위 칸 탭 (지도 / 연결 관계) ─────────────── */
+.lower-tabs { display: flex; gap: 2px; padding: 0 10px; border-bottom: 1px solid var(--line); background: var(--bg); flex: none; }
 .lower-tabs button {
   border: 0; background: none; padding: 8px 12px 6px; font: inherit; font-size: 0.85rem; color: var(--muted);
   cursor: pointer; border-bottom: 2px solid transparent;
@@ -371,15 +393,11 @@ a { color: var(--accent); }
   .tl-event, .tl-band, .tl-band-label { transition: none; }
 }
 .lower-map .graph-wrap, .lower-graph .map-wrap { display: none; }
-.lower-tabs .expand { margin-left: auto; font-size: 0.75rem; }
-.lower-tabs .expand:hover { color: var(--accent); }
-.lower-expanded .stage > .timeline { flex: 0 0 230px; min-height: 230px; }
-.lower-expanded .map-wrap, .lower-expanded .graph-wrap { flex: 1 1 auto; }
-/* 띠를 펼쳤을 때(넓은 화면): 타임라인 칸을 펼친 띠가 다 들어갈 만큼 늘리고 아래 칸을 줄인다.
-   아래 칸이 최소 높이까지 줄어도 모자라면 가운데 영역 전체가 위아래로 넘어간다 (띠 안에는 스크롤이 생기지 않는다) */
+/* 띠를 펼쳤을 때(넓은 화면): 타임라인 칸을 펼친 띠가 다 들어갈 만큼 늘린다.
+   화면 높이로 모자라면 타임라인 영역 전체가 위아래로 넘어간다 (띠 안에는 스크롤이 생기지 않는다) */
 @media (min-width: 768px) {
   .stage { overflow-y: auto; }
-  .app-body:not(.lower-expanded) .stage > .timeline.fit { flex: 1 0 max(var(--tl-want), 50%); }
+  .stage > .timeline.fit { flex: 1 0 max(var(--tl-want), 100%); }
 }
 
 /* ── 관계 그래프 ─────────────────────────── */
@@ -578,14 +596,21 @@ kbd { font: inherit; font-size: 0.75rem; padding: 0 5px; border: 1px solid var(-
   .filter-panel { position: fixed; left: 12px; right: 12px; top: 56px; width: auto; }
   /* 좁은 화면: 위쪽은 타임라인·지도·관계, 상세 패널은 아래에서 끌어 올리는 시트 */
   .app-footer { display: none; }
-  .app-body { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  /* 위: 보기 전환 탭, 아래: 타임라인·지도·관계 중 하나. 오른쪽 패널의 칸들은 없는 것처럼 두고 그 자리에 놓는다 */
+  .app-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .stage, .side, .side-top { display: contents; }
+  .view-tabs { grid-row: 1; grid-column: 1; }
+  .stage > .timeline, .side-top > .map-wrap, .side-top > .graph-wrap { grid-row: 2; grid-column: 1; }
+  .split-resizer { display: none; }
   /* 접힌 시트(20dvh)에 타임라인 맨 아래(각 띠의 점 줄)가 가리지 않도록 시트 높이보다 조금 더 비운다 */
-  .stage { padding-bottom: calc(20dvh + 8px); transition: padding-bottom 0.25s ease; }
+  .app-body { padding-bottom: calc(20dvh + 8px); transition: padding-bottom 0.25s ease; }
   /* 시트를 반쯤 올리면 위쪽 화면도 그만큼 줄여 확대 버튼과 아래쪽 띠가 시트에 가리지 않게 한다.
      끝까지 올렸을 때는 읽기에 집중하는 상태이므로 반쯤일 때 크기를 유지한다. */
-  .sheet-at-half .stage, .sheet-at-full .stage { padding-bottom: calc(56dvh + 8px); }
+  .app-body.sheet-at-half, .app-body.sheet-at-full { padding-bottom: calc(56dvh + 8px); }
   .stage > .timeline { min-height: 0; }
   .map-wrap, .graph-wrap { min-height: 0; }
+  /* 시트 안 상세: 고른 사건이 없어도 (처음 화면 안내) 보인다 */
+  .app:not(.has-selection) .side .panel { display: block; }
   .view-tabs { display: flex; gap: 4px; padding: 6px 12px; border-bottom: 1px solid var(--line); flex: none; }
   .view-tabs button {
     flex: 1; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
@@ -594,7 +619,6 @@ kbd { font: inherit; font-size: 0.75rem; padding: 0 5px; border: 1px solid var(-
   }
   .view-tabs button[aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
   .lower-tabs { display: none; }
-  .lower-expanded .stage > .timeline { flex: 1 1 50%; min-height: 0; }
   .view-timeline .map-wrap, .view-timeline .graph-wrap { display: none; }
   .view-map .stage > .timeline, .view-graph .stage > .timeline { display: none; }
   .sheet {
@@ -648,7 +672,7 @@ kbd { font: inherit; font-size: 0.75rem; padding: 0 5px; border: 1px solid var(-
 @media (max-width: 1100px) { .panel-toggle span { display: none; } }
 @media (min-width: 768px) {
   :root[data-panel='collapsed'] .app-body { grid-template-columns: minmax(0, 1fr) 36px; }
-  :root[data-panel='collapsed'] .panel { display: none; }
+  :root[data-panel='collapsed'] .side { display: none; }
   :root[data-panel='collapsed'] .panel-rail {
     display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 0; overflow: hidden;
     padding: 12px 0; border: 0; border-left: 1px solid var(--line); background: var(--surface);

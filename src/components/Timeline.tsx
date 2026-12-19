@@ -7,7 +7,7 @@ import { TimeScale, buildSegments, eventSpan, ticks, yearToT } from '../lib/time
 import { bandLabelWidth, estimateLabelWidth, layoutLanes, type Placement } from '../lib/layout.ts';
 import { BANDS, bandBoxes, bandOf, type BandId } from '../lib/bands.ts';
 import { passesFilter, type EventFilter } from '../lib/search.ts';
-import { WORLD_BAND_H, readWorldSetting, saveWorldSetting } from '../lib/world.ts';
+import { WORLD_BAND_H, readWorldSetting, saveWorldSetting, worldExpandedHeight } from '../lib/world.ts';
 import WorldBand from './WorldBand.tsx';
 import HiddenList from './HiddenList.tsx';
 import { hiddenMarks, popoverPlacement, type HiddenMark } from '../lib/hidden.ts';
@@ -76,7 +76,11 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   const worldExpanded = showWorld && worldExpandedState;
   const shownBandCount = filter.bands.length > 0 ? BANDS.filter((b) => filter.bands.includes(b.id)).length : BANDS.length;
   const controlsRow = size.w > 0 && size.w < CONTROLS_ROW_MAX_W ? CONTROLS_ROW_H : 0;
-  const worldH = worldExpanded ? Math.max(WORLD_H, size.h - controlsRow - TOP - COLLAPSED_BAND_H * shownBandCount) : WORLD_H;
+  // 펼친 세계사 띠는 이름 줄 수에 맞춘 높이만 쓰고(아래에 빈칸을 남기지 않는다), 나머지는 분야 띠에 돌려준다.
+  // 이름 줄이 너무 많으면 분야 띠를 점 한 줄씩만 남기고 세계사 띠 안에서 스크롤한다
+  const [worldLanes, setWorldLanes] = useState(0);
+  const worldMaxH = Math.max(WORLD_H, size.h - controlsRow - TOP - COLLAPSED_BAND_H * shownBandCount);
+  const worldH = worldExpanded ? Math.min(worldExpandedHeight(worldLanes), worldMaxH) : WORLD_H;
   const bandsTop = TOP + (showWorld ? worldH : 0);
   const prevViewRef = useRef<{ scale: TimeScale; w: number } | null>(null);
 
@@ -318,10 +322,8 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
     const top = bandsTop - 6;
     const height = Math.max(size.h - controlsRow - bandsTop, 0);
     const normal = bandBoxes(top, height, JSON.parse(demandKey), LANE_H + 6, shownBands);
-    if (worldExpanded) {
-      // 세계사 띠를 펼쳤을 때: 분야 띠는 모두 점 한 줄로 접는다
-      return normal.map((b, i) => ({ ...b, top: top + i * COLLAPSED_BAND_H, height: COLLAPSED_BAND_H }));
-    }
+    // 세계사 띠를 펼쳤을 때: 분야 띠는 남은 높이를 평소처럼 나눠 쓴다 (자리가 적으면 점 한 줄만)
+    if (worldExpanded) return normal;
     if (!expanded) {
       // 화면이 낮아 띠마다 두 줄도 못 놓을 때(폰에서 시트를 올렸을 때 등) 사건을 고르거나 인물을 보고 있으면,
       // 고른 사건·연결된 사건이 없는 띠는 점 한 줄로 접고 그 높이를 연결된 사건이 있는 띠에 준다
@@ -354,9 +356,11 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   const placements = useMemo(() => {
     const out: (Placement & { band: BandId })[] = [];
     for (const box of boxes) {
-      const lanes = worldExpanded || ('quiet' in box && box.quiet)
+      const lanes = 'quiet' in box && box.quiet
         ? 0
-        : expanded === null
+        : worldExpanded
+          ? Math.max(0, Math.floor((box.height - BAND_DOT_H - 4) / LANE_H))
+          : expanded === null
           ? Math.max(1, Math.floor((box.height - BAND_DOT_H - 4) / LANE_H))
           : box.id === expanded
             ? 500 // 사실상 제한 없음: 모든 사건이 이름과 함께 놓인다
@@ -600,6 +604,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
               top={TOP - 6}
               height={worldH}
               expanded={worldExpanded}
+              onExpandedLanes={setWorldLanes}
               onToggleExpand={() => {
                 setExpandedBand(null);
                 setWorldExpanded(!worldExpanded);

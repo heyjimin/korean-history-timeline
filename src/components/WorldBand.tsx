@@ -6,6 +6,7 @@ import {
   WORLD_LANES,
   WORLD_LANE_H,
   WORLD_PERIOD_H,
+  WORLD_EXPANDED_LANES_TOP,
   layoutWorldRow,
   periodDisplaySpans,
   worldLabelWidth,
@@ -30,12 +31,14 @@ interface Props {
   /** 펼친 상태: 분야 띠를 펼칠 때처럼 사건 이름을 줄 수 제한 없이 모두 보여 준다 */
   expanded: boolean;
   onToggleExpand: () => void;
+  /** 펼쳤을 때 쓰는 이름 줄 수를 알려 준다. 띠 높이를 그만큼만 잡아 아래에 빈칸이 남지 않게 한다 */
+  onExpandedLanes?: (lanes: number) => void;
   onSelectKorean: (id: string) => void;
 }
 
 const PERIOD_H = WORLD_PERIOD_H;
 /** 이름 줄 첫째 줄 위치 */
-const LANES_TOP = PERIOD_H + 4;
+const LANES_TOP = WORLD_EXPANDED_LANES_TOP;
 /** 이름 줄에 자리가 없는 핵심 사건 점을 놓는 맨 아래 점 줄 위치 */
 const DOT_ROW_TOP = LANES_TOP + WORLD_LANES * WORLD_LANE_H + 2;
 /** 왼쪽 위 '세계사' 이름표 너비. 시기 막대 줄에 놓고, 그 아래로 지나가는 왕조 이름은 이만큼 비켜 쓴다 */
@@ -59,6 +62,7 @@ export default function WorldBand({
   detailMinPxPerYear,
   expanded,
   onToggleExpand,
+  onExpandedLanes,
   onSelectKorean,
 }: Props) {
   const [pickedId, setPickedId] = useState<string | null>(null);
@@ -106,9 +110,16 @@ export default function WorldBand({
       full: fullOnScreen,
       marks: expanded ? [] : hiddenMarks(hidden, new Set(pickedId ? [pickedId] : [])),
       lanes: fullOnScreen.reduce((m, p) => Math.max(m, p.lane + 1), 0),
+      // 띠 높이용 줄 수: 화면 밖 사건까지 센다. 그래야 좌우로 끌 때 띠 높이가 들썩이지 않는다
+      allLanes: placed.reduce((m, p) => (p.mode === 'full' ? Math.max(m, p.lane + 1) : m), 0),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [points, spans, scale, k, tx, width, pickedId, detailMinPxPerYear, expanded]);
+
+  const expandedLanes = expanded ? placements.allLanes : 0;
+  useEffect(() => {
+    onExpandedLanes?.(expandedLanes);
+  }, [expandedLanes, onExpandedLanes]);
 
   // 팝업 밖을 누르거나 Esc를 누르면 닫는다
   const anyOpen = pickedId !== null || listIds !== null;

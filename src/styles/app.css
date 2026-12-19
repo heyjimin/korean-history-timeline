@@ -290,6 +290,8 @@ a { color: var(--accent); }
 .tl-world-event.detail .tl-world-dot { background: var(--bg); border: 1.5px solid var(--region); }
 .tl-world-event.picked .tl-world-dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--region) 30%, transparent); }
 .tl-world-name { background: color-mix(in srgb, var(--bg) 80%, transparent); padding: 0 2px; border-radius: 3px; }
+/* 펼친 세계사 띠는 줄이 촘촘해 이름 뒤 배경이 윗줄 글자 아랫부분을 가리므로, 배경을 빼고 글자 둘레만 살짝 밝힌다 */
+.tl-world-scroll .tl-world-name { background: transparent; text-shadow: 0 0 2px var(--bg), 0 0 2px var(--bg); }
 .tl-world-event.dot-only { width: 8px; height: 8px; padding: 0; border-radius: 1px; transform: rotate(45deg); background: var(--region); }
 .tl-world-bar {
   position: absolute; height: 4px; border-radius: 2px; pointer-events: none;

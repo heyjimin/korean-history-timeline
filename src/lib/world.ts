@@ -76,6 +76,16 @@ export const WORLD_LANE_H = 18;
 export const WORLD_LANES = 2;
 export const WORLD_DOT_H = 12;
 export const WORLD_BAND_H = 2 + WORLD_PERIOD_H + 2 + WORLD_LANES * WORLD_LANE_H + WORLD_DOT_H;
+/** 펼친 세계사 띠에서 이름 줄이 시작하는 위치 (시기 막대 줄 바로 아래) */
+export const WORLD_EXPANDED_LANES_TOP = WORLD_PERIOD_H + 4;
+
+/**
+ * 펼친 세계사 띠에 필요한 높이: 시기 막대 줄 + 이름 줄 수만큼 + 아래 여백.
+ * 이보다 크게 잡으면 띠 아래가 비고, 화면에 다 안 들어가면 띠 안에서 스크롤한다.
+ */
+export function worldExpandedHeight(lanes: number): number {
+  return Math.max(WORLD_BAND_H, WORLD_EXPANDED_LANES_TOP + lanes * WORLD_LANE_H + 10);
+}
 
 export interface WorldRowItem {
   id: string;

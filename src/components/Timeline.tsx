@@ -5,9 +5,9 @@ import 'd3-transition';
 import type { Era, HistoryEvent, WorldEvent } from '../data/schema.ts';
 import { TimeScale, buildSegments, eventSpan, ticks, yearToT } from '../lib/timeScale.ts';
 import { bandLabelWidth, estimateLabelWidth, layoutLanes, type Placement } from '../lib/layout.ts';
-import { BANDS, bandBoxes, bandOf, type BandId } from '../lib/bands.ts';
+import { BANDS, bandBoxes, bandBoxesWithExpanded, bandOf, type BandId } from '../lib/bands.ts';
 import { passesFilter, type EventFilter } from '../lib/search.ts';
-import { WORLD_BAND_H, readWorldSetting, saveWorldSetting } from '../lib/world.ts';
+import { WORLD_BAND_H, readWorldSetting, saveWorldSetting, worldExpandedHeight } from '../lib/world.ts';
 import WorldBand from './WorldBand.tsx';
 import HiddenList from './HiddenList.tsx';
 import { hiddenMarks, popoverPlacement, type HiddenMark } from '../lib/hidden.ts';
@@ -71,12 +71,16 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
   const roomForBands = size.h - (size.w > 0 && size.w < CONTROLS_ROW_MAX_W ? CONTROLS_ROW_H : 0) - TOP - WORLD_H;
   const tooShortForWorld = size.h > 0 && roomForBands < BANDS.length * (LANE_H + BAND_DOT_H);
   const showWorld = worldOn && world.length > 0 && !tooShortForWorld;
-  // 세계사 띠 펼쳐보기: 분야 띠를 펼칠 때처럼 세계사 사건 이름을 모두 보여 주고, 분야 띠는 점 한 줄로 접는다
+  // 세계사 띠 펼쳐보기: 분야 띠를 펼칠 때처럼 세계사 사건 이름을 모두 보여 준다. 분야 띠와 따로 펼치고 접는다
   const [worldExpandedState, setWorldExpanded] = useState(false);
   const worldExpanded = showWorld && worldExpandedState;
   const shownBandCount = filter.bands.length > 0 ? BANDS.filter((b) => filter.bands.includes(b.id)).length : BANDS.length;
   const controlsRow = size.w > 0 && size.w < CONTROLS_ROW_MAX_W ? CONTROLS_ROW_H : 0;
-  const worldH = worldExpanded ? Math.max(WORLD_H, size.h - controlsRow - TOP - COLLAPSED_BAND_H * shownBandCount) : WORLD_H;
+  // 펼친 세계사 띠는 이름 줄 수에 맞춘 높이만 쓰고(아래에 빈칸을 남기지 않는다), 나머지는 분야 띠에 돌려준다.
+  // 이름 줄이 너무 많으면 분야 띠를 점 한 줄씩만 남기고 세계사 띠 안에서 스크롤한다
+  const [worldLanes, setWorldLanes] = useState(0);
+  const worldMaxH = Math.max(WORLD_H, size.h - controlsRow - TOP - COLLAPSED_BAND_H * shownBandCount);
+  const worldH = worldExpanded ? Math.min(worldExpandedHeight(worldLanes), worldMaxH) : WORLD_H;
   const bandsTop = TOP + (showWorld ? worldH : 0);
   const prevViewRef = useRef<{ scale: TimeScale; w: number } | null>(null);
 
@@ -302,11 +306,17 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
     return () => clearTimeout(t);
   }, [liveDemand]);
   const demandKey = settledDemand === '{}' ? liveDemand : settledDemand;
-  // 띠 펼쳐보기: 한 띠를 펼치면 그 띠에 보이는 사건 이름을 모두(줄 수 제한 없이) 보여 주고,
-  // 나머지 띠는 이름 없이 점 한 줄로 접는다. 펼친 띠가 넘치면 그 안에서 위아래로 스크롤한다.
-  const [expandedBand, setExpandedBand] = useState<BandId | null>(null);
+  // 띠 펼쳐보기: 띠를 펼치면 그 띠에 보이는 사건 이름을 모두(줄 수 제한 없이) 보여 준다.
+  // 띠마다 따로 펼치고 접으며, 하나를 펼쳐도 다른 띠는 그대로 둔다. 펼친 띠가 넘치면 그 안에서 위아래로 스크롤한다.
+  const [expandedBands, setExpandedBands] = useState<BandId[]>([]);
   const shownBands = filter.bands;
-  const expanded = expandedBand && (shownBands.length === 0 || shownBands.includes(expandedBand)) ? expandedBand : null;
+  const expandedList = useMemo(
+    () => expandedBands.filter((id) => shownBands.length === 0 || shownBands.includes(id)),
+    [expandedBands, shownBands],
+  );
+  const isExpanded = (id: BandId) => expandedList.includes(id);
+  const toggleBand = (id: BandId) =>
+    setExpandedBands((cur) => (cur.includes(id) ? cur.filter((b) => b !== id) : [...cur, id]));
 
   // 고른 사건과 연결된 사건(인물 모드면 그 인물의 사건)이 있는 띠
   const pinnedBands = useMemo(() => {
@@ -318,11 +328,7 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
     const top = bandsTop - 6;
     const height = Math.max(size.h - controlsRow - bandsTop, 0);
     const normal = bandBoxes(top, height, JSON.parse(demandKey), LANE_H + 6, shownBands);
-    if (worldExpanded) {
-      // 세계사 띠를 펼쳤을 때: 분야 띠는 모두 점 한 줄로 접는다
-      return normal.map((b, i) => ({ ...b, top: top + i * COLLAPSED_BAND_H, height: COLLAPSED_BAND_H }));
-    }
-    if (!expanded) {
+    if (expandedList.length === 0) {
       // 화면이 낮아 띠마다 두 줄도 못 놓을 때(폰에서 시트를 올렸을 때 등) 사건을 고르거나 인물을 보고 있으면,
       // 고른 사건·연결된 사건이 없는 띠는 점 한 줄로 접고 그 높이를 연결된 사건이 있는 띠에 준다
       const thin = normal.length > 0 && height / normal.length < LANE_H * 2 + BAND_DOT_H + 8;
@@ -341,33 +347,32 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
         return box;
       });
     }
-    const collapsedTotal = COLLAPSED_BAND_H * (normal.length - 1);
-    let y = top;
-    return normal.map((b) => {
-      const h = b.id === expanded ? Math.max(height - collapsedTotal, LANE_H * 2) : COLLAPSED_BAND_H;
-      const box = { ...b, top: y, height: h };
-      y += h;
-      return box;
+    return bandBoxesWithExpanded(top, height, JSON.parse(demandKey), expandedList, shownBands, {
+      minHeight: LANE_H + 6,
+      collapsedH: COLLAPSED_BAND_H,
+      keepH: LANE_H * 2 + BAND_DOT_H + 8,
+      minExpandedH: LANE_H * 2,
     });
-  }, [demandKey, size.w, size.h, shownBands, expanded, bandsTop, worldExpanded, controlsRow, pinnedBands]);
+  }, [demandKey, size.w, size.h, shownBands, expandedList, bandsTop, controlsRow, pinnedBands]);
 
   const placements = useMemo(() => {
     const out: (Placement & { band: BandId })[] = [];
     for (const box of boxes) {
-      const lanes = worldExpanded || ('quiet' in box && box.quiet)
+      const lanes = 'quiet' in box && box.quiet
         ? 0
-        : expanded === null
-          ? Math.max(1, Math.floor((box.height - BAND_DOT_H - 4) / LANE_H))
-          : box.id === expanded
-            ? 500 // 사실상 제한 없음: 모든 사건이 이름과 함께 놓인다
-            : 0; // 접힌 띠: 핵심 사건은 점으로만, 상세 사건은 숨긴다
+        : expandedList.includes(box.id)
+          ? 500 // 사실상 제한 없음: 모든 사건이 이름과 함께 놓인다
+          : // 높이에 맞는 줄 수. 다른 띠를 펼쳐 이 띠가 점 한 줄로 줄었으면 이름 없이 점만 둔다
+            Math.max(expandedList.length > 0 || worldExpanded ? 0 : 1, Math.floor((box.height - BAND_DOT_H - 4) / LANE_H));
       for (const p of layoutLanes(items.filter((i) => i.band === box.id), lanes, labelReserve[box.id])) out.push({ ...p, band: box.id });
     }
     return out;
-  }, [items, boxes, expanded, worldExpanded, labelReserve]);
-  const expandedLanes = useMemo(
-    () => placements.reduce((m, p) => (p.band === expanded && p.mode === 'full' ? Math.max(m, p.lane + 1) : m), 0),
-    [placements, expanded],
+  }, [items, boxes, expandedList, worldExpanded, labelReserve]);
+  const expandedLanes = useMemo(() => {
+    const out = new Map<BandId, number>();
+    for (const p of placements) if (p.mode === 'full' && expandedList.includes(p.band)) out.set(p.band, Math.max(out.get(p.band) ?? 0, p.lane + 1));
+    return out;
+  }, [placements, expandedList],
   );
   const boxById = new Map(boxes.map((b) => [b.id, b]));
 
@@ -379,14 +384,14 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
     const keep = new Set([...(selectedId ? [selectedId] : []), ...relatedIds]);
     const out: { band: BandId; mark: HiddenMark }[] = [];
     for (const box of boxes) {
-      if (box.id === expanded) continue;
+      if (expandedList.includes(box.id)) continue;
       const hidden = items
         .filter((i) => i.band === box.id && !full.has(i.id))
         .map((i) => ({ id: i.id, x: scale.x(spans.get(i.id)![0]) * k + tx, core: i.core }));
       for (const mark of hiddenMarks(hidden, keep)) out.push({ band: box.id, mark });
     }
     return out;
-  }, [placements, items, boxes, expanded, selectedId, relatedIds, scale, spans, k, tx]);
+  }, [placements, items, boxes, expandedList, selectedId, relatedIds, scale, spans, k, tx]);
 
   // 점만 있는 사건의 이름 말풍선 (손가락: 한 번 누르면 이름, 한 번 더 누르면 상세 / 마우스: 올리면 이름)
   const [peek, setPeek] = useState<{ id: string; pinned: boolean } | null>(null);
@@ -600,10 +605,8 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
               top={TOP - 6}
               height={worldH}
               expanded={worldExpanded}
-              onToggleExpand={() => {
-                setExpandedBand(null);
-                setWorldExpanded(!worldExpanded);
-              }}
+              onExpandedLanes={setWorldLanes}
+              onToggleExpand={() => setWorldExpanded(!worldExpanded)}
               detailMinPxPerYear={DETAIL_MIN_PX_PER_YEAR}
               onSelectKorean={(id) => (onSelectFocus ?? onSelect)(id)}
             />
@@ -614,20 +617,21 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
             ))}
           </div>
           {placements
-            .filter((p): p is Extract<Placement, { mode: 'full' }> & { band: BandId } => p.band !== expanded && p.mode === 'full')
+            .filter((p): p is Extract<Placement, { mode: 'full' }> & { band: BandId } => !expandedList.includes(p.band) && p.mode === 'full')
             .map((p) => renderEvent(p, boxById.get(p.band)!.top + 4))}
           {marks.map(({ band, mark }) => (mark.kind === 'dot' ? renderDot(band, mark) : renderCluster(band, mark)))}
-          {expanded && boxById.get(expanded) && (
-            <div
-              className="tl-band-scroll"
-              style={{ top: boxById.get(expanded)!.top, height: boxById.get(expanded)!.height }}
-            >
-              <div style={{ height: expandedLanes * LANE_H + 12 }} />
-              {placements
-                .filter((p): p is Extract<Placement, { mode: 'full' }> & { band: BandId } => p.band === expanded && p.mode === 'full')
-                .map((p) => renderEvent(p, 4))}
-            </div>
-          )}
+          {expandedList.map((id) => {
+            const box = boxById.get(id);
+            if (!box) return null;
+            return (
+              <div key={`scroll-${id}`} className="tl-band-scroll" style={{ top: box.top, height: box.height }}>
+                <div style={{ height: (expandedLanes.get(id) ?? 0) * LANE_H + 12 }} />
+                {placements
+                  .filter((p): p is Extract<Placement, { mode: 'full' }> & { band: BandId } => p.band === id && p.mode === 'full')
+                  .map((p) => renderEvent(p, 4))}
+              </div>
+            );
+          })}
           {peekMark && peekMark.mark.kind === 'dot' && (() => {
             const e = byId.get(peekMark.mark.id)!;
             return (
@@ -660,18 +664,15 @@ export default function Timeline({ events, eras, selectedId, filter, relatedIds,
             {boxes.map((b) => (
               <button
                 key={b.id}
-                className={`tl-band-label ${b.id === expanded ? 'expanded' : ''}`}
+                className={`tl-band-label ${isExpanded(b.id) ? 'expanded' : ''}`}
                 style={{ top: b.top }}
-                onClick={() => {
-                  setWorldExpanded(false);
-                  setExpandedBand(b.id === expanded ? null : b.id);
-                }}
-                aria-pressed={b.id === expanded}
-                title={b.id === expanded ? '원래대로 접기' : `${b.label} 사건 이름을 모두 펼쳐 보기`}
+                onClick={() => toggleBand(b.id)}
+                aria-pressed={isExpanded(b.id)}
+                title={isExpanded(b.id) ? '접기' : `${b.label} 사건 이름을 모두 펼쳐 보기`}
               >
                 {b.label}
                 <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                  {b.id === expanded ? <path d="M3 7.5 6 4.5l3 3" /> : <path d="M3 4.5 6 7.5l3-3" />}
+                  {isExpanded(b.id) ? <path d="M3 7.5 6 4.5l3 3" /> : <path d="M3 4.5 6 7.5l3-3" />}
                 </svg>
               </button>
             ))}

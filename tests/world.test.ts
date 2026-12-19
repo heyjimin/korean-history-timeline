@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadDataset } from '../src/data/load.ts';
-import { layoutWorldRow, periodDisplaySpans, worldLabelWidth, worldPoints, REGION_COLORS, type WorldRowItem } from '../src/lib/world.ts';
+import { WORLD_BAND_H, WORLD_EXPANDED_LANES_TOP, WORLD_LANE_H, worldExpandedHeight, layoutWorldRow, periodDisplaySpans, worldLabelWidth, worldPoints, REGION_COLORS, type WorldRowItem } from '../src/lib/world.ts';
 import { WorldRegion } from '../src/data/schema.ts';
 import { eventSpan } from '../src/lib/timeScale.ts';
 
@@ -134,4 +134,10 @@ test('세계사 띠를 펼치면 같은 고려 시대 화면에서 모든 사건
       const eb = [ib.x - 5, ib.x - 5 + ib.labelWidth];
       assert.ok(ea[1]! <= eb[0]! || eb[1]! <= ea[0]!, `${a.id} / ${b.id}`);
     }
+});
+
+test('펼친 세계사 띠 높이는 이름 줄 수만큼만 잡아 아래에 빈칸을 남기지 않는다', () => {
+  assert.equal(worldExpandedHeight(0), WORLD_BAND_H);
+  assert.equal(worldExpandedHeight(8), WORLD_EXPANDED_LANES_TOP + 8 * WORLD_LANE_H + 10);
+  assert.ok(worldExpandedHeight(9) > worldExpandedHeight(8));
 });

@@ -69,3 +69,42 @@ export function bandBoxes(
     return box;
   });
 }
+
+/**
+ * 펼친 띠가 있을 때의 띠 높이. 띠마다 따로 펼치고 접는다.
+ * - 펼친 띠는 이름을 모두 놓는 데 필요한 높이(need)까지 받는다. 그보다 크게 잡지 않아 아래에 빈칸이 남지 않는다.
+ * - 펼치지 않은 띠는 먼저 몇 줄(keepH)을 지키고, 펼친 띠가 쓰고 남은 높이를 평소처럼 나눠 쓴다.
+ * - 자리가 모자라면 펼치지 않은 띠는 점 한 줄(collapsedH)로 줄고, 펼친 띠는 그 안에서 스크롤한다.
+ */
+export function bandBoxesWithExpanded(
+  top: number,
+  height: number,
+  need: Partial<Record<BandId, number>>,
+  expanded: readonly BandId[],
+  only: readonly BandId[] = [],
+  opts: { minHeight: number; collapsedH: number; keepH: number; minExpandedH: number },
+): BandBox[] {
+  const bands: readonly (typeof BANDS)[number][] = only.length > 0 ? BANDS.filter((b) => only.includes(b.id)) : BANDS;
+  const exp = bands.filter((b) => expanded.includes(b.id)).map((b) => b.id);
+  if (exp.length === 0) return bandBoxes(top, height, need, opts.minHeight, only);
+  const rest = bands.filter((b) => !expanded.includes(b.id)).map((b) => b.id);
+  const want = (id: BandId) => need[id] ?? 0;
+  let reserve = rest.reduce((s, id) => s + Math.min(Math.max(want(id), opts.collapsedH), opts.keepH), 0);
+  if (height - reserve < exp.length * opts.minExpandedH) reserve = rest.length * opts.collapsedH;
+  const expWant = Object.fromEntries(exp.map((id) => [id, Math.max(want(id), opts.minExpandedH)])) as Partial<Record<BandId, number>>;
+  const heights = new Map<BandId, number>();
+  for (const b of bandBoxes(0, Math.max(height - reserve, 0), expWant, Math.min(opts.minExpandedH, opts.minHeight), exp)) {
+    heights.set(b.id, rest.length > 0 ? Math.min(b.height, expWant[b.id]!) : b.height);
+  }
+  if (rest.length > 0) {
+    const used = [...heights.values()].reduce((s, h) => s + h, 0);
+    for (const b of bandBoxes(0, Math.max(height - used, 0), need, opts.minHeight, rest)) heights.set(b.id, b.height);
+  }
+  let y = top;
+  return bands.map((b) => {
+    const h = heights.get(b.id)!;
+    const box = { id: b.id, label: b.label, top: y, height: h };
+    y += h;
+    return box;
+  });
+}

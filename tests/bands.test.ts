@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BANDS, bandBoxes, bandOf } from '../src/lib/bands.ts';
+import { BANDS, bandBoxes, bandBoxesWithExpanded, bandOf } from '../src/lib/bands.ts';
 import { Category } from '../src/data/schema.ts';
 
 test('첫 번째 분야로 띠를 정한다', () => {
@@ -39,4 +39,40 @@ test('모자라면 최소 높이를 지키고 부족한 만큼에 비례해 나�
   assert.ok(h.war! > h.politics! && h.politics! > h.culture!);
   assert.ok(Math.abs(h.culture! - 30) < 1e-9);
   assert.ok(Math.abs(boxes.reduce((s, b) => s + b.height, 0) - 300) < 1e-9);
+});
+
+const EXP_OPTS = { minHeight: 36, collapsedH: 24, keepH: 80, minExpandedH: 60 };
+const sumH = (boxes: { height: number }[]) => boxes.reduce((s, b) => s + b.height, 0);
+
+test('띠 펼치기: 둘을 함께 펼칠 수 있고 다른 띠는 접히지 않는다', () => {
+  const need = { politics: 200, war: 200, society: 110, culture: 80 };
+  const boxes = bandBoxesWithExpanded(0, 700, need, ['politics', 'war'], [], EXP_OPTS);
+  const h = Object.fromEntries(boxes.map((b) => [b.id, b.height]));
+  assert.equal(h.politics, 200);
+  assert.equal(h.war, 200);
+  // 펼치지 않은 띠는 남은 높이를 나눠 써서 점 한 줄(24px)보다 크다
+  assert.ok(h.society! > 24 && h.culture! > 24);
+  assert.ok(Math.abs(sumH(boxes) - 700) < 1e-6);
+  // 위에서부터 빈틈 없이 이어진다
+  for (let i = 1; i < boxes.length; i++) assert.equal(boxes[i]!.top, boxes[i - 1]!.top + boxes[i - 1]!.height);
+});
+
+test('띠 펼치기: 펼친 띠는 이름을 다 놓을 높이까지만 받아 빈칸을 남기지 않는다', () => {
+  const need = { politics: 90, war: 300, society: 300, culture: 300 };
+  const boxes = bandBoxesWithExpanded(0, 800, need, ['politics'], [], EXP_OPTS);
+  assert.equal(boxes.find((b) => b.id === 'politics')!.height, 90);
+  assert.ok(Math.abs(sumH(boxes) - 800) < 1e-6);
+});
+
+test('띠 펼치기: 자리가 모자라면 펼치지 않은 띠는 점 한 줄로 줄고 펼친 띠가 나머지를 쓴다', () => {
+  const need = { politics: 900, war: 300, society: 300, culture: 300 };
+  const boxes = bandBoxesWithExpanded(0, 200, need, ['politics'], [], EXP_OPTS);
+  const h = Object.fromEntries(boxes.map((b) => [b.id, b.height]));
+  assert.equal(h.politics, 200 - 3 * 24);
+  assert.ok(Math.abs(sumH(boxes) - 200) < 1e-6);
+});
+
+test('띠 펼치기: 펼친 띠가 없으면 평소 배치와 같다', () => {
+  const need = { politics: 100, war: 80 };
+  assert.deepEqual(bandBoxesWithExpanded(10, 400, need, [], [], EXP_OPTS), bandBoxes(10, 400, need, 36));
 });

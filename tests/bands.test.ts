@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BANDS, bandBoxes, bandBoxesWithExpanded, bandOf } from '../src/lib/bands.ts';
+import { BANDS, bandBoxes, bandBoxesWithExpanded, bandOf, fitLineSpacing } from '../src/lib/bands.ts';
 import { Category } from '../src/data/schema.ts';
 
 test('첫 번째 분야로 띠를 정한다', () => {
@@ -75,4 +75,30 @@ test('띠 펼치기: 자리가 모자라면 펼치지 않은 띠는 점 한 줄�
 test('띠 펼치기: 펼친 띠가 없으면 평소 배치와 같다', () => {
   const need = { politics: 100, war: 80 };
   assert.deepEqual(bandBoxesWithExpanded(10, 400, need, [], [], EXP_OPTS), bandBoxes(10, 400, need, 36));
+});
+
+const SPACING = { korean: [18, 30] as [number, number], world: [14, 18] as [number, number] };
+
+test('줄 간격 맞추기: 다 들어가면 원래 간격 그대로', () => {
+  assert.deepEqual(fitLineSpacing({ avail: 1000, restKeep: 240, restMin: 72, koreanLines: 10, worldLines: 5, ...SPACING }), { korean: 30, world: 18 });
+});
+
+test('줄 간격 맞추기: 모자라면 좁혀서 한 화면에 들어간다', () => {
+  const o = { avail: 700, restKeep: 240, restMin: 72, koreanLines: 22, worldLines: 0, ...SPACING };
+  const s = fitLineSpacing(o);
+  assert.ok(s.korean < 30 && s.korean >= 18);
+  // 좁힌 간격이면 펼친 띠와 (점 한 줄로 줄인) 나머지 띠가 avail 안에 들어간다
+  assert.ok(22 * s.korean + o.restMin <= o.avail);
+});
+
+test('줄 간격 맞추기: 가장 좁은 값보다는 좁히지 않는다', () => {
+  assert.deepEqual(fitLineSpacing({ avail: 300, restKeep: 240, restMin: 72, koreanLines: 40, worldLines: 20, ...SPACING }), { korean: 18, world: 14 });
+});
+
+test('띠 펼치기: 펼친 띠가 다 들어가지 않으면 나머지 띠를 점 한 줄로 줄여 펼친 띠에 자리를 준다', () => {
+  const need = { politics: 500, war: 300, society: 300, culture: 300 };
+  const boxes = bandBoxesWithExpanded(0, 600, need, ['politics'], [], EXP_OPTS);
+  const h = Object.fromEntries(boxes.map((b) => [b.id, b.height]));
+  assert.equal(h.politics, 500);
+  assert.ok(Math.abs(sumH(boxes) - 600) < 1e-6);
 });

@@ -33,6 +33,8 @@ interface Props {
   onToggleExpand: () => void;
   /** 펼쳤을 때 쓰는 이름 줄 수를 알려 준다. 띠 높이를 그만큼만 잡아 아래에 빈칸이 남지 않게 한다 */
   onExpandedLanes?: (lanes: number) => void;
+  /** 펼쳤을 때 이름 줄 간격. 화면에 다 들어가지 않으면 좁힌 값이 온다 */
+  expandedLaneH?: number;
   onSelectKorean: (id: string) => void;
 }
 
@@ -63,6 +65,7 @@ export default function WorldBand({
   expanded,
   onToggleExpand,
   onExpandedLanes,
+  expandedLaneH = WORLD_LANE_H,
   onSelectKorean,
 }: Props) {
   const [pickedId, setPickedId] = useState<string | null>(null);
@@ -163,20 +166,20 @@ export default function WorldBand({
     popLeft = Math.min(Math.max(x, 8), width - popWidth - 8);
   }
 
-  const renderEvent = (p: { id: string; lane: number }, lanesTop: number) => {
+  const renderEvent = (p: { id: string; lane: number }, lanesTop: number, laneH = WORLD_LANE_H) => {
     const ev = byId.get(p.id)!;
     const [s, e] = spans.get(p.id)!;
     const x0 = toScreen(s);
     const barW = Math.max(toScreen(e) - x0, 0);
     const style = { ['--region' as string]: REGION_COLORS[ev.region] };
     const cls = `tl-world-item tl-world-event ${ev.importance} ${p.id === pickedId ? 'picked' : ''}`;
-    const laneTop = lanesTop + p.lane * WORLD_LANE_H;
+    const laneTop = lanesTop + p.lane * laneH;
     return (
       <div key={p.id}>
-        {barW > 8 && <span className="tl-world-bar" style={{ ...style, left: x0, top: laneTop + 7, width: barW }} />}
+        {barW > 8 && <span className="tl-world-bar" style={{ ...style, left: x0, top: laneTop + laneH / 2 - 2, width: barW }} />}
         <button
           className={cls}
-          style={{ ...style, left: x0 - 4, top: laneTop, height: WORLD_LANE_H }}
+          style={{ ...style, left: x0 - 4, top: laneTop, height: laneH }}
           onClick={() => toggle(p.id)}
           aria-pressed={p.id === pickedId}
         >
@@ -238,8 +241,8 @@ export default function WorldBand({
         {!expanded && placements.full.map((p) => renderEvent(p, LANES_TOP))}
         {expanded && (
           <div className="tl-band-scroll tl-world-scroll" style={{ top: LANES_TOP, height: Math.max(height - LANES_TOP, 0) }}>
-            <div style={{ height: placements.lanes * WORLD_LANE_H + 8 }} />
-            {placements.full.map((p) => renderEvent(p, 2))}
+            <div style={{ height: placements.lanes * expandedLaneH + 8 }} />
+            {placements.full.map((p) => renderEvent(p, 2, expandedLaneH))}
           </div>
         )}
         {placements.marks.map((m) => {

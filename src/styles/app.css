@@ -393,12 +393,6 @@ a { color: var(--accent); }
   .tl-event, .tl-band, .tl-band-label { transition: none; }
 }
 .lower-map .graph-wrap, .lower-graph .map-wrap { display: none; }
-/* 띠를 펼쳤을 때(넓은 화면): 타임라인 칸을 펼친 띠가 다 들어갈 만큼 늘린다.
-   화면 높이로 모자라면 타임라인 영역 전체가 위아래로 넘어간다 (띠 안에는 스크롤이 생기지 않는다) */
-@media (min-width: 768px) {
-  .stage { overflow-y: auto; }
-  .stage > .timeline.fit { flex: 1 0 max(var(--tl-want), 100%); }
-}
 
 /* ── 관계 그래프 ─────────────────────────── */
 .graph-wrap { position: relative; flex: 1 1 50%; min-height: 220px; }
